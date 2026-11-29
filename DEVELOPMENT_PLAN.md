@@ -489,6 +489,22 @@ ensuite.
       modération, protection des mineurs, messagerie ou simple mise en
       relation. Reprend l'idée de l'annuaire de coachs (section 6).
 
+*Ajouté le 29/11/2026 (pistes, rien de décidé) :*
+
+- [ ] **Slogan « Every where, every game »** — à décliner à côté de
+      « Partout où ça game ! » (version internationale ? réseaux ?). Choisir
+      où il apparaît avant de le poser sur le site.
+- [ ] **Annuaire de professionnels du basket** *(solution dérivée, peut-être)*
+      — trouver un coach pour du coaching individuel : préparateurs
+      physiques, coachs de skills, entraîneurs. À cadrer : vérification des
+      diplômes et cartes professionnelles, avis, prise de contact, mineurs.
+      Proche de **Trade** ; décider si c'est une rubrique d'EBOK ou un
+      produit à part.
+- [ ] **EBOK Mercato** *(peut-être)* — la vitrine des **CV sportifs** :
+      les joueurs publient leur CV Basket, les clubs et coachs le consultent.
+      Prolonge **CV Basket** et **Trade** ; mêmes garde-fous (privé par
+      défaut, accord parental pour les mineurs, rien de calculé par EBOK).
+
 ### 7. Offres payantes — *seulement avec un statut professionnel*
 
 > 🧭 **Décision du 9/11/2026 : démarrage sans statut professionnel.** EBOK
