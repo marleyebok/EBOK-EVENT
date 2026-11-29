@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=Unbounded:wght@300;600&family=JetBrains+Mono:wght@400;500&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Sedgwick+Ave+Display&family=Archivo:wght@400;500;600&family=Unbounded:wght@300;600&family=JetBrains+Mono:wght@400;500&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
 <!-- Intro (plan-séquence d'ouverture) : intro-boot.js décide si elle se joue
      et l'affiche dès la première image ; le moteur est js/intro.js, en bas. -->
@@ -54,7 +54,7 @@
   </div>
   <div class="intro-fin" id="introFin" data-intro-carton>
     <p class="intro-eyebrow">EBOK · L'agenda du basket</p>
-    <p class="intro-titre">Partout où <span>ça joue.</span></p>
+    <p class="intro-titre">Partout où <span>ça game&nbsp;!</span></p>
     <p class="intro-sous">Tournois, camps, 3x3, détections… Tous les événements du basket francophone, sur une seule carte.</p>
     <button type="button" class="intro-entrer" id="introEntrer">Entrer sur le site <i aria-hidden="true">→</i></button>
     <p class="intro-astuce">ou choisis ta région sur la carte</p>
@@ -166,10 +166,13 @@
          juillet ») ou un nom d'événement et remplit les filtres de la carte
          (js/app.js, initHomeSearch). -->
     <div class="home-hero">
-      <div class="hero-text">
+      <!-- Titre en typo « tag » sur une seule ligne, toute la largeur du bloc. -->
+      <div class="hero-titre">
         <p class="eyebrow" id="heroCompteur" hidden></p>
+        <h1><span class="ht-a">Partout où</span> <span class="hl">ça game&nbsp;!</span><span class="sr-only"> : l'agenda collaboratif du basket francophone</span></h1>
+      </div>
+      <div class="hero-text">
         <!-- Chaque ligne du titre monte derrière un cache (.h-line) au chargement. -->
-        <h1><span class="h-line"><span>Partout où</span></span><span class="h-line"><span class="hl">ça joue</span></span><span class="sr-only"> : l'agenda collaboratif du basket francophone</span></h1>
         <p class="hero-sub">Tournois, camps, stages, détections et 3x3 : tout le basket francophone sur une seule carte, publié par ceux qui l'organisent.</p>
         <div class="home-search">
           <form class="hs-form" id="homeSearch" role="search">
