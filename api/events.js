@@ -38,7 +38,10 @@ const CHAMPS_ADMIN_CREATION = ["coorgs", "interetOutils", "inscription", "visibi
    SVG). Tout ce qui n'est pas un nombre fini devient null. */
 const CHAMPS_NUMERIQUES = ["x", "y", "lat", "lng", "placesTotal"];
 /* Au-delà, ce n'est plus une fiche mais un dépôt de données. */
-const TAILLE_MAX_FICHE = 300000;
+// Une fiche avec une affiche restée intégrée (envoi d'image échoué) peut peser
+// ~1 Mo ; la liste publique ne la transporte pas (voir alleger), la page la
+// sert à part (?affiche=). Au-delà, on refuse.
+const TAILLE_MAX_FICHE = 1500000;
 const CREATIONS_PAR_JOUR = 5;   // au-delà : contacter l'équipe (message côté site)
 
 /** Fiches créées par ce compte sur les dernières 24 heures (copies comprises). */
