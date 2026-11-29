@@ -3460,10 +3460,10 @@ html,body{overflow-x:clip;}
 .une-mob-pt::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:width .3s var(--ease), background .3s ease, border-radius .3s ease;}
 .une-mob-pt.on{width:34px;}
 .une-mob-pt.on::before{width:26px;border-radius:4px;background:#fff;}
-.une-mob-fl{width:42px;height:42px;border-radius:50%;border:0;background:rgba(20,17,15,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
+.une-mob-fl{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1C1A17;box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;cursor:pointer;
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .15s ease;}
-.une-mob-fl:hover{background:rgba(20,17,15,.75);}
-.une-mob-fl .ico{width:18px;height:18px;}
+.une-mob-fl:hover{background:#F4F0E7;}
+.une-mob-fl .ico{width:22px;height:22px;stroke-width:2.4;}
 
 /* « Derniers publiés » : étiquette du type, titre, date, ville. */
 .derniers[hidden]{display:none !important;}
