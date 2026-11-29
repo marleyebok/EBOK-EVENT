@@ -3809,12 +3809,12 @@ body:has(#page-event.active .fm-bar) .tabbar{display:none;}
    recherche et de la carte. La taille suit la largeur de l'écran pour que
    la ligne ne passe jamais à la ligne.
    ========================================================= */
-.home-hero .hero-titre{grid-column:1 / -1;padding:36px 48px 4px;min-width:0;border-bottom:1px solid var(--line);}
+.home-hero .hero-titre{grid-column:1 / -1;padding:36px 48px 4px;min-width:0;border-bottom:1px solid var(--line);text-align:center;}
 .home-hero .hero-titre .eyebrow{margin:0 0 6px;}
 .home-hero .hero-titre h1{
   margin:0;font-family:'Sedgwick Ave Display',var(--font-display),cursive;font-weight:400;
   font-size:clamp(44px, 7.4vw, 112px);line-height:1.08;letter-spacing:0;text-transform:none;
-  color:var(--chalk);white-space:nowrap;transform:rotate(-1.5deg);transform-origin:left center;
+  color:var(--chalk);white-space:nowrap;transform:rotate(-1.5deg);transform-origin:center;
 }
 .home-hero .hero-titre h1 .hl{color:var(--accent);font-weight:400;}
 .home-hero .hero-text{padding-top:32px;justify-content:flex-start;}
