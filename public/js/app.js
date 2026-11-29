@@ -347,11 +347,21 @@ function buildMap(){
     }
     else openEvent(pin.dataset.id);
   };
-  pinLayer.addEventListener('mouseover', e=>{ const pin = e.target.closest('.pin'); if(pin) showTooltip(pin); });
-  pinLayer.addEventListener('mouseout', e=>{ if(e.target.closest('.pin')) hideTooltip(); });
+  const tactile = ()=> window.matchMedia && window.matchMedia('(hover: none)').matches;
+  pinLayer.addEventListener('mouseover', e=>{ const pin = e.target.closest('.pin'); if(pin && !tactile()) showTooltip(pin); });
+  pinLayer.addEventListener('mouseout', e=>{ if(e.target.closest('.pin') && !tactile()) hideTooltip(220); });
   pinLayer.addEventListener('click', e=>{
     const pin = e.target.closest('.pin');
-    if(pin){ e.stopPropagation(); activer(pin); }
+    if(!pin) return;
+    e.stopPropagation();
+    // Écran tactile : le premier appui montre l'aperçu, le second agit.
+    if(tactile()){
+      const tt = document.getElementById('mapTooltip');
+      const cle = pin.dataset.cluster != null ? 'c' + pin.dataset.cluster : 'e' + pin.dataset.id;
+      if(!(tt && tt.classList.contains('show') && tt.dataset.cle === cle)){ showTooltip(pin); return; }
+    }
+    hideTooltip();
+    activer(pin);
   });
   pinLayer.addEventListener('keydown', e=>{
     const pin = e.target.closest('.pin');
@@ -772,32 +782,90 @@ function syncRegionSelection(){
   applySelectedRegionStyle();
 }
 
+/* Aperçu au survol d'une tuile ou d'une épingle (maquettes 0 et 3, 29/11/2026) :
+   - un événement : vignette de l'affiche, type, titre, date et ville ;
+   - plusieurs : liste compacte (3 lignes cliquables) puis « Voir tout ».
+   L'aperçu reste ouvert quand la souris passe dessus, pour cliquer dedans.
+   Sur écran tactile : 1er appui = aperçu, 2e appui = ouvrir / zoomer. */
+let ttFermeture = 0;
+function itemsDuPin(pin){
+  if(pin.dataset.cluster != null){ const g = mapClusters[Number(pin.dataset.cluster)]; return g ? g.items : []; }
+  const ev = events.find(e=> e.id === pin.dataset.id);
+  return ev ? [ev] : [];
+}
+function vignetteTt(ev, cls){
+  const img = safeImg(ev.poster);
+  return img ? `<img class="${cls}" src="${esc(img)}" alt="" loading="lazy">`
+    : `<span class="${cls} tt-vide" style="background:${safeColor(typeColor(ev.type))}"></span>`;
+}
 function showTooltip(pin){
   const tt = document.getElementById('mapTooltip');
   const wrap = document.querySelector('.map-wrap');
   const svg = document.getElementById('franceMap');
-  const svgRect = svg.getBoundingClientRect();
-  const wrapRect = wrap.getBoundingClientRect();
-  const scale = svgRect.width/MAP_W;
-  tt.style.left = ((svgRect.left - wrapRect.left) + Number(pin.dataset.sx)*scale)+"px";
-  tt.style.top = ((svgRect.top - wrapRect.top) + Number(pin.dataset.sy)*scale)+"px";
-  if(pin.dataset.cluster != null){
-    const g = mapClusters[Number(pin.dataset.cluster)];
-    if(!g) return;
-    const villes = [...new Set(g.items.map(e=> e.city).filter(Boolean))];
-    tt.innerHTML = `<div class="tt-title">${g.region ? esc(g.region) + ' · ' : ''}${g.items.length} événement${g.items.length > 1 ? 's' : ''}</div>
-      <div class="tt-meta">${esc(villes.slice(0, 3).join(', '))}${villes.length > 3 ? '…' : ''}<br>Clique pour zoomer</div>`;
-    tt.classList.add('show');
-    return;
+  if(!tt || !wrap || !svg) return;
+  clearTimeout(ttFermeture);
+  // À venir d'abord (du plus proche au plus lointain), les événements passés ensuite.
+  const items = itemsDuPin(pin).slice().sort((x, y)=> (isPast(x) - isPast(y)) || String(x.dateStart || '').localeCompare(String(y.dateStart || '')));
+  if(!items.length) return;
+  const cle = pin.dataset.cluster != null ? 'c' + pin.dataset.cluster : 'e' + pin.dataset.id;
+  tt.dataset.cle = cle;
+  if(items.length === 1){
+    const ev = items[0];
+    tt.innerHTML = `<button type="button" class="tt-un" data-tt-open="${esc(ev.id)}">
+        ${vignetteTt(ev, 'tt-affiche')}
+        <span class="tt-txt"><span class="tt-tag" style="background:${safeColor(typeColor(ev.type))}">${esc(ev.type || 'Événement')}</span>
+          <b class="tt-titre">${esc(ev.title)}</b>
+          <span class="tt-meta">${esc([fmtDateRange(ev.dateStart, ev.dateEnd), ev.city].filter(Boolean).join(' · '))}</span>
+          <span class="tt-voir">Voir la fiche →</span></span>
+      </button>`;
+  }else{
+    const g = pin.dataset.cluster != null ? mapClusters[Number(pin.dataset.cluster)] : null;
+    const villes = [...new Set(items.map(e=> e.city).filter(Boolean))];
+    const lieu = villes.length === 1 ? villes[0] : (g && g.region) || villes.slice(0, 2).join(', ');
+    const reste = items.length - 3;
+    tt.innerHTML = `<div class="tt-tete">${items.length} événements${lieu ? ' · ' + esc(lieu) : ''}</div>
+      ${items.slice(0, 3).map(ev=> `<button type="button" class="tt-ligne" data-tt-open="${esc(ev.id)}">
+        ${vignetteTt(ev, 'tt-mini')}
+        <span class="tt-l-txt"><b>${esc(ev.title)}</b><span>${esc([fmtDateRange(ev.dateStart, ev.dateEnd), ev.city].filter(Boolean).join(' · '))}</span></span>
+        <span class="tt-tag" style="background:${safeColor(typeColor(ev.type))}">${esc(ev.type || '')}</span>
+      </button>`).join('')}
+      <button type="button" class="tt-tout" data-tt-zoom="${esc(pin.dataset.cluster ?? '')}">${reste > 0 ? `+ ${reste} autre${reste > 1 ? 's' : ''} · ` : ''}Voir tout →</button>`;
   }
-  const ev = events.find(e=>e.id===pin.dataset.id);
-  if(!ev) return;
-  tt.innerHTML = `<div class="tt-type" style="color:${typeColor(ev.type)}">${esc(ev.type)}</div>
-    <div class="tt-title">${esc(ev.title)}</div>
-    <div class="tt-meta">${esc(ev.lieu)}<br>${fmtDateRange(ev.dateStart,ev.dateEnd)}${publicCourt(ev).length ? '<br>' + esc(publicCourt(ev).join(' · ')) : ''}</div>`;
+  // Position : au-dessus de la tuile, ou en dessous si elle est trop haut ;
+  // jamais hors du cadre de la carte.
+  const svgRect = svg.getBoundingClientRect(), wrapRect = wrap.getBoundingClientRect();
+  const scale = svgRect.width / MAP_W;
+  const px = (svgRect.left - wrapRect.left) + Number(pin.dataset.sx) * scale;
+  const py = (svgRect.top - wrapRect.top) + Number(pin.dataset.sy) * scale;
   tt.classList.add('show');
+  const w = tt.offsetWidth, h = tt.offsetHeight;
+  const dessous = py - h - 22 < 0;
+  tt.classList.toggle('dessous', dessous);
+  const left = Math.min(Math.max(px, w / 2 + 6), wrap.clientWidth - w / 2 - 6);
+  tt.style.left = left + 'px';
+  tt.style.top = (dessous ? py + 18 : py - 14) + 'px';
+  tt.style.setProperty('--fleche', (px - left) + 'px');
 }
-function hideTooltip(){ const tt = document.getElementById('mapTooltip'); if(tt) tt.classList.remove('show'); }
+function hideTooltip(delai = 0){
+  const tt = document.getElementById('mapTooltip');
+  if(!tt) return;
+  clearTimeout(ttFermeture);
+  const fermer = ()=>{ tt.classList.remove('show'); tt.dataset.cle = ''; };
+  if(delai) ttFermeture = setTimeout(fermer, delai); else fermer();
+}
+(function brancherTooltip(){
+  const tt = document.getElementById('mapTooltip');
+  if(!tt) return;
+  tt.addEventListener('mouseenter', ()=> clearTimeout(ttFermeture));
+  tt.addEventListener('mouseleave', ()=> hideTooltip(200));
+  tt.addEventListener('click', e=>{
+    e.stopPropagation();
+    const o = e.target.closest('[data-tt-open]');
+    if(o){ hideTooltip(); openEvent(o.dataset.ttOpen); return; }
+    const z = e.target.closest('[data-tt-zoom]');
+    if(z && z.dataset.ttZoom !== ''){ hideTooltip(); zoomOnCluster(Number(z.dataset.ttZoom)); }
+  });
+})();
 
 /* =========================================================
    FILTERS — home map
@@ -1973,7 +2041,7 @@ function initCreatePage(){
         const tooBig = /longer than|exceeds the maximum|invalid-argument|maximum allowed size/i.test(code + ' ' + msg);
         let banner;
         if(code === 'trop'){ showCreateBanner(messageQuota(), true); verifierQuotaCreation(); return; }
-        if(tooBig){
+        if(tooBig || code === 'trop_lourd'){
           banner = "Enregistrement impossible : l'affiche ou les photos sont trop lourdes. Réessaie avec une image plus légère.";
         }else if(code.includes('permission-denied') || code.includes('unauthenticated')){
           // Le serveur refuse : le compte n'a pas le droit d'écrire cet événement.
@@ -2108,13 +2176,37 @@ function compressImage(file, maxDim = 1200, quality = 0.8){
  */
 async function hostImage(src, name = 'affiche.jpg'){
   if(!src || !/^data:/i.test(src)) return src || null;   // déjà une URL, ou rien
-  if(!(window.EBOK_DATA && typeof window.EBOK_DATA.uploadImage === 'function')) return src;
-  try{
-    return await window.EBOK_DATA.uploadImage(src, name);
-  }catch(err){
-    console.warn("[EBOK] Hébergement de l'image impossible — conservée dans la fiche.", err);
-    return src;
+  if(!(window.EBOK_DATA && typeof window.EBOK_DATA.uploadImage === 'function')) return reduireDataUrl(src);
+  // Deux essais (session qui se rafraîchit, réseau mobile capricieux).
+  for(let essai = 0; essai < 2; essai++){
+    try{ return await window.EBOK_DATA.uploadImage(src, name); }
+    catch(err){
+      console.warn(`[EBOK] Hébergement de l'image impossible (essai ${essai + 1}).`, err);
+      if(essai === 0) await new Promise(r=> setTimeout(r, 1500));
+    }
   }
+  // Repli : l'image reste dans la fiche, mais réduite pour ne pas la rendre
+  // trop lourde à enregistrer (« trop_lourd »).
+  return reduireDataUrl(src);
+}
+
+/* Réduit une image intégrée (data-URI) à ~900 px et qualité 0,7 : une
+   centaine de Ko au lieu de plusieurs centaines. */
+function reduireDataUrl(src, maxDim = 900, qualite = 0.7){
+  if(!/^data:image\//i.test(src) || src.length < 160000) return Promise.resolve(src);
+  return new Promise(resolve=>{
+    const img = new Image();
+    img.onload = ()=>{
+      let { width, height } = img;
+      const k = Math.min(1, maxDim / Math.max(width, height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(width * k); c.height = Math.round(height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', qualite));
+    };
+    img.onerror = ()=> resolve(src);
+    img.src = src;
+  });
 }
 
 /** Héberge l'affiche d'un événement. */
