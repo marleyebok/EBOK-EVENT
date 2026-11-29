@@ -3757,3 +3757,10 @@ body:has(#page-event.active .fm-bar) .tabbar{display:none;}
 .fw-sec .ico{width:18px;height:18px;}
 .fw-note{margin:2px 0 0;display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--chalk-mute);}
 .fw-note .ico{width:14px;height:14px;flex:none;margin-top:2px;}
+/* Barre du bas (téléphone) : Contact · Inscription · Site web */
+.fm-bar.fm-bar-3 > *{flex:1 1 0;min-width:0;}
+.fm .fm-bar-3 .fm-go{gap:7px;font-size:15px;padding:0 8px;}
+.fm .fm-bar-3 .fm-go .ico{width:18px;height:18px;flex:none;}
+.fm-bas{height:50px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 8px;border:1px solid var(--line-strong);background:var(--asphalt-2);color:var(--chalk);border-radius:16px 3px 16px 3px;font:600 15px var(--font-body,inherit);text-decoration:none;cursor:pointer;white-space:nowrap;}
+.fm-bas .ico{width:18px;height:18px;flex:none;}
+@media (max-width:400px){ .fm .fm-bar-3 .ico{display:none;} .fm .fm-bar-3 .fm-go,.fm-bas{font-size:14.5px;} }

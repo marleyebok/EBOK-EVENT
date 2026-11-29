@@ -3004,13 +3004,21 @@ function ficheMobileHtml(c){
     ${currentIsAdmin ? `<button class="edit-inline edit-danger" data-supprimer="${esc(ev.id)}">${ico('trash')}Supprimer</button><button class="edit-inline" data-insta="${esc(ev.id)}">${ico('instagram')}Carte Insta</button>` : ''}</p>` : '';
   const prive = ev.visibilite === 'prive' ? `<p class="ev-prive">${ico('lock')}<span><b>Événement privé.</b> Seules les personnes qui ont ce lien le voient.</span></p>` : '';
 
+  /* Barre du bas (téléphone) : 3 boutons, dans l'ordre Contact, Inscription,
+     Site web. Seuls ceux qui ont une info s'affichent ; l'inscription est
+     en rouge. Enregistrer, Partager et Signaler sont sous l'affiche. */
+  let inscBtn = '';
+  if(inscEbok) inscBtn = `<button type="button" class="fm-go" id="btnInscEbok" data-insc="${esc(ev.id)}">${ico('clipboard')}<span>Inscription</span></button>`;
+  else if(lienInscription) inscBtn = `<a class="fm-go" href="${esc(lienInscription)}" target="_blank" rel="noopener noreferrer" data-clic="inscription">${ico('clipboard')}<span>Inscription</span></a>`;
+  else if(lienBilletterie) inscBtn = `<a class="fm-go" href="${esc(lienBilletterie)}" target="_blank" rel="noopener noreferrer" data-clic="billetterie">${ico('ticket')}<span>Billetterie</span></a>`;
+  const boutonsBas = [
+    aContacts ? `<button type="button" class="fm-bas" data-fm-contact>${ico('message')}<span>Contact</span></button>` : '',
+    inscBtn,
+    lienSite ? `<a class="fm-bas" href="${esc(lienSite)}" target="_blank" rel="noopener noreferrer" data-clic="site">${ico('globe')}<span>Site web</span></a>` : '',
+  ].filter(Boolean);
   const barre = `
-    <div class="fm-bar" role="group" aria-label="Actions rapides">
-      <button type="button" class="fm-rond fav-btn ${favOn ? 'active' : ''}" data-fav="${esc(ev.id)}" aria-pressed="${favOn}">${ico('star')}<span>Enreg.</span></button>
-      <button type="button" class="fm-rond" data-fm-share>${ico('share')}<span>Partager</span></button>
-      <button type="button" class="fm-rond" data-fm-report>${ico('flag')}<span>Signaler</span></button>
-      ${modePrincipal === 'insc' && aContacts ? `<button type="button" class="fm-rond" data-fm-contact>${ico('message')}<span>Contact</span></button>` : ''}
-      ${principal}
+    <div class="fm-bar fm-bar-3" role="group" aria-label="Contact et inscription">
+      ${boutonsBas.length ? boutonsBas.join('') : `<span class="fm-go is-off" aria-disabled="true"><span>${termine ? 'Événement terminé' : 'Infos à venir'}</span></span>`}
     </div>`;
 
   if(c.version === 'web') return ficheWebHtml({ ev, posterHtml, actions, badges, outilsAdmin, prive, tabsHtml, panneaux, principal, modePrincipal, aContacts, favOn, dates, publicTxt, itineraire, lienSite });
