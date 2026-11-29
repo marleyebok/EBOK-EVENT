@@ -2716,7 +2716,7 @@ async function openEvent(id, opts){
 
   const essaiFiche = ficheEssai();
   el.classList.toggle('fm-on', !!essaiFiche);
-  el.innerHTML = essaiFiche ? ficheMobileHtml({ ev, posterHtml, org, infos, voyage, termine, favOn, lienInscription, inscEbok, lienBilletterie, lienSite, shareText, shareUrl, lieuSous, placesValue, galleryHtml, gallery }) : `
+  el.innerHTML = essaiFiche ? ficheMobileHtml({ version: essaiFiche, ev, posterHtml, org, infos, voyage, termine, favOn, lienInscription, inscEbok, lienBilletterie, lienSite, shareText, shareUrl, lieuSous, placesValue, galleryHtml, gallery }) : `
     <div class="event-side">
       <div class="ev-poster-card">
         <div class="event-poster">
@@ -2916,7 +2916,9 @@ async function openEvent(id, opts){
    Description, Contact, Photos) et barre d'actions fixe en bas. Sur
    ordinateur, la fiche en deux colonnes ne change pas. */
 function ficheEssai(){
-  return window.matchMedia && window.matchMedia('(max-width: 760px)').matches ? 'a' : '';
+  // 'a' : téléphone (affiche, onglets, barre fixe) ; 'web' : ordinateur
+  // (bandeau flouté, onglets, carte d'inscription avec la carte de France).
+  return window.matchMedia && window.matchMedia('(max-width: 760px)').matches ? 'a' : 'web';
 }
 
 function ficheMobileHtml(c){
@@ -2976,8 +2978,12 @@ function ficheMobileHtml(c){
 
   const actions = `
     <div class="fm-acts" role="group" aria-label="Actions sur l'événement">
-      <button type="button" class="fm-act" id="btnShare" aria-haspopup="true" aria-expanded="false">${ico('share')}<span>Partager</span></button>
+      ${c.version === 'web' ? `
       <button type="button" class="fm-act fav-btn ${favOn ? 'active' : ''}" data-fav="${esc(ev.id)}" aria-pressed="${favOn}">${ico('star')}<span>Enregistrer</span></button>
+      <button type="button" class="fm-act" id="btnShare" aria-haspopup="true" aria-expanded="false">${ico('share')}<span>Partager</span></button>
+      ${termine ? '' : `<button type="button" class="fm-act" data-fm-agenda aria-haspopup="true">${ico('calendar')}<span>Agenda</span></button>`}` : `
+      <button type="button" class="fm-act" id="btnShare" aria-haspopup="true" aria-expanded="false">${ico('share')}<span>Partager</span></button>
+      <button type="button" class="fm-act fav-btn ${favOn ? 'active' : ''}" data-fav="${esc(ev.id)}" aria-pressed="${favOn}">${ico('star')}<span>Enregistrer</span></button>`}
       <button type="button" class="fm-act" id="btnReport" aria-haspopup="dialog">${ico('flag')}<span>Signaler</span></button>
     </div>
     <div class="popover fm-pop" id="popShare">
@@ -3007,6 +3013,7 @@ function ficheMobileHtml(c){
       ${principal}
     </div>`;
 
+  if(c.version === 'web') return ficheWebHtml({ ev, posterHtml, actions, badges, outilsAdmin, prive, tabsHtml, panneaux, principal, modePrincipal, aContacts, favOn, dates, publicTxt, itineraire, lienSite });
   return `<div class="fm fm-a">
     <div class="fm-affiche">${posterHtml}</div>
     ${actions}
@@ -3014,6 +3021,75 @@ function ficheMobileHtml(c){
     ${prive}${outilsAdmin}
     ${tabsHtml}${panneaux}
     ${barre}
+  </div>`;
+}
+
+/* ---- Fiche événement sur ordinateur (maquette 2 + carte, version A) ----
+   Bandeau : l'affiche nette sur son fond flouté, le titre et les actions.
+   Dessous : les onglets à gauche, et à droite une carte qui suit le
+   défilement : la carte de France (dézoomée, repère à la forme du logo),
+   le tarif, la date, le lieu et le bouton principal. */
+function carteLieuHtml(ev){
+  const x = Number(ev.x), y = Number(ev.y);
+  if(ev.x == null || ev.y == null || !Number.isFinite(x) || !Number.isFinite(y) || typeof FRANCE_REGIONS === 'undefined') return '';
+  // Cadre large centré sur le repère (environ les trois quarts de la France)
+  // pour situer l'événement d'un coup d'œil. Carte du site : environ
+  // x 20 → 620, y 20 → 600 ; hors de ce cadre (outre-mer) : toute la carte.
+  const dansMetropole = x >= 20 && x <= 620 && y >= 20 && y <= 600;
+  const w = 470, h = 370;
+  const vx = dansMetropole ? Math.min(Math.max(x - w / 2, 10), 630 - w) : 10;
+  const vy = dansMetropole ? Math.min(Math.max(y - h / 2, 10), 610 - h) : 10;
+  const vb = dansMetropole ? `${vx} ${vy} ${w} ${h}` : '10 10 620 600';
+  const s = dansMetropole ? 16 : 20, r1 = s * 0.42, r2 = s * 0.08, a = x - s / 2, b = y - s / 2;
+  const tuile = `M${a + r1},${b} H${a + s - r2} Q${a + s},${b} ${a + s},${b + r2} V${b + s - r1} Q${a + s},${b + s} ${a + s - r1},${b + s} H${a + r2} Q${a},${b + s} ${a},${b + s - r2} V${b + r1} Q${a},${b} ${a + r1},${b} Z`;
+  return `<svg class="fw-map" viewBox="${vb}" role="img" aria-label="${esc((ev.city || 'Lieu') + ' sur la carte de France')}">
+    <g class="fw-map-reg">${FRANCE_REGIONS.map(r=> `<path d="${r.d}"/>`).join('')}</g>
+    <circle cx="${x}" cy="${y}" r="${s * 1.35}" class="fw-map-halo"/>
+    <path d="${tuile}" class="fw-map-pin" stroke-width="${s * 0.13}"/>
+    ${ev.city ? `<text x="${x + s * 0.95}" y="${y + s * 0.34}" class="fw-map-ville" font-size="${s * 0.95}">${esc(ev.city)}</text>` : ''}
+  </svg>`;
+}
+function ficheWebHtml(c){
+  const { ev, posterHtml, actions, badges, outilsAdmin, prive, tabsHtml, panneaux, principal, modePrincipal, aContacts, dates, publicTxt, itineraire, lienSite } = c;
+  const img = safeImg(ev.poster);
+  const carte = carteLieuHtml(ev);
+  const ligne = [dates, ev.city, publicTxt].filter(Boolean).join(' · ');
+  const lieu = [ev.lieu && ev.lieu.length < 60 ? ev.lieu : '', ev.city].filter(Boolean)[0] || '';
+  // Jusqu'à 3 boutons, dans l'ordre : S'inscrire, Contacter, Site officiel.
+  // Le premier disponible est en rouge, les suivants en blanc.
+  const boutons = [];
+  if(modePrincipal === 'insc') boutons.push(principal);
+  if(aContacts) boutons.push(`<button type="button" class="${boutons.length ? 'fw-sec' : 'fm-go'}" data-fm-contact>${ico('message')}<span>Contacter</span></button>`);
+  if(lienSite) boutons.push(`<a class="${boutons.length ? 'fw-sec' : 'fm-go'}" href="${esc(lienSite)}" target="_blank" rel="noopener noreferrer" data-clic="site">${ico('globe')}<span>Site officiel</span></a>`);
+  if(!boutons.length) boutons.push(principal);
+  return `<div class="fm fw">
+    <div class="fw-hero">
+      <div class="fw-fond" aria-hidden="true">${img ? `<img class="fw-flou" src="${esc(img)}" alt="">` : ''}</div>
+      <div class="fw-hero-in">
+        <div class="fw-affiche">${posterHtml}</div>
+        <div class="fw-tete">
+          <div class="fm-badges">${badges}</div>
+          <h2 class="fm-titre">${esc(ev.title)}</h2>
+          ${ligne ? `<p class="fw-ligne">${esc(ligne)}</p>` : ''}
+          ${actions}
+          ${outilsAdmin}
+        </div>
+      </div>
+    </div>
+    ${prive}
+    <div class="fw-corps">
+      <div class="fw-main">${tabsHtml}${panneaux}</div>
+      <aside class="fw-side" aria-label="Inscription">
+        ${carte ? `<a class="fw-map-lien" href="${esc(itineraire || '#')}" target="_blank" rel="noopener noreferrer" title="Voir l'itinéraire">${carte}</a>` : ''}
+        <div class="fw-side-in">
+          ${ev.tarif ? `<p class="fw-prix">${esc(ev.tarif)}</p>` : ''}
+          <p class="fw-mini">${ico('calendar')}<span>${esc(dates)}</span></p>
+          ${lieu ? `<p class="fw-mini">${ico('pin')}<span>${esc(lieu)}${itineraire ? ` · <a href="${esc(itineraire)}" target="_blank" rel="noopener noreferrer">Itinéraire</a>` : ''}</span></p>` : ''}
+          <div class="fw-boutons">${boutons.join('')}</div>
+          <p class="fw-note">${ico('alert')}<span>EBOK ne gère aucun paiement : pour t’inscrire et régler, suis les instructions de l’organisateur.</span></p>
+        </div>
+      </aside>
+    </div>
   </div>`;
 }
 
@@ -3030,6 +3106,9 @@ function brancherFicheMobile(ev, el){
   el.querySelectorAll('[data-fm-contact]').forEach(c=> c.addEventListener('click', ()=>{ compterClic(ev.id, 'contact'); ouvrirOnglet('contact'); versOnglets(); }));
   const r = el.querySelector('[data-fm-report]');
   if(r) r.addEventListener('click', (e)=>{ e.stopPropagation(); document.getElementById('btnReport').click(); });
+  // Ordinateur : « Agenda » dans le bandeau ouvre le même menu (Google Agenda, .ics).
+  const ag = el.querySelector('[data-fm-agenda]');
+  if(ag) ag.addEventListener('click', (e)=>{ e.stopPropagation(); const b = document.getElementById('btnAgenda'); if(b) b.click(); });
   const s = el.querySelector('[data-fm-share]');
   if(s) s.addEventListener('click', (e)=>{ e.stopPropagation(); document.getElementById('btnShare').click(); });
 }
