@@ -2584,7 +2584,7 @@ function initReport(){
 /* Menu Partager de la fiche : fermé par un clic ailleurs ou Échap. */
 let menusFicheBranches = false;
 function fermerMenusFiche(){
-  for(const [menu, bouton] of [['popShare', 'btnShare'], ['popAgenda', 'btnAgenda']]){
+  for(const [menu, bouton] of [['popShare', 'btnShare'], ['popAgenda', 'btnAgenda'], ['popContact', 'btnContactMenu']]){
     const m = document.getElementById(menu); if(m) m.classList.remove('open');
     const b = document.getElementById(bouton); if(b) b.setAttribute('aria-expanded', 'false');
   }
@@ -3011,15 +3011,24 @@ function ficheMobileHtml(c){
   if(inscEbok) inscBtn = `<button type="button" class="fm-go" id="btnInscEbok" data-insc="${esc(ev.id)}">${ico('clipboard')}<span>Inscription</span></button>`;
   else if(lienInscription) inscBtn = `<a class="fm-go" href="${esc(lienInscription)}" target="_blank" rel="noopener noreferrer" data-clic="inscription">${ico('clipboard')}<span>Inscription</span></a>`;
   else if(lienBilletterie) inscBtn = `<a class="fm-go" href="${esc(lienBilletterie)}" target="_blank" rel="noopener noreferrer" data-clic="billetterie">${ico('ticket')}<span>Billetterie</span></a>`;
+  // Contact et Site : petits boutons à picto ; Inscription : grand bouton
+  // rouge. Sans info, le bouton reste visible mais grisé.
+  const mini = (actif, icone, libelle, html)=> actif ? html : `<span class="fm-mini is-off" aria-disabled="true" title="${esc(libelle)} : non renseigné">${ico(icone)}<span>${esc(libelle)}</span></span>`;
+  const telNet = org.tel ? String(org.tel).replace(/\s/g, '') : '';
+  const menuContact = aContacts ? `<div class="popover fm-pop fm-pop-contact" id="popContact" role="menu">
+      ${org.tel ? `<a class="popover-item" href="tel:${encodeURIComponent(telNet)}" data-clic="telephone"><span class="ic">${ico('phone')}</span><span class="fm-pop-t"><b>Appeler</b><em>${esc(org.tel)}</em></span></a>` : ''}
+      ${org.email ? `<a class="popover-item" href="mailto:${encodeURIComponent(org.email)}" data-clic="email"><span class="ic">${ico('mail')}</span><span class="fm-pop-t"><b>Écrire un e-mail</b><em>${esc(org.email)}</em></span></a>` : ''}
+      ${org.insta ? `<a class="popover-item" href="https://instagram.com/${encodeURIComponent(org.insta)}" target="_blank" rel="noopener noreferrer" data-clic="instagram"><span class="ic">${ico('instagram')}</span><span class="fm-pop-t"><b>Instagram</b><em>@${esc(org.insta)}</em></span></a>` : ''}
+    </div>` : '';
   const boutonsBas = [
-    aContacts ? `<button type="button" class="fm-bas" data-fm-contact>${ico('message')}<span>Contact</span></button>` : '',
-    inscBtn,
-    lienSite ? `<a class="fm-bas" href="${esc(lienSite)}" target="_blank" rel="noopener noreferrer" data-clic="site">${ico('globe')}<span>Site web</span></a>` : '',
-  ].filter(Boolean);
+    mini(aContacts, 'message', 'Contact', `<button type="button" class="fm-mini" id="btnContactMenu" aria-haspopup="menu" aria-expanded="false">${ico('message')}<span>Contact</span></button>`),
+    inscBtn || `<span class="fm-go is-off" aria-disabled="true"><span>${termine ? 'Terminé' : 'Inscription'}</span></span>`,
+    mini(!!lienSite, 'globe', 'Site', lienSite ? `<a class="fm-mini" href="${esc(lienSite)}" target="_blank" rel="noopener noreferrer" data-clic="site">${ico('globe')}<span>Site</span></a>` : ''),
+  ];
   const barre = `
     <div class="fm-bar fm-bar-3" role="group" aria-label="Contact et inscription">
-      ${boutonsBas.length ? boutonsBas.join('') : `<span class="fm-go is-off" aria-disabled="true"><span>${termine ? 'Événement terminé' : 'Infos à venir'}</span></span>`}
-    </div>`;
+      ${boutonsBas.join('')}
+    </div>${menuContact}`;
 
   if(c.version === 'web') return ficheWebHtml({ ev, posterHtml, actions, badges, outilsAdmin, prive, tabsHtml, panneaux, principal, modePrincipal, aContacts, favOn, dates, publicTxt, itineraire, lienSite });
   return `<div class="fm fm-a">
@@ -3114,6 +3123,15 @@ function brancherFicheMobile(ev, el){
   el.querySelectorAll('[data-fm-contact]').forEach(c=> c.addEventListener('click', ()=>{ compterClic(ev.id, 'contact'); ouvrirOnglet('contact'); versOnglets(); }));
   const r = el.querySelector('[data-fm-report]');
   if(r) r.addEventListener('click', (e)=>{ e.stopPropagation(); document.getElementById('btnReport').click(); });
+  // Téléphone : « Contact » ouvre le menu Appeler / E-mail / Instagram.
+  const bc = el.querySelector('#btnContactMenu');
+  if(bc) bc.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    const m = document.getElementById('popContact'), ouvrir = !m.classList.contains('open');
+    fermerMenusFiche();
+    if(ouvrir){ m.classList.add('open'); bc.setAttribute('aria-expanded', 'true'); compterClic(ev.id, 'contact'); }
+  });
+  el.querySelectorAll('#popContact [data-clic]').forEach(a=> a.addEventListener('click', ()=> fermerMenusFiche()));   // le clic est déjà compté (data-clic)
   // Ordinateur : « Agenda » dans le bandeau ouvre le même menu (Google Agenda, .ics).
   const ag = el.querySelector('[data-fm-agenda]');
   if(ag) ag.addEventListener('click', (e)=>{ e.stopPropagation(); const b = document.getElementById('btnAgenda'); if(b) b.click(); });

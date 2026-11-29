@@ -3763,4 +3763,17 @@ body:has(#page-event.active .fm-bar) .tabbar{display:none;}
 .fm .fm-bar-3 .fm-go .ico{width:18px;height:18px;flex:none;}
 .fm-bas{height:50px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 8px;border:1px solid var(--line-strong);background:var(--asphalt-2);color:var(--chalk);border-radius:16px 3px 16px 3px;font:600 15px var(--font-body,inherit);text-decoration:none;cursor:pointer;white-space:nowrap;}
 .fm-bas .ico{width:18px;height:18px;flex:none;}
-@media (max-width:400px){ .fm .fm-bar-3 .ico{display:none;} .fm .fm-bar-3 .fm-go,.fm-bas{font-size:14.5px;} }
+
+/* Barre du bas (téléphone) : petit Contact · grand Inscription · petit Site */
+.fm-bar.fm-bar-3 > *{flex:none;}
+.fm-bar.fm-bar-3 > .fm-go{flex:1 1 auto;}
+.fm-mini{width:64px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--line-strong);background:var(--asphalt-2);color:var(--chalk);border-radius:14px 3px 14px 3px;font:600 11.5px var(--font-body,inherit);text-decoration:none;cursor:pointer;padding:0;}
+.fm-mini .ico{width:20px;height:20px;}
+.fm-mini.is-off{opacity:.38;cursor:not-allowed;border-style:dashed;}
+.fm .fm-bar-3 .fm-go{height:52px;font-size:16.5px;gap:8px;}
+.fm .fm-bar-3 .fm-go .ico{width:19px;height:19px;}
+.fm .fm-bar-3 .fm-go.is-off{background:var(--asphalt-3);color:var(--chalk-mute);opacity:.75;}
+.fm-mini[aria-expanded="true"]{border-color:var(--accent);color:var(--accent-text,var(--accent));}
+.fm-pop-contact{width:auto;}
+.fm-pop-t{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
+.fm-pop-t em{font-style:normal;font-weight:500;font-size:13px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
