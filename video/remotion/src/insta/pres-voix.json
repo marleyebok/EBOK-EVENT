@@ -1,0 +1,71 @@
+[
+ {
+  "a": 0.0,
+  "b": 3.437,
+  "at": 0.45,
+  "text": "Détections, tournois, camps, voyages…"
+ },
+ {
+  "a": 3.587,
+  "b": 5.526,
+  "at": 6.775,
+  "text": "Tout l’agenda du basket est sur EBOK."
+ },
+ {
+  "a": 5.7,
+  "b": 8.661,
+  "at": 9.6,
+  "text": "Tu cherches sur la carte… ou tu tapes direct ce que tu veux."
+ },
+ {
+  "a": 8.835,
+  "b": 12.504,
+  "at": 13.4,
+  "text": "Et avec les alertes, t’es prévenu par mail dès qu’un nouvel event sort.",
+  "cut": [
+   11.15,
+   "Et avec les alertes, t’es prévenu par mail",
+   "dès qu’un nouvel event sort."
+  ]
+ },
+ {
+  "a": 12.713,
+  "b": 14.652,
+  "at": 18.6,
+  "text": "Tu organises ? Glisse ton affiche."
+ },
+ {
+  "a": 14.896,
+  "b": 19.795,
+  "at": 21.0,
+  "text": "L’IA lit les infos et remplit ta fiche toute seule. En quelques secondes, c’est prêt.",
+  "cut": [
+   18.0,
+   "L’IA lit les infos et remplit ta fiche toute seule.",
+   "En quelques secondes, c’est prêt."
+  ]
+ },
+ {
+  "a": 19.969,
+  "b": 27.225,
+  "at": 27.2,
+  "text": "Ensuite, tout se gère au même endroit : les inscriptions, ton formulaire sur mesure, la liste des joueurs, les messages à tes inscrits.",
+  "cut": [
+   22.25,
+   "Ensuite, tout se gère au même endroit :",
+   "les inscriptions, ton formulaire sur mesure, la liste des joueurs, les messages à tes inscrits."
+  ]
+ },
+ {
+  "a": 27.434,
+  "b": 29.559,
+  "at": 36.4,
+  "text": "EBOK. Partout où ça game !"
+ },
+ {
+  "a": 29.733,
+  "b": 32.508,
+  "at": 39.0,
+  "text": "Dispo dès maintenant sur ebok.fr."
+ }
+]
