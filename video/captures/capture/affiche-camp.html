@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Imp; src: url(../public/fonts/Impact.ttf); }
+@font-face { font-family: Arc; font-weight: 700; src: url(../public/fonts/archivo-700.woff2); }
+@font-face { font-family: Arc; font-weight: 500; src: url(../public/fonts/archivo-500.woff2); }
+html, body { margin: 0; }
+.p { width: 1080px; height: 1440px; position: relative; overflow: hidden; background: #F28C28; font-family: Arc, sans-serif; color: #1B1A3A; }
+.sun { position: absolute; right: -160px; top: -160px; width: 760px; height: 760px; border-radius: 50%; background: #FFD25A; }
+.court { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; background: #1B4E8C; }
+.court::before { content: ''; position: absolute; left: 50%; top: 90px; width: 420px; height: 420px; margin-left: -210px; border: 10px solid rgba(255,255,255,0.55); border-radius: 50%; }
+.court::after { content: ''; position: absolute; left: 0; right: 0; top: 300px; border-top: 10px solid rgba(255,255,255,0.55); }
+.top { position: absolute; left: 70px; top: 70px; font: 700 34px Arc; letter-spacing: 8px; text-transform: uppercase; }
+h1 { position: absolute; left: 62px; top: 130px; margin: 0; font: 300px/0.86 Imp, Impact; text-transform: uppercase; color: #1B1A3A; }
+h1 span { color: #FFF6E6; display: block; }
+.ball { position: absolute; right: 90px; top: 520px; width: 330px; height: 330px; }
+.dates { position: absolute; left: 70px; top: 760px; background: #1B1A3A; color: #FFF6E6; font: 92px Imp, Impact; padding: 14px 30px; transform: rotate(-3deg); }
+.info { position: absolute; left: 70px; bottom: 300px; color: #FFF6E6; font: 700 48px Arc; line-height: 1.25; }
+.tags { position: absolute; left: 70px; bottom: 90px; display: flex; gap: 18px; }
+.tags span { background: #FFD25A; color: #1B1A3A; font: 700 36px Arc; padding: 12px 26px; border-radius: 99px; }
+</style></head>
+<body><div class="p">
+  <div class="sun"></div>
+  <div class="court"></div>
+  <div class="top">Lyon · U11 → U17</div>
+  <h1>Camp<span>d'été</span></h1>
+  <svg class="ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#E2641B" stroke="#1B1A3A" stroke-width="4"/><path d="M4 50h92M50 4v92M18 18c18 14 18 50 0 64M82 18c-18 14-18 50 0 64" fill="none" stroke="#1B1A3A" stroke-width="4"/></svg>
+  <div class="dates">12 → 16 JUILLET</div>
+  <div class="info">5 jours · pension complète<br>ou externe · tous niveaux</div>
+  <div class="tags"><span>Technique</span><span>Matchs</span><span>Vidéo</span></div>
+</div></body></html>
