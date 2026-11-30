@@ -1,0 +1,25 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+const { EV } = JSON.parse(fs.readFileSync(__dirname + '/seed-camp.json', 'utf8'));
+const OUT = process.argv[2];
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: 'fr-FR' });
+  await ctx.addCookies([{ name: 'test_uid', value: 'orga', domain: '127.0.0.1', path: '/' }]);
+  await ctx.addInitScript(() => { try { localStorage.setItem('ebok_intro_vue', '1'); } catch (e) {} });
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept());
+  await p.goto('http://127.0.0.1:8790/'); await p.waitForTimeout(2500);
+  await p.evaluate(() => window.EBOK.onAuthChanged({ uid: 'orga', email: 'orga@test.fr', displayName: 'Olivia Orga', getIdToken: async () => null }, {}, false));
+  await p.waitForTimeout(800); await p.evaluate(() => { if (typeof closeOnboarding === 'function') closeOnboarding(); });
+  await p.addStyleTag({ content: '#ebokBandeau{display:none !important} html{scroll-snap-type:none !important}' });
+  const go = async (sous) => { await p.evaluate(([id, s]) => { orga.sel = id; orga.sous = s; window.mesOnglet = 'organise'; showPage('mes'); }, [EV, sous]); await p.waitForTimeout(2000); };
+  const vers = async (sel, dy = -80) => { await p.evaluate(([s, dy]) => { const e = document.querySelector(s); if (e) { e.scrollIntoView({ block: 'start' }); scrollBy(0, dy); } }, [sel, dy]); await p.waitForTimeout(500); };
+  await go('reglages');
+  await vers('#fmTarifs', -110); await p.screenshot({ path: OUT + '/p-orga-tarifs.png' });
+  await vers('#fmRepas', -90); await p.screenshot({ path: OUT + '/p-orga-logistique.png' });
+  await vers('#fmPointage', -120); await p.screenshot({ path: OUT + '/p-orga-rappel.png' });
+  await go('stats'); await vers('[data-sous="stats"]', -80); await p.screenshot({ path: OUT + '/p-orga-stats.png' });
+  await go('equipe');
+  const r = await p.evaluate(async () => { const i = document.getElementById('odMail'); if (!i) return 'pas de formulaire'; i.value = 'coach.dupont@demo.fr'; document.getElementById('odInvite').requestSubmit(); await new Promise(r => setTimeout(r, 1500)); const e = document.getElementById('odTeamErr'); return e && !e.classList.contains('hidden') ? e.textContent : 'ok'; });
+  await p.waitForTimeout(1200); await vers('[data-sous="equipe"]', -80); await p.screenshot({ path: OUT + '/p-orga-equipe.png' });
+  console.log('invitation:', r, 'erreurs', errs); await b.close();
+})();

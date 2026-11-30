@@ -45,7 +45,7 @@ def marque():
     return f'<div class="marque"><img src="{F("v5/logo-ebok.png")}"></div>'
 def insta(c=PAPER):
     return f'<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r=".9" fill="{c}" stroke="none"/></svg>'
-N = 9
+N = 12
 def contenu(i, kicker, t1, t2, sous, img, dy=0, anneau=None):
     return HEAD + f'''<div class="fond-encre"></div>
 <div class="haut"><span class="kicker">{kicker}</span><h1>{t1}<br><b>{t2}</b></h1><p class="sous">{sous}</p></div>
@@ -58,14 +58,23 @@ S.append(HEAD + f'''<div class="fond-bx"></div><img class="filigrane" src="{F("v
 <p class="sous">Publier, gérer les inscriptions, préparer le jour J : sur EBOK, tout est gratuit.</p></div>
 {tel("p-publier-rempli.png", 0, None, 70, 700, -8, 430)}{tel("p-orga-jourj.png", 0, None, 580, 700, 8, 430)}{tel("p-orga-dash.png", 150, None, 325, 640, 0, 430)}
 <div style="position:absolute;right:70px;top:78px;font:700 30px JBM,monospace;color:{PAPER};opacity:.85">GLISSE →</div></body></html>''')
-S.append(contenu(2, 'PUBLIER', 'Glisse ton affiche,', 'l’IA fait le reste.', 'Elle lit les infos et remplit ta fiche. Tu vérifies, tu publies.', 'p-publier-rempli.png', 110))
-S.append(contenu(3, 'FORMULAIRE', 'Ton formulaire', 'sur mesure.', 'Date de naissance, poste, taille, licence, autorisations : tu choisis les questions.', 'p-orga-form.png', 40))
-S.append(contenu(4, 'INSCRIPTIONS', 'Tu valides', 'les inscriptions.', 'Demandes à traiter, places restantes, vues de la fiche : tout se suit en direct.', 'p-orga-dash.png', 330, (15, 505, 360, 233)))
-S.append(contenu(5, 'FICHE JOUEUR', 'Chaque inscrit,', 'toutes ses infos.', 'Réponses, documents, tarif, repas, hébergement et suivi du paiement.', 'p-orga-inscrit.png', 300))
-S.append(contenu(6, 'MESSAGES', 'Un message', 'à tous tes inscrits.', 'Tu choisis les destinataires, ça part direct par e-mail.', 'p-orga-message.png', 150, (31, 192, 328, 616)))
-S.append(contenu(7, 'JOUR J', 'Le pointage', 'au QR code.', 'Chaque joueur montre son QR code, tu scannes : il est pointé présent.', 'p-orga-jourj.png', 150))
-S.append(contenu(8, 'EXPORT', 'Ta liste en Excel,', 'PDF ou CSV.', 'Toutes les inscriptions exportées en un clic, quand tu veux.', 'p-orga-export.png', 330, (7, 484, 170, 107)))
-# 9. Fin
+# 2. Fini le bricolage
+CHIPS = [('Formulaire Google', -4, 120), ('Listing Excel', 3, 330), ('Flyer Canva', -2, 140), ('Groupe WhatsApp', 4, 300), ('Gestion au bloc-notes', -3, 170)]
+S.append(HEAD + f'''<div class="fond-encre"></div>
+<div class="haut"><span class="kicker">AVANT</span><h1>Fini<br><b>le bricolage.</b></h1></div>
+<div class="num">02/{N:02d}</div>
+<div style="position:absolute;left:0;right:0;top:500px">''' + ''.join(f'''<div style="margin:0 0 34px {x}px;transform:rotate({r}deg);display:inline-block;position:relative;font:700 52px Archivo;background:#2A2622;color:{DIM};padding:16px 34px 20px;border-radius:{forme(30)};box-shadow:0 20px 50px rgba(0,0,0,.45)">{t}<span style="position:absolute;left:18px;right:18px;top:50%;height:7px;background:{ACC};border-radius:4px;transform:rotate(-2deg)"></span></div><br>''' for t, r, x in CHIPS) + f'''</div>
+<div style="position:absolute;left:80px;bottom:90px;font:300 64px/1.1 Unbounded;letter-spacing:-.025em">Tout est sur <b style="font-weight:700;color:{ACCL}">EBOK.</b></div></body></html>''')
+S.append(contenu(3, 'PUBLIER', 'Glisse ton affiche,', 'l’IA fait le reste.', 'Elle lit les infos et remplit ta fiche. Tu vérifies, tu publies.', 'p-publier-rempli.png', 110))
+S.append(contenu(4, 'FORMULAIRE', 'Ton formulaire', 'sur mesure.', 'Date de naissance, poste, taille, licence, autorisations : tu choisis les questions.', 'p-orga-form.png', 40))
+S.append(contenu(5, 'CAMPS & STAGES', 'Tarifs, repas,', 'hébergement.', 'Plusieurs tarifs et options, formule de repas, chambres et groupes : tout se règle dans le formulaire.', 'p-orga-tarifs.png', 40))
+S.append(contenu(6, 'INSCRIPTIONS', 'Tu valides', 'les inscriptions.', 'Demandes à traiter, places restantes, vues de la fiche : tout se suit en direct.', 'p-orga-dash.png', 330, (15, 505, 360, 233)))
+S.append(contenu(7, 'FICHE JOUEUR', 'Chaque inscrit,', 'toutes ses infos.', 'Réponses, documents, tarif, repas, hébergement et suivi du paiement.', 'p-orga-inscrit.png', 300))
+S.append(contenu(8, 'MESSAGES', 'Un message', 'à tous tes inscrits.', 'Tu choisis les destinataires, ça part direct par e-mail.', 'p-orga-message.png', 150, (31, 192, 328, 616)))
+S.append(contenu(9, 'JOUR J', 'Le pointage', 'au QR code.', 'Tu scannes le QR code de chaque joueur. Et la veille, un rappel part tout seul par e-mail.', 'p-orga-jourj.png', 150))
+S.append(contenu(10, 'EXPORT', 'Ta liste en Excel,', 'PDF ou CSV.', 'Toutes les inscriptions exportées en un clic, quand tu veux.', 'p-orga-export.png', 330, (7, 484, 170, 107)))
+S.append(contenu(11, 'EN ÉQUIPE', 'Gère ton event', 'à plusieurs.', 'Invite tes co-organisateurs : ils gèrent les inscrits, les documents et les messages avec toi.', 'p-orga-equipe.png', 110))
+# 12. Fin
 S.append(HEAD + f'''<div class="fond-bx"></div><img class="filigrane" src="{F("v5/logo-ebok.png")}">
 <div style="position:absolute;left:0;right:0;top:250px;text-align:center">
 <img src="{F("v5/logo-ebok.png")}" style="width:520px;filter:drop-shadow(0 30px 70px rgba(0,0,0,.5))">
