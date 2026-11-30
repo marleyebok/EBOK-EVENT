@@ -45,48 +45,68 @@ def marque():
     return f'<div class="marque"><img src="{F("v5/logo-ebok.png")}"></div>'
 def insta(c=PAPER):
     return f'<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r=".9" fill="{c}" stroke="none"/></svg>'
-N = 13
+N = 14
 def contenu(i, kicker, t1, t2, sous, img, dy=0, anneau=None):
     return HEAD + f'''<div class="fond-encre"></div>
 <div class="haut"><span class="kicker">{kicker}</span><h1>{t1}<br><b>{t2}</b></h1><p class="sous">{sous}</p></div>
 <div class="num">{i:02d}/{N:02d}</div>{tel(img, dy, anneau)}</body></html>'''
+def contenu2(i, kicker, t1, t2, sous, img1, dy1, img2, dy2, a1=None, a2=None):
+    return HEAD + f'''<div class="fond-encre"></div>
+<div class="haut"><span class="kicker">{kicker}</span><h1>{t1}<br><b>{t2}</b></h1><p class="sous">{sous}</p></div>
+<div class="num">{i:02d}/{N:02d}</div>{tel(img1, dy1, a1, 60, 560, -4, 470)}{tel(img2, dy2, a2, 550, 600, 4, 470)}</body></html>'''
 S = []
-# 1. Couverture (= miniature Instagram : tout l'important au centre)
-S.append(HEAD + f"""<div class="fond-bx"></div><img class="filigrane" src="{F("v5/logo-ebok.png")}">
-<div class="haut" style="top:92px"><span class="kicker">ORGANISATEURS DE BASKET</span>
-<h1 style="font-size:84px;margin-top:30px">Centralise<br>la gestion<br><b>de tes events.</b></h1>
-<p class="sous" style="font-size:34px">Inscriptions, documents, paiements, jour J : tous les outils EBOK au même endroit.</p></div>
-<div style="position:absolute;right:66px;top:300px;transform:rotate(8deg);background:{PAPER};color:{ACC};font:700 40px Unbounded;padding:14px 28px 18px;border-radius:{forme(26)};box-shadow:0 18px 40px rgba(0,0,0,.35)">GRATUIT</div>
-{tel("p-publier-rempli.png", 0, None, 70, 820, -8, 430)}{tel("p-orga-jourj.png", 150, None, 580, 820, 8, 430)}{tel("p-orga-dash.png", 330, None, 325, 760, 0, 430)}
-<div style="position:absolute;right:70px;top:92px;font:700 30px JBM,monospace;color:{PAPER};opacity:.85">GLISSE →</div></body></html>""")
-# 2. Fini le bricolage
-CHIPS = [('Formulaire Google', -4, 120), ('Listing Excel', 3, 330), ('Flyer Canva', -2, 140), ('Groupe WhatsApp', 4, 300), ('Gestion au bloc-notes', -3, 170)]
-S.append(HEAD + f"""<div class="fond-encre"></div>
-<div class="haut"><span class="kicker">AVANT</span><h1>Fini<br><b>le bricolage.</b></h1></div>
-<div class="num">02/{N:02d}</div>
-<div style="position:absolute;left:0;right:0;top:500px">""" + ''.join(f"""<div style="margin:0 0 34px {x}px;transform:rotate({r}deg);display:inline-block;position:relative;font:700 52px Archivo;background:#2A2622;color:{DIM};padding:16px 34px 20px;border-radius:{forme(30)};box-shadow:0 20px 50px rgba(0,0,0,.45)">{t}<span style="position:absolute;left:18px;right:18px;top:50%;height:7px;background:{ACC};border-radius:4px;transform:rotate(-2deg)"></span></div><br>""" for t, r, x in CHIPS) + f"""</div>
-<div style="position:absolute;left:80px;bottom:90px;font:300 64px/1.1 Unbounded;letter-spacing:-.025em">Tout est sur <b style="font-weight:700;color:{ACCL}">EBOK.</b></div></body></html>""")
-S.append(contenu(3, 'PUBLIER AVEC L’IA', 'Ton affiche ou ton lien,', 'l’IA fait le reste.', 'Glisse ton flyer ou colle le lien de ta page : l’IA lit les infos et remplit ta fiche. Tu vérifies, tu publies.', 'p-publier-drop.png', 110, (31, 175, 328, 365)))
-S.append(contenu(4, 'FORMULAIRE', 'Ton formulaire', 'sur mesure.', 'Date de naissance, poste, taille, licence, autorisations : tu choisis les questions.', 'p-orga-form.png', 40))
-S.append(contenu(5, 'CAMPS & STAGES', 'Tarifs, repas,', 'hébergement.', 'Plusieurs tarifs et options, formule de repas, chambres et groupes : tout se règle dans le formulaire.', 'p-orga-tarifs.png', 40))
-S.append(contenu(6, 'INSCRIPTIONS', 'Tu valides', 'les inscriptions.', 'Demandes à traiter, places restantes, vues de la fiche : tout se suit en direct.', 'p-orga-dash.png', 330, (15, 505, 360, 233)))
-S.append(contenu(7, 'FICHE JOUEUR', 'Chaque inscrit,', 'toutes ses infos.', 'Réponses, tarif, repas, hébergement et suivi du paiement.', 'p-orga-inscrit.png', 300))
-S.append(contenu(8, 'DOCUMENTS', 'Les documents,', 'récoltés en ligne.', 'Autorisation parentale, droit à l’image : les familles les déposent, tu les vérifies et tu les valides.', 'p-orga-docs.png', 200, (43, 273, 304, 306)))
-S.append(contenu(9, 'MESSAGES', 'Un message', 'à tous tes inscrits.', 'Tu choisis les destinataires, ça part direct par e-mail.', 'p-orga-message.png', 150, (31, 192, 328, 616)))
-S.append(contenu(10, 'JOUR J', 'Le pointage', 'au QR code.', 'Tu scannes le QR code de chaque joueur. Et la veille, un rappel part tout seul par e-mail.', 'p-orga-jourj.png', 150))
-S.append(contenu(11, 'EXPORT', 'Ta liste en Excel,', 'PDF ou CSV.', 'Toutes les inscriptions exportées en un clic, quand tu veux.', 'p-orga-export.png', 330, (7, 484, 170, 107)))
-S.append(contenu(12, 'EN ÉQUIPE', 'Gère ton event', 'à plusieurs.', 'Invite tes co-organisateurs : ils gèrent les inscrits, les documents et les messages avec toi.', 'p-orga-equipe.png', 110))
-# 13. Fin : logo + « L'agenda du basket », l'appel à l'action, la signature
-S.append(HEAD + f"""<div class="fond-bx"></div>
-<div style="position:absolute;left:0;right:0;top:170px;text-align:center">
-<img src="{F("v5/logo-ebok.png")}" style="width:560px;filter:drop-shadow(0 30px 70px rgba(0,0,0,.45))">
-<div style="margin-top:26px;font:300 50px Unbounded;letter-spacing:-.02em;color:#F1E3E5">L’agenda du basket</div>
-<div style="width:120px;height:6px;background:{PAPER};opacity:.35;border-radius:3px;margin:70px auto 66px"></div>
-<div style="font:300 70px/1.15 Unbounded;letter-spacing:-.025em">Publie ton premier event,<br><b style="font-weight:700;color:#FFD9DD">c’est gratuit.</b></div>
-<div style="margin-top:56px;display:inline-flex;align-items:center;gap:16px;font:600 40px Archivo;border:3px solid rgba(244,240,231,.7);padding:16px 36px;border-radius:{forme(34)}">{insta()}Lien en bio</div>
+# 1. Couverture (= miniature Instagram) : le mot ORGANISATEURS en vedette
+S.append(HEAD + f"""<div class="fond-bx"></div><img class="filigrane" src="{F("v5/logo-ebok.png")}" style="opacity:.07">
+<div style="position:absolute;left:0;right:0;top:86px;text-align:center">
+<div style="font:700 30px JBM,monospace;letter-spacing:6px;color:#F1D3D7">TOURNOIS · CAMPS · STAGES · DÉTECTIONS</div>
+<div style="margin:26px auto 0;display:inline-block;transform:rotate(-3deg);background:{PAPER};color:{ACC};font:800 92px/1 Unbounded;letter-spacing:-.03em;padding:24px 36px 30px;border-radius:{forme(44)};box-shadow:0 26px 60px rgba(0,0,0,.4)">ORGANISATEURS</div>
+<div style="margin-top:44px;font:300 62px/1.12 Unbounded;letter-spacing:-.025em">Centralise la gestion<br><b style="font-weight:700;color:#FFD9DD">de tes events.</b></div>
 </div>
-<div style="position:absolute;left:0;right:0;bottom:80px;text-align:center;font:400 78px Tag,cursive;transform:rotate(-3deg)">Partout où <span style="color:#FFD9DD">ça game&nbsp;!</span></div>
+<div style="position:absolute;right:70px;top:640px;transform:rotate(8deg);background:{ACC};color:{PAPER};font:700 36px Unbounded;padding:12px 24px 16px;border-radius:{forme(24)};box-shadow:0 14px 34px rgba(0,0,0,.35);z-index:5">GRATUIT</div>
+{tel("p-publier-rempli.png", 0, None, 70, 860, -8, 430)}{tel("p-orga-jourj.png", 150, None, 580, 860, 8, 430)}{tel("p-orga-dash.png", 330, None, 325, 800, 0, 430)}
 </body></html>""")
+# 2. Fini le bricolage : outils barrés qui remplissent l'écran + bande EBOK
+CHIPS = [('Formulaire Google', -5, 70), ('Listing Excel', 4, 430), ('Flyer Canva', -3, 120), ('Groupe WhatsApp', 3, 330), ('Gestion au bloc-notes', -4, 60)]
+S.append(HEAD + f"""<div class="fond-encre"></div>
+<div class="haut"><span class="kicker">AVANT EBOK</span><h1 style="font-size:96px">Fini<br><b>le bricolage.</b></h1></div>
+<div class="num">02/{N:02d}</div>
+<div style="position:absolute;left:0;right:0;top:470px">""" + ''.join(f"""<div style="margin:0 0 26px {x}px;transform:rotate({r}deg);display:inline-block;position:relative;font:700 64px Archivo;background:#2A2622;color:#BDB5A9;padding:18px 40px 24px;border-radius:{forme(34)};box-shadow:0 20px 50px rgba(0,0,0,.45)">{t}<span style="position:absolute;left:20px;right:20px;top:52%;height:9px;background:{ACC};border-radius:5px;transform:rotate(-3deg)"></span></div><br>""" for t, r, x in CHIPS) + f"""</div>
+<div style="position:absolute;left:-40px;right:-40px;bottom:70px;transform:rotate(-3deg);background:{ACC};padding:26px 0 32px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)"><span style="font:300 64px Unbounded;letter-spacing:-.02em">Tout est sur </span><img src="{F("v5/logo-ebok.png")}" style="height:84px;vertical-align:-18px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))"></div></body></html>""")
+S.append(contenu(3, 'CRÉER', 'Crée ta fiche event', 'sans effort.', 'Glisse ton affiche ou colle ton lien (site, billetterie, page) : l’IA remplit tout. Tu vérifies, tu publies.', 'p-publier-drop.png', 110, (31, 175, 328, 365)))
+S.append(contenu(4, 'DIFFUSER', 'Diffuse ton event', 'à toute la commu.', 'Ta fiche apparaît sur la carte et dans la recherche de tous les basketteurs. Les joueurs qui ont une alerte sont prévenus par e-mail.', 'p-map-apercu.png', 250, (21, 507, 340, 257)))
+S.append(contenu2(5, 'INSCRIPTIONS', 'Gère les inscriptions', 'et ton formulaire.', 'Tu choisis tes questions, les demandes arrivent, tu valides en un clic.', 'p-orga-form.png', 40, 'p-orga-dash.png', 330, None, (15, 505, 360, 233)))
+S.append(contenu(6, 'DOCUMENTS', 'Récolte et gère', 'les documents.', 'Autorisation parentale, droit à l’image : les familles les déposent en ligne, tu les vérifies et tu les valides.', 'p-orga-docs.png', 200, (43, 273, 304, 306)))
+S.append(contenu2(7, 'ORGANISATION', 'Crée tes groupes', 'et tes listings.', 'Groupes, chambres, catégories : chaque inscrit est rangé, ta liste est toujours à jour.', 'p-orga-logistique.png', 60, 'p-orga-liste.png', 280))
+S.append(contenu(8, 'CAMPS & STAGES', 'Tarifs, repas,', 'hébergement.', 'Plusieurs tarifs et options, formule de repas, pensionnaire ou externe : tout se règle dans le formulaire.', 'p-orga-tarifs.png', 40))
+S.append(contenu(9, 'FICHE JOUEUR', 'Chaque inscrit,', 'toutes ses infos.', 'Réponses, tarif, repas, hébergement et suivi du paiement.', 'p-orga-inscrit.png', 300))
+S.append(contenu(10, 'MESSAGES', 'Un message', 'à tous tes inscrits.', 'Tu choisis les destinataires, ça part direct par e-mail.', 'p-orga-message.png', 150, (31, 192, 328, 616)))
+S.append(contenu(11, 'JOUR J', 'Le pointage', 'au QR code.', 'Tu scannes le QR code de chaque joueur. Et la veille, un rappel part tout seul par e-mail.', 'p-orga-jourj.png', 150))
+S.append(contenu(12, 'EXPORT', 'Ta liste en Excel,', 'PDF ou CSV.', 'Toutes les inscriptions exportées en un clic, quand tu veux.', 'p-orga-export.png', 330, (7, 484, 170, 107)))
+S.append(contenu(13, 'EN ÉQUIPE', 'Gère ton event', 'à plusieurs.', 'Invite tes co-organisateurs : ils gèrent les inscrits, les documents et les messages avec toi.', 'p-orga-equipe.png', 110))
+# 14. Fin — 3 propositions qui gardent tous les éléments
+FIN = {}
+# A : mur d'affiches en fond, carte claire au centre
+AFF = ['1', '3', '5', '6', '7', '8', '10', '11', '12', 'quanrise', '9', '1']
+mur = ''.join(f'<img src="{F("v5/aff/"+a+".jpg")}" style="position:absolute;left:{(k%3)*370-30}px;top:{(k//3)*360-40}px;width:380px;height:380px;object-fit:cover;transform:rotate({(-4,3,-2,5)[k%4]}deg);border-radius:{forme(30)}">' for k, a in enumerate(AFF))
+FIN['A'] = HEAD + f"""<div style="position:absolute;inset:0;background:#2A0A10">{mur}</div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,15,24,.82),rgba(51,9,15,.9));backdrop-filter:blur(3px)"></div>
+<div style="position:absolute;left:0;right:0;top:110px;text-align:center"><img src="{F("v5/logo-ebok.png")}" style="width:480px;filter:drop-shadow(0 26px 60px rgba(0,0,0,.5))">
+<div style="margin-top:20px;font:300 46px Unbounded;color:#F1E3E5">L’agenda du basket</div></div>
+<div style="position:absolute;left:90px;right:90px;top:560px;background:{PAPER};color:{INK};border-radius:{forme(50)};padding:56px 50px 60px;text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.5)">
+<div style="font:300 64px/1.15 Unbounded;letter-spacing:-.025em">Publie ton<br>premier event,<br><b style="font-weight:700;color:{ACC}">c’est gratuit.</b></div>
+<div style="margin-top:40px;display:inline-flex;align-items:center;gap:16px;font:700 42px Archivo;color:{PAPER};background:{ACC};padding:18px 40px 22px;border-radius:{forme(34)}">{insta()}Lien en bio</div></div>
+<div style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font:400 84px Tag,cursive;transform:rotate(-3deg)">Partout où <span style="color:#FFD9DD">ça game&nbsp;!</span></div></body></html>"""
+# B : signature géante en haut, logo + appel à l'action en bas, téléphone qui dépasse
+FIN['B'] = HEAD + f"""<div class="fond-bx"></div><img class="filigrane" src="{F("v5/logo-ebok.png")}" style="opacity:.06">
+<div style="position:absolute;left:60px;right:60px;top:90px;font:400 150px/1 Tag,cursive;transform:rotate(-4deg)">Partout où<br><span style="color:#FFD9DD;margin-left:120px">ça game&nbsp;!</span></div>
+{tel("p-home.png", 0, None, 560, 560, 7, 470)}
+<div style="position:absolute;left:80px;top:520px;width:470px">
+<img src="{F("v5/logo-ebok.png")}" style="width:380px;filter:drop-shadow(0 20px 50px rgba(0,0,0,.45))">
+<div style="margin-top:14px;font:300 38px Unbounded;color:#F1E3E5">L’agenda du basket</div>
+<div style="margin-top:64px;font:300 56px/1.15 Unbounded;letter-spacing:-.025em">Publie ton<br>premier event,<br><b style="font-weight:700;color:#FFD9DD">c’est gratuit.</b></div>
+<div style="margin-top:44px;display:inline-flex;align-items:center;gap:16px;font:700 40px Archivo;color:{ACC};background:{PAPER};padding:18px 36px 22px;border-radius:{forme(34)};box-shadow:0 18px 40px rgba(0,0,0,.35)">{insta(ACC)}Lien en bio</div></div></body></html>"""
+for k, h in FIN.items():
+    open(os.path.join(D, 'slides', f'slide-14{k.lower()}.html'), 'w').write(h)
 for i, h in enumerate(S, 1):
     open(os.path.join(D, 'slides', f'slide-{i:02d}.html'), 'w').write(h)
 print(len(S), 'slides')
