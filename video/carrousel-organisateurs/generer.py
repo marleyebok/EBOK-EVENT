@@ -60,7 +60,7 @@ S.append(HEAD + f"""<div class="fond-bx"></div><img class="filigrane" src="{F("v
 <div style="position:absolute;left:0;right:0;top:86px;text-align:center">
 <div style="font:700 30px JBM,monospace;letter-spacing:6px;color:#F1D3D7">TOURNOIS · CAMPS · STAGES · DÉTECTIONS</div>
 <div style="margin:26px auto 0;display:inline-block;transform:rotate(-3deg);background:{PAPER};color:{ACC};font:800 92px/1 Unbounded;letter-spacing:-.03em;padding:24px 36px 30px;border-radius:{forme(44)};box-shadow:0 26px 60px rgba(0,0,0,.4)">ORGANISATEURS</div>
-<div style="margin-top:44px;font:300 62px/1.12 Unbounded;letter-spacing:-.025em">Centralise la gestion<br><b style="font-weight:700;color:#FFD9DD">de tes events.</b></div>
+<div style="margin-top:40px;font:300 60px/1.12 Unbounded;letter-spacing:-.025em">Diffuse et centralise<br>la gestion <b style="font-weight:700;color:#FFD9DD">de tes events.</b></div>
 </div>
 <div style="position:absolute;right:70px;top:640px;transform:rotate(8deg);background:{ACC};color:{PAPER};font:700 36px Unbounded;padding:12px 24px 16px;border-radius:{forme(24)};box-shadow:0 14px 34px rgba(0,0,0,.35);z-index:5">GRATUIT</div>
 {tel("p-publier-rempli.png", 0, None, 70, 860, -8, 430)}{tel("p-orga-jourj.png", 150, None, 580, 860, 8, 430)}{tel("p-orga-dash.png", 330, None, 325, 800, 0, 430)}
@@ -86,18 +86,12 @@ S.append(contenu(13, 'EN ÉQUIPE', 'Gère ton event', 'à plusieurs.', 'Invite t
 # 14. Fin — 3 propositions qui gardent tous les éléments
 FIN = {}
 # A : mur d'affiches en fond, carte claire au centre
-AFF = ['1', '3', '5', '6', '7', '8', '10', '11', '12', 'quanrise', '9', '1']
+AFF = ['1', '3', '5', '6', '7', '8', '10', '11', '12', 'quanrise', '5', '1']  # sans « 9 » (Fly Future, fond blanc)
 mur = ''.join(f'<img src="{F("v5/aff/"+a+".jpg")}" style="position:absolute;left:{(k%3)*370-30}px;top:{(k//3)*360-40}px;width:380px;height:380px;object-fit:cover;transform:rotate({(-4,3,-2,5)[k%4]}deg);border-radius:{forme(30)}">' for k, a in enumerate(AFF))
-FIN['A'] = HEAD + f"""<div style="position:absolute;inset:0;background:#2A0A10">{mur}</div>
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,15,24,.82),rgba(51,9,15,.9));backdrop-filter:blur(3px)"></div>
-<div style="position:absolute;left:0;right:0;top:110px;text-align:center"><img src="{F("v5/logo-ebok.png")}" style="width:480px;filter:drop-shadow(0 26px 60px rgba(0,0,0,.5))">
-<div style="margin-top:20px;font:300 46px Unbounded;color:#F1E3E5">L’agenda du basket</div></div>
-<div style="position:absolute;left:90px;right:90px;top:560px;background:{PAPER};color:{INK};border-radius:{forme(50)};padding:56px 50px 60px;text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.5)">
-<div style="font:300 64px/1.15 Unbounded;letter-spacing:-.025em">Publie ton<br>premier event,<br><b style="font-weight:700;color:{ACC}">c’est gratuit.</b></div>
-<div style="margin-top:40px;display:inline-flex;align-items:center;gap:16px;font:700 42px Archivo;color:{PAPER};background:{ACC};padding:18px 40px 22px;border-radius:{forme(34)}">{insta()}Lien en bio</div></div>
-<div style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font:400 84px Tag,cursive;transform:rotate(-3deg)">Partout où <span style="color:#FFD9DD">ça game&nbsp;!</span></div></body></html>"""
-# B : signature géante en haut, logo + appel à l'action en bas, téléphone qui dépasse
-FIN['B'] = HEAD + f"""<div class="fond-bx"></div><img class="filigrane" src="{F("v5/logo-ebok.png")}" style="opacity:.06">
+FOND_AFFICHES = f"""<div style="position:absolute;inset:0;background:#2A0A10">{mur}</div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,15,24,.84),rgba(51,9,15,.9));backdrop-filter:blur(3px)"></div>"""
+# Fin retenue : signature géante, logo + appel à l'action, téléphone, sur le mur d'affiches
+FIN['14'] = HEAD + FOND_AFFICHES + f"""
 <div style="position:absolute;left:60px;right:60px;top:90px;font:400 150px/1 Tag,cursive;transform:rotate(-4deg)">Partout où<br><span style="color:#FFD9DD;margin-left:120px">ça game&nbsp;!</span></div>
 {tel("p-home.png", 0, None, 560, 560, 7, 470)}
 <div style="position:absolute;left:80px;top:520px;width:470px">
@@ -106,7 +100,7 @@ FIN['B'] = HEAD + f"""<div class="fond-bx"></div><img class="filigrane" src="{F(
 <div style="margin-top:64px;font:300 56px/1.15 Unbounded;letter-spacing:-.025em">Publie ton<br>premier event,<br><b style="font-weight:700;color:#FFD9DD">c’est gratuit.</b></div>
 <div style="margin-top:44px;display:inline-flex;align-items:center;gap:16px;font:700 40px Archivo;color:{ACC};background:{PAPER};padding:18px 36px 22px;border-radius:{forme(34)};box-shadow:0 18px 40px rgba(0,0,0,.35)">{insta(ACC)}Lien en bio</div></div></body></html>"""
 for k, h in FIN.items():
-    open(os.path.join(D, 'slides', f'slide-14{k.lower()}.html'), 'w').write(h)
+    open(os.path.join(D, 'slides', f'slide-{k}.html'), 'w').write(h)
 for i, h in enumerate(S, 1):
     open(os.path.join(D, 'slides', f'slide-{i:02d}.html'), 'w').write(h)
 print(len(S), 'slides')

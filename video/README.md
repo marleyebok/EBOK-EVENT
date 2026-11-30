@@ -64,3 +64,10 @@ l'environnement de travail de Claude (chemins absolus, serveur local sur :8790) 
 - Polices : Unbounded, Archivo, JetBrains Mono, Sedgwick Ave Display (Google Fonts, licence OFL).
 - Démo « l'IA remplit ta fiche » : réponse de l'IA simulée avec les vraies infos de COURCUTS.
   Outils organisateur : camp de démo fictif (joueurs inventés).
+
+## À faire plus tard
+
+- **Carrousel « Joueurs »** (même principe que `carrousel-organisateurs/`) : sa **première image**
+  reprend le design de la **dernière slide du carrousel organisateurs** (`slide-14` :
+  « Partout où ça game ! » géant, logo + « L’agenda du basket », téléphone, sur le mur
+  d’affiches bordeaux), adapté aux joueurs.
