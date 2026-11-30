@@ -1,7 +1,7 @@
 # Carrousel « Organisateurs » — légende Instagram (post épinglé)
 
 Centralise la gestion de tes events avec EBOK 🏀
-Tournois, camps, stages, détections : fini le formulaire Google, le listing Excel et la gestion au bloc-notes : sur EBOK, tous tes outils sont au même endroit. Et c’est gratuit.
+Tournois, camps, stages, détections : fini le formulaire Google, le listing Excel et la gestion au bloc-notes. Sur EBOK, tous tes outils sont au même endroit, et c’est gratuit.
 
 ➊ Ton affiche ou ton lien : l’IA remplit ta fiche
 ➋ Ton formulaire d’inscription sur mesure
