@@ -1814,15 +1814,18 @@ function wireRegionPanel(panel){
 /* =========================================================
    CREATE EVENT PAGE
    ========================================================= */
-/* Valeur du profil diffuseur (renseigné sur /compte/profil), chaîne vide si absent. */
-function org(key){
-  return (currentProfile && currentProfile[key]) ? String(currentProfile[key]) : '';
-}
-
 /* Pré-remplit le bloc « organisateur » du formulaire de publication avec le
    profil diffuseur. On ne touche QU'AUX champs laissés vides : une saisie en
    cours n'est jamais écrasée. */
 function prefillOrgFromProfile(){
+  // L'admin publie surtout pour d'autres clubs : ses coordonnées ne doivent
+  // ni remplir la fiche, ni être réécrites par celles de chaque événement.
+  const garder = document.getElementById('c-save-contact');
+  if(garder){
+    const ligne = garder.closest('label');
+    if(ligne) ligne.classList.toggle('hidden', currentIsAdmin);
+    if(currentIsAdmin) garder.checked = false;
+  }
   // Fiche organisateur (js/fiche-orga.js) : case « Pré-remplir » à cocher.
   if(typeof foMajCasePublication === 'function'){ foMajCasePublication(); return; }
   const p = currentProfile || {};
@@ -1847,7 +1850,7 @@ function prefillOrgFromProfile(){
    cochée par défaut). Les champs laissés vides n'effacent rien. */
 async function memoriserContact(){
   const coche = document.getElementById('c-save-contact');
-  if(!coche || !coche.checked || !currentUser) return;
+  if(!coche || !coche.checked || !currentUser || currentIsAdmin) return;
   if(!window.EBOK_DATA || typeof window.EBOK_DATA.updateUserProfile !== 'function') return;
   const val = id => (document.getElementById(id)?.value || '').trim();
   const contact = {
@@ -2010,12 +2013,15 @@ function initCreatePage(){
       visibility: 'standard',
       status,
       userId: currentUser ? currentUser.uid : null,
+      // Uniquement ce qui est dans le formulaire : un champ laissé vide reste
+      // vide. Le pré-remplissage par la fiche organisateur se fait à l'écran
+      // (case « Pré-remplir »), jamais en douce à l'envoi.
       org: {
-        name: val('c-orgname') || org('orgname') || (currentProfile && currentProfile.name) || 'Organisateur',
-        insta: (val('c-insta') || org('orginsta')).replace(/^@/, ''),
-        site: val('c-site') || org('orgsite'),
-        tel: val('c-tel') || org('orgtel'),
-        email: val('c-email') || org('orgemail') || (currentUser ? currentUser.email : '')
+        name: val('c-orgname'),
+        insta: val('c-insta').replace(/^@/, ''),
+        site: val('c-site'),
+        tel: val('c-tel'),
+        email: val('c-email')
       }
     };
 

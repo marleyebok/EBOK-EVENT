@@ -200,6 +200,8 @@ function foMajCasePublication(){
   document.getElementById('foPrefillDetail').textContent = [p.orgname, p.orgtel, p.orgemail, [p.orgsalle, p.orgville].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
   const c = document.getElementById('c-fiche-orga');
   if(!c.dataset.branche){ c.dataset.branche = '1'; c.addEventListener('change', ()=> c.dataset.touche = '1'); }
-  if(!c.dataset.touche) c.checked = true;
+  // Cochée d'office pour un organisateur qui publie ses propres événements ;
+  // jamais pour l'admin, qui publie pour d'autres clubs.
+  if(!c.dataset.touche) c.checked = !(typeof currentIsAdmin !== 'undefined' && currentIsAdmin);
   if(c.checked) foAppliquer(true);
 }
