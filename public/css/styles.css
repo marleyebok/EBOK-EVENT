@@ -3726,7 +3726,11 @@ body:has(#page-event.active .fm-bar) .tabbar{display:none;}
 .fm.fw .fw-tete .fm-acts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;}
 .fm.fw .fw-tete .fm-act,.fm.fw .fw-tete .fm-act.fav-btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff;padding:0 18px;}
 .fm.fw .fw-tete .fav-btn.active{color:#fff;border-color:#fff;}
-.fm.fw .fw-tete .fm-admin .edit-inline{color:#fff;border-color:rgba(255,255,255,.35);}
+/* Outils admin sur le haut de fiche : fond crème opaque et texte noir, lisibles
+   quelle que soit l'affiche floutée derrière (claire ou sombre). */
+.fm.fw .fw-tete .fm-admin .edit-inline{background:#F7F3EC;color:#1C1A17;border-color:#F7F3EC;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.fm.fw .fw-tete .fm-admin .edit-inline:hover{background:#fff;border-color:var(--accent);color:#1C1A17;}
+.fm.fw .fw-tete .fm-admin .edit-inline.edit-danger{color:#B3261E;}
 .fm.fw .fm-pop{position:absolute;left:0;right:auto;top:calc(100% + 8px);bottom:auto;width:270px;}
 .fw-corps{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:44px;padding:24px 0 0;align-items:start;}
 .fm.fw .fm-tabs{position:static;margin:0;padding:0;}
