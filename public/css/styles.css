@@ -2749,6 +2749,17 @@ input,select,textarea{font-family:var(--font-body);}
 .mes-tab .ico{width:18px;height:18px;color:var(--chalk-mute);}
 .mes-tab[aria-selected="true"]{color:var(--chalk);box-shadow:inset 0 -2px 0 var(--accent);}
 .mes-n{font:500 12px var(--font-mono);color:var(--chalk-mute);}
+/* Téléphone : les 4 onglets tiennent sur la largeur, sans glisser (icône
+   au-dessus du libellé, compteur en pastille). « Mes inscriptions » devient
+   « Inscriptions » (.mes-long / .mes-mobile). Les sous-onglets de « J'organise » (.od-tabs) ne bougent pas. */
+@media (max-width:600px){
+  .mes-tabs{gap:0;}
+  .mes-tabs > .mes-tab{position:relative;flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:4px;height:60px;padding:0 2px;font-size:12.5px;}
+  .mes-tabs > .mes-tab .ico{width:20px;height:20px;}
+  .mes-tabs > .mes-tab .mes-n{position:absolute;top:6px;left:calc(50% + 12px);font-size:10.5px;}
+  .mes-long{display:none;}
+}
+@media (min-width:601px){ .mes-mobile{display:none;} }
 .mes-panel[hidden]{display:none;}
 .mes-panel > .section-hint{margin:0 0 16px;}
 .empty-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;}
