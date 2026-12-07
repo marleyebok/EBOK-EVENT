@@ -1,19 +1,17 @@
-# Carrousels Instagram de lancement
+# Lancement Instagram : vidéo + 2 carrousels
 
-Trois carrousels avec la même identité visuelle (format 4:5, 1080×1350), à publier
-avant la diffusion du site, **dans cet ordre** : sur la grille du profil, les trois
-couvertures bordeaux se suivent (1/3, 2/3, 3/3).
-
-| Ordre | Carrousel | Slides | Fichiers |
+| Ordre | Post | Contenu | Fichiers |
 |---|---|---|---|
-| 1 | Présentation générale | 6 | `png/a-01.png` → `a-06.png` |
-| 2 | Joueurs | 7 | `png/b-01.png` → `b-07.png` |
-| 3 | Organisateurs | 7 | `png/c-01.png` → `c-07.png` |
+| 1 | Vidéo de lancement (Reel, 42 s) | Présentation générale | `../livraison/EBOK-lancement-video.mp4` |
+| 2 | Carrousel Joueurs | 8 slides | `png/b-01.png` → `b-08.png` |
+| 3 | Carrousel Organisateurs | 8 slides | `png/c-01.png` → `c-08.png` |
 
-Pour poster dans l'ordre 1, 2, 3 de gauche à droite sur la grille : publier
-**d'abord le 3 (Organisateurs), puis le 2, puis le 1** (le plus récent s'affiche en premier).
+Les slides `a-*` (ancien carrousel « Présentation ») sont remplacées par la vidéo.
 
-Aperçus : `planche-a.png`, `planche-b.png`, `planche-c.png`.
+Couvertures : 5 pistes pour distinguer Joueurs et Organisateurs dans `maquettes/`
+(aperçu : `maquettes/planche-maquettes.png`). La couverture retenue remplacera `b-01` et `c-01`.
+
+Aperçus : `planche-b.png`, `planche-c.png`.
 
 ## Identité visuelle
 
@@ -34,15 +32,16 @@ Aperçus : `planche-a.png`, `planche-b.png`, `planche-c.png`.
 
 ```bash
 python3 generer.py && node rendre.cjs && python3 planche.py
+python3 maquettes.py && node rendre.cjs maquettes
 ```
 
 ## Légendes
 
-### 1. Présentation générale
+### 1. Vidéo de lancement
 
 L'agenda du basket français est en ligne 🏀
 
-Tournois, camps, stages, 3x3, détections : tous les events basket sur une seule carte de France, et déjà plus de 90 en ligne.
+Tournois, camps, stages, 3x3, détections : tous les events basket sur une seule carte de France, avec des dizaines d'events déjà référencés.
 
 Tu joues ? Trouve ton prochain event près de chez toi.
 Tu organises ? Publie le tien en envoyant simplement ton affiche.
@@ -63,6 +62,7 @@ Sur EBOK :
 ▪ tu as toutes les infos sur une fiche : dates, lieu, prix, catégories, places
 ▪ tu t'inscris en direct, ta fiche joueur remplit le formulaire
 ▪ tu crées une alerte et tu es prévenu dès qu'un event te correspond
+▪ tu retrouves tes inscriptions, tes favoris et tes alertes dans ton compte, avec ton QR code d'entrée pour le jour J
 
 Exemple : COURCUTS Showcase, la détection U15 à U21 des 2 et 3 janvier à Bordeaux.
 
@@ -77,6 +77,7 @@ Clubs, coachs, organisateurs : ton affiche suffit pour publier ton event.
 ▪ Envoie ton affiche ou ton lien, l'IA remplit la fiche
 ▪ Tu relis, tu publies : ton event apparaît sur la carte, dans la recherche et dans les alertes des joueurs
 ▪ Les inscriptions arrivent dans ton espace, tu valides et tu suis les paiements
+▪ Autorisation parentale, droit à l'image : les familles déposent les documents en ligne, tu les valides
 ▪ Un message à tous tes inscrits en un envoi
 ▪ Le jour J, pointage au QR code, rappel automatique la veille, export Excel, PDF ou CSV
 
