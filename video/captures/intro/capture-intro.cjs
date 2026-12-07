@@ -1,0 +1,22 @@
+// Capture l’intro animée de ebok.fr (/?intro=1) image par image pour V5Lancement.
+// node captures/intro/capture-intro.cjs remotion/public/v6/intro   (environ 1 min 30)
+const { chromium } = require('playwright');
+(async () => {
+  const out = process.argv[2];
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3 });
+  await p.goto('https://ebok.fr/?intro=1&t=0', { waitUntil: 'networkidle' });
+  await p.waitForFunction(() => window.EbokIntro);
+  await p.addStyleTag({ content: '.intro-hud,#introFin,#introSon,#introPasser,#introBulle{display:none!important} .intro canvas{animation:none!important}' });
+  const info = await p.evaluate(() => ({ d: EbokIntro.duree, r: EbokIntro.reperes }));
+  console.log(JSON.stringify(info));
+  const fin = info.d + 7.0, fps = 30;
+  let n = 0; // 30 images/s, de 0 à durée + 7 s (446 images)
+  for (let t = 0; t <= fin; t += 1 / fps) {
+    await p.evaluate(x => EbokIntro.image(x), t);
+    await p.screenshot({ path: `${out}/f${String(n).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 88 });
+    n++;
+  }
+  console.log('frames', n);
+  await b.close();
+})();

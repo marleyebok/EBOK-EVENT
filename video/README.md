@@ -7,6 +7,7 @@ site : il est exclu des déploiements Vercel (`.vercelignore`).
 
 | Fichier | Contenu |
 |---|---|
+| `EBOK-lancement-video.mp4` | **Vidéo de lancement** (Reel 9:16, 42 s, voix « Hugo », fin sur l'intro du site) — composition `V5Lancement` |
 | `presentation/EBOK-presentation-FINALE.mp4` | **Vidéo de présentation retenue** (Reel 9:16, 52 s, voix grave « Sid ») |
 | `presentation/anciennes/` | Versions précédentes (v1 voix Hugo, v2, v3) |
 | `ebok-1-lancement-*.mp4` | Vidéo 1 « Lancement » : voix + musique / musique / sans musique |
@@ -42,7 +43,14 @@ Puis normaliser le son :
 ffmpeg -i out/presentation.mp4 -c:v copy -af "loudnorm=I=-14:TP=-2:LRA=11,aresample=192000,alimiter=limit=0.7:attack=1:release=50:level=false,aresample=48000" -c:a aac -b:a 192k -movflags +faststart EBOK-presentation.mp4
 ```
 
+## `carrousels-lancement/` — carrousels Instagram Joueurs et Organisateurs
+
+Voir `carrousels-lancement/LISEZMOI.md`.
+
 ## `captures/` — comment les écrans ont été faits
+
+`intro/capture-intro.cjs` : capture l'intro animée de ebok.fr image par image
+(`remotion/public/v6/intro/`, non versionné car lourd) pour la vidéo de lancement.
 
 Scripts Playwright qui photographient le site (390×844, @3x) sur une copie locale
 de la base : `presentation/capture.js` (accueil, carte, recherche, alerte,

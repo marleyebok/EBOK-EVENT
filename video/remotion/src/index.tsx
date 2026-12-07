@@ -8,6 +8,7 @@ import { V1Lancement, V1_DURATION } from './insta/V1Lancement';
 import { V2Trouver, V2_DURATION } from './insta/V2Trouver';
 import { V3Organisateurs, V3_DURATION } from './insta/V3Organisateurs';
 import { V4Presentation, V4_DURATION } from './insta/V4Presentation';
+import { V5Lancement, V5_DURATION } from './insta/V5Lancement';
 
 const Root: React.FC = () => (
   <>
@@ -18,6 +19,7 @@ const Root: React.FC = () => (
     <Composition id="V1Lancement" component={V1Lancement} durationInFrames={V1_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: false }} />
     <Composition id="V2Trouver" component={V2Trouver} durationInFrames={V2_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: false }} />
     <Composition id="V4Presentation" component={V4Presentation} durationInFrames={V4_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: true }} />
+    <Composition id="V5Lancement" component={V5Lancement} durationInFrames={V5_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: true }} />
     <Composition id="V3Organisateurs" component={V3Organisateurs} durationInFrames={V3_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: false }} />
   </>
 );
