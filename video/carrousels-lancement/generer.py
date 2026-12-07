@@ -40,7 +40,7 @@ body.bx{{background:{BX};color:{PAPIER}}}
 .compteur{{display:flex;align-items:center;gap:12px}}
 .pin{{display:inline-block;width:18px;height:18px;border-radius:5px;background:{BX}}}
 .bx .pin{{background:{PAPIER}}}
-.haut{{position:absolute;left:80px;right:80px;top:140px}}
+.haut{{position:absolute;left:80px;right:80px;top:96px}}
 h1{{margin:0;font:600 66px/1.1 Unbounded,sans-serif;letter-spacing:-.02em}}
 h1 em{{font-style:normal;color:{BX}}}
 .bx h1 em{{color:#F4C9C4}}
@@ -79,8 +79,8 @@ def tel(img, left, top, w, dy=0, cadres=(), notes=()):
 
 
 def barre(serie, i, n):
-    return (f'<div class="barre"><span>EBOK · {serie}</span>'
-            f'<span class="compteur"><span class="pin"></span>{i:02d}/{n:02d}</span></div>')
+    # Bandeau du haut retiré (peu lisible sur téléphone, doublon avec Instagram)
+    return ''
 
 
 def page(corps, bx=False):
@@ -93,8 +93,7 @@ def contenu(serie, i, n, titre, sous, telephone, mention=''):
 
 
 def couverture(serie, i, titre, sous, visuel):
-    return page(f'''<div class="barre"><span>ebok.fr</span><span class="compteur"><span class="pin"></span>{i}/3 · {serie}</span></div>
-<div class="haut" style="top:150px"><h1 style="font-size:84px;line-height:1.06">{titre}</h1><p class="sous" style="font-size:34px">{sous}</p></div>
+    return page(f'''<div class="haut" style="top:110px"><h1 style="font-size:84px;line-height:1.06">{titre}</h1><p class="sous" style="font-size:34px">{sous}</p></div>
 {visuel}''', bx=True)
 
 
@@ -199,7 +198,13 @@ S['b-06'] = contenu('Joueurs', 6, N,
     'Ta région, le type d’event, ton âge. Dès qu’un event correspond, tu es prévenu.',
     tel('p-alerte', 260, 500, 560, dy=40))
 
-S['b-07'] = fin('Joueurs', 7, N, 'Ton prochain event<br>t’attend sur ebok.fr',
+S['b-07'] = contenu('Joueurs', 7, N,
+    'Tout est<br><em>dans ton compte</em>',
+    'Tes inscriptions, tes favoris et tes alertes, au même endroit. Le compte est gratuit.',
+    tel('mes-valide', 440, 440, 560, dy=120, cadres=[(4, 246, 382, 34), (40, 536, 140, 136)],
+        notes=[(262, 'Mes événements', 'Favoris, alertes, inscriptions'), (604, 'Jour J', 'Ton QR code d’entrée, prêt à montrer')]))
+
+S['b-08'] = fin('Joueurs', 8, N, 'Ton prochain event<br>t’attend sur ebok.fr',
     ['Gratuit', 'Recherche, carte, alertes, inscriptions'],
     tel('l-home', 600, 700, 440, dy=0))
 
@@ -230,20 +235,27 @@ S['c-04'] = contenu('Organisateurs', 4, N,
     mention=DEMO)
 
 S['c-05'] = contenu('Organisateurs', 5, N,
+    'Les documents<br><em>sans les courir</em>',
+    'Autorisation parentale, droit à l’image&nbsp;: les familles les déposent en ligne, tu les valides.',
+    tel('p-orga-docs', 440, 460, 560, dy=150, cadres=[(16, 270, 358, 162)],
+        notes=[(330, 'Suivi', 'Reçu, validé, à refaire&nbsp;: tu vois où en est chaque dossier')]),
+    mention='EBOK ne garde pas les fichiers&nbsp;: effacés 14 jours après envoi')
+
+S['c-06'] = contenu('Organisateurs', 5, N,
     'Un message à<br><em>tous tes inscrits</em>',
     'Tu choisis qui le reçoit, ça part directement dans leur boîte mail.',
     tel('p-orga-message', 440, 460, 560, dy=110, cadres=[(26, 240, 338, 220)],
         notes=[(300, 'Destinataires', 'Validés, en attente, par catégorie')]),
     mention=DEMO)
 
-S['c-06'] = contenu('Organisateurs', 6, N,
+S['c-07'] = contenu('Organisateurs', 6, N,
     'Le jour J,<br><em>pointage au QR code</em>',
     'La veille, un rappel part tout seul. Ta liste s’exporte en Excel, PDF ou CSV.',
     tel('p-orga-jourj', 440, 460, 560, dy=150, cadres=[(26, 204, 140, 50)],
         notes=[(228, 'En direct', '5 présents sur 9 attendus')]),
     mention=DEMO)
 
-S['c-07'] = fin('Organisateurs', 7, N, 'Publie ton premier<br>event sur ebok.fr',
+S['c-08'] = fin('Organisateurs', 7, N, 'Publie ton premier<br>event sur ebok.fr',
     ['Gratuit, sans abonnement', 'Bouton «&nbsp;Publier&nbsp;» en bas de l’écran'],
     tel('p-publier-depart', 600, 700, 440, dy=0))
 
