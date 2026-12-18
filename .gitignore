@@ -23,3 +23,6 @@ dist/
 # Cache Python (régénéré à chaque exécution du skill ui-ux-pro-max)
 __pycache__/
 *.pyc
+
+# Archives des visuels Instagram (régénérables)
+instagram/*.zip
