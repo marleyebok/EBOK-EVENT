@@ -44,9 +44,11 @@ const PICTOS = {
   camp: `
     <path d="M28 162 L100 48 L172 162 Z"/><path d="M80 162 L100 116 L120 162"/>
     <path d="M100 48 V24 L124 32 L100 40"/><path d="M14 162 H186"/>`,
-  stage: `
-    <path d="M86 78 H170 V110 H125.3 A40 40 0 1 1 86 78 Z"/><circle cx="86" cy="118" r="11"/>
-    <path d="M62 86 C50 70 46 52 56 36"/>`,
+  stage: `<g transform="translate(-6 -14)">
+    <circle cx="66" cy="128" r="40"/><path d="M66 88 V168"/><path d="M26 128 H106"/>
+    <path d="M38 100 C52 116 52 140 38 156"/><path d="M94 100 C80 116 80 140 94 156"/>
+    <path d="M120 168 L148 60 L176 168"/><path d="M110 168 H186"/>
+    <path d="M131 128 H165"/><path d="M138.5 98 H157.5"/></g>`,
   detections: `
     <circle cx="86" cy="86" r="54"/><path d="M125 125 L168 168" stroke-width="16"/>
     ${etoile(86, 89, 28, 12)}`,
@@ -83,7 +85,7 @@ const TYPES = [
   ['camp',          'Camps',           '#1F8F6B'],
   ['tournoi',       'Tournois',        '#D9531E'],
   ['detections',    'Détections',      '#D97A10'],
-  ['stage',         'Stages',          '#1B8AA0'],
+  ['stage',         'Entraînements',          '#1B8AA0'],
   ['3x3',           '3x3',             '#3C8F45'],
   ['voyage',        'Voyages',         '#C9961A'],
   ['match-pro',     'Matchs pro',      '#A8283A'],
