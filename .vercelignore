@@ -1,3 +1,6 @@
 # Le dossier video/ (montage Remotion, captures, vidéos finales) ne sert pas au site :
 # on ne l envoie pas à Vercel.
 video/
+
+# Visuels Instagram (couvertures de stories…) : ne servent pas au site.
+instagram/
