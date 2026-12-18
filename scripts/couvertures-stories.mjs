@@ -44,7 +44,7 @@ const PICTOS = {
   camp: `
     <path d="M28 162 L100 48 L172 162 Z"/><path d="M80 162 L100 116 L120 162"/>
     <path d="M100 48 V24 L124 32 L100 40"/><path d="M14 162 H186"/>`,
-  stage: `<g transform="translate(-6 -14)">
+  stage: `<g transform="translate(100 100) scale(1.2) translate(-106 -114)" stroke-width="7.5">
     <circle cx="66" cy="128" r="40"/><path d="M66 88 V168"/><path d="M26 128 H106"/>
     <path d="M38 100 C52 116 52 140 38 156"/><path d="M94 100 C80 116 80 140 94 156"/>
     <path d="M120 168 L148 60 L176 168"/><path d="M110 168 H186"/>
