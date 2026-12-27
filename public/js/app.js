@@ -5754,7 +5754,7 @@ function initEditModal(){
    Appelé au démarrage, quand un événement est publié, et quand une
    source externe (clerk-init.js) renvoie les données. Ne rebranche PAS les
    écouteurs des filtres (faits une seule fois via initHomeFilters). */
-/* Compteur « 🏀 N events à venir » au-dessus du titre de l'accueil.
+/* Compteur « 🏀 N events à venir » sous le titre de l'accueil.
    Caché tant qu'il y a moins de COMPTEUR_SEUIL événements à venir : un petit
    chiffre ferait l'effet inverse de celui recherché. */
 const COMPTEUR_SEUIL = 50;
