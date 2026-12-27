@@ -40,9 +40,10 @@ EBOK-EVENT/
 │   └── assets/               # Images, logo et favicons
 │       ├── logo-ebok-agenda-source.png # ⚠️ masters de la marque EBOK, en bordeaux (nov. 2026) —
 │       ├── logo-ebok-source.png        #    ne pas écraser : logo.png en dérive
+│       ├── logo-ebok-agenda-2026-12-source.png # master actuel du bandeau (texte Archivo condensé Black, calé sur EBOK) : logo.png en dérive
 │       ├── logo-source.png      # ancien logo « EBOK | EVENT » (master d'origine, conservé)
 │       ├── favicon-source.png   # ⚠️ master du « E » (rouge d'origine) : les favicons en dérivent, recolorés en bordeaux
-│       ├── logo.png             # bandeau « EBOK | L'agenda du basket » (généré, 827×216)
+│       ├── logo.png             # bandeau « EBOK | L'agenda du basket » (généré, 932×216)
 │       ├── favicon.png          # 32 px  ┐ générés depuis favicon-source,
 │       ├── favicon-192.png      # 192 px ┤ fond transparent
 │       └── apple-touch-icon.png # 180 px ┘ sauf iOS : fond blanc imposé

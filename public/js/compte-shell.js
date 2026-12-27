@@ -13,7 +13,7 @@ function sidebarHtml(current) {
   return `
     <div class="dash-top">
       <a class="dash-logo" href="/" title="Retour au site">
-        <img class="dash-logo-img" src="/assets/logo.png" alt="EBOK" width="123" height="32">
+        <img class="dash-logo-img" src="/assets/logo.png" alt="EBOK" width="138" height="32">
       </a>
       <button class="dash-collapse" type="button" id="dashCollapse" title="Réduire">‹</button>
     </div>
@@ -41,7 +41,7 @@ function showGate(clerk) {
   gate.innerHTML = `
     <div class="dash-gate-card">
       <div class="dash-logo" style="justify-content:center;margin-bottom:10px">
-        <img class="dash-logo-img" src="/assets/logo.png" alt="EBOK" width="123" height="32">
+        <img class="dash-logo-img" src="/assets/logo.png" alt="EBOK" width="138" height="32">
       </div>
       <h1>Ton espace</h1>
       <p>${
