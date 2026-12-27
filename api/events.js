@@ -28,12 +28,12 @@ import { organisateurs, CHAMPS_RECUP, noterOrganisateurConnu } from "../lib/orga
 /* Champs gérés par les outils d'organisateur (lib/inscriptions.js) : jamais
    renvoyés au public (les e-mails des co-organisateurs sont privés) et jamais
    modifiables par la route générale de modification. */
-const CHAMPS_ORGA = ["coorgs", "reclamation"];
-const CHAMPS_ORGA_ECRITURE = ["coorgs", "interetOutils", "inscription", "visibilite", ...CHAMPS_RECUP];
+const CHAMPS_ORGA = ["coorgs", "reclamation", "invitations"];
+const CHAMPS_ORGA_ECRITURE = ["coorgs", "invitations", "interetOutils", "inscription", "visibilite", ...CHAMPS_RECUP];
 
 /* Champs posés par l'administration ou par les outils d'organisateur :
    jamais acceptés tels quels à la création par un compte ordinaire. */
-const CHAMPS_ADMIN_CREATION = ["coorgs", "interetOutils", "inscription", "visibilite", "aRelire", "detection", "importe", "dupliqueDe", ...CHAMPS_RECUP];
+const CHAMPS_ADMIN_CREATION = ["coorgs", "invitations", "interetOutils", "inscription", "visibilite", "aRelire", "detection", "importe", "dupliqueDe", ...CHAMPS_RECUP];
 /* Champs numériques : ils sont injectés tels quels dans la carte (attributs
    SVG). Tout ce qui n'est pas un nombre fini devient null. */
 const CHAMPS_NUMERIQUES = ["x", "y", "lat", "lng", "placesTotal"];

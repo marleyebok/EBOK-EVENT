@@ -918,6 +918,10 @@ main{max-width:1240px;margin:0 auto;padding:0 32px 80px;}
 .dispo-dispo{background:var(--green);}
 .dispo-limite{background:var(--yellow);color:#191008;}
 .dispo-complet{background:var(--red);}
+/* Fiche : la pastille reprend le style .badge (texte gris) ; on lui rend un texte lisible. */
+.badge.dispo-dispo{background:#17745A;color:#fff;}
+.badge.dispo-complet{color:#fff;}
+.badge.dispo-limite{color:#191008;}
 .mine-dispo{display:flex;align-items:center;gap:8px;margin-top:10px;}
 .mine-dispo label{font-size:11px;color:var(--chalk-dim);font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
 .mine-dispo select{

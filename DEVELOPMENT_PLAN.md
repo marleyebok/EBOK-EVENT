@@ -704,6 +704,41 @@ Reste à faire :
       migration supprimé) : vérifier que l'ancien projet Firebase est fermé ou
       que ses règles interdisent tout accès anonyme.
 
+## 🛡️ Check-up avant lancement public (27/12/2026)
+
+Vérifié sans anomalie : chaque route d'administration refuse un visiteur
+anonyme (403/401), les tâches planifiées exigent `CRON_SECRET`, aucun fichier
+interne n'est servi (`.env`, `.git`, `package.json` → 404), CSP bloquante, HSTS,
+Clerk en production (captcha, mot de passe de 15 caractères, verrouillage après
+10 essais), aucune erreur serveur sur 7 jours, store privé des documents branché.
+
+Corrigé :
+
+- [x] **Documents d'inscription** : l'adresse déposée n'était vérifiée que sur
+      « un store Vercel quelconque ». Un participant pouvait y mettre une page
+      web hébergée chez lui, servie ensuite sous ebok.fr à l'organisateur.
+      Seuls nos deux stores sont acceptés, et seuls images et PDF sont servis.
+- [x] **Invitations de co-organisateurs** : n'importe quel compte pouvait faire
+      envoyer par EBOK des e-mails à des adresses quelconques, depuis une fiche
+      même en attente. Désormais : fiche validée seulement, 10 par jour et par fiche.
+- [x] Profil limité à 200 Ko, 500 favoris au plus.
+- [x] Fenêtres Clerk (connexion, inscription, compte) **en français**.
+- [x] Pastille « Places dispo » de la fiche lisible (contraste 1,9 → 5,6) ;
+      bouton du compte nommé pour les lecteurs d'écran.
+
+Reste à faire :
+
+- [ ] Dépendances : `npm audit` signale `cross-spawn` (faille Windows seulement)
+      et `zod` (déni de service sur des données qu'EBOK ne lui passe pas), tous
+      deux via `@vercel/blob`. Sans effet ici ; passer à `@vercel/blob@3` plus tard.
+- [ ] Suppression d'un compte depuis Clerk : profil, alertes et inscriptions
+      restent en base (aucun webhook). À traiter à la main sur demande, ou par
+      un webhook Clerk `user.deleted`.
+- [ ] Liste publique : expose des champs internes sans danger (`importe`,
+      `interetOutils`, `prevenu`). À filtrer.
+- [ ] Clerk : désactiver la création d'organisations (inutilisée) et bloquer
+      les adresses jetables.
+
 ## 🧹 Dette technique connue
 
 | Sujet | Détail | Urgence |
