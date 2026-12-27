@@ -17,6 +17,8 @@
      Vercel. Rien d'autre à toucher dans le code.
      Procédure complète et conséquences : voir le README (« Comptes »).
    ========================================================= */
+import { frFR } from "./vendor/clerk-fr-FR.js";
+
 const PUBLISHABLE_KEY = "pk_live_Y2xlcmsuZWJvay5mciQ";
 
 /** Domaine de l'instance Clerk, décodé de la clé publishable. */
@@ -104,6 +106,8 @@ function urlDeRetour() {
 function optionsDeChargement() {
   const retour = urlDeRetour();
   return {
+    // Fenêtres de connexion et de compte en français (elles s'affichaient en anglais).
+    localization: frFR,
     signInForceRedirectUrl: retour,
     signInFallbackRedirectUrl: retour,
     signUpForceRedirectUrl: retour,

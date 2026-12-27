@@ -18,6 +18,9 @@ import { ensureSchema, hasDb, sql, json, readBody, sessionUid, clerkUser, isAdmi
 import { compterStat, compterEvenement } from "../lib/stats.js";
 import { joueurPropre } from "../lib/formulaire.js";
 
+const TAILLE_MAX_PROFIL = 200000;   // la photo de profil est une adresse, pas une image
+const MAX_FAVORIS = 500;
+
 /* Champs d'identité gérés par Clerk : on les retire d'un profil avant stockage. */
 function stripIdentity(profile) {
   const p = { ...(profile || {}) };
@@ -91,6 +94,9 @@ export default async function handler(req, res) {
 
       if (action === "saveProfile") {
         const incoming = stripIdentity(body.profile || {});
+        // Un profil reste un profil : au-delà, c'est un dépôt de données.
+        const avant = await loadProfileRow(uid);
+        if (JSON.stringify({ ...(avant.profile || {}), ...incoming }).length > TAILLE_MAX_PROFIL) return json(res, 413, { error: "trop_lourd" });
         // Fusion avec le profil existant : les clés absentes sont conservées.
         await sql()`
           INSERT INTO event.profiles (user_id, profile)
@@ -101,12 +107,13 @@ export default async function handler(req, res) {
       }
 
       if (action === "toggleFavorite") {
-        const eventId = String(body.eventId || "");
+        const eventId = String(body.eventId || "").slice(0, 100);
         if (!eventId) return json(res, 400, { error: "eventId" });
         const add = Boolean(body.add);
         const row = await loadProfileRow(uid);
         const current = Array.isArray(row.favorites) ? row.favorites : [];
         const set = new Set(current);
+        if (add && set.size >= MAX_FAVORIS && !set.has(eventId)) return json(res, 400, { error: "trop_de_favoris", max: MAX_FAVORIS });
         if (add) set.add(eventId);
         else set.delete(eventId);
         const next = [...set];
