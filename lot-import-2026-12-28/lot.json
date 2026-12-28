@@ -1,0 +1,978 @@
+{
+  "evenements": [
+    {
+      "title": "Détection U18 CDF – NBO Academy (Number One) à Hyères",
+      "type": "Détections",
+      "dateStart": "2027-02-22",
+      "dateEnd": "2027-02-24",
+      "city": "Hyères",
+      "address": "Lycée agricole de Hyères",
+      "age": [
+        "U18"
+      ],
+      "reservation": "Commenter « NBO » sous la publication Instagram pour recevoir les infos en message privé",
+      "description": "Trois jours de détection pour les générations 2010, 2011 et 2012, en pension complète (hébergement sur place). Sept centres de formation partenaires (logos présents : Élan Chalon, Antibes Sharks, SCABB, SVBD Saint-Vallier, Élan Béarnais, JA Vichy, Fos Provence Basket / Byers Academy). Les joueurs qui correspondent au profil recherché sont mis en relation directe avec les centres.",
+      "orgName": "Number One – NBO Academy",
+      "insta": "@numberone.officiel",
+      "siteOfficiel": "https://www.instagram.com/p/DgnO__bhT2c/",
+      "source": "https://www.instagram.com/p/DgnO__bhT2c/",
+      "doutes": [
+        {
+          "champ": "dateStart",
+          "note": "Année absente de la publication : février 2027 supposé"
+        },
+        {
+          "champ": "sexe",
+          "note": "Sexe non précisé (« joueurs », clubs partenaires masculins) : laissé Mixte, à confirmer"
+        }
+      ],
+      "affiche": "01-nbo-hyeres.jpg"
+    },
+    {
+      "title": "Baz'n Camp – USA Road Trip New York / San Francisco (avril 2027)",
+      "type": "Voyage",
+      "dateStart": "2027-04-06",
+      "dateEnd": "2027-04-15",
+      "city": "New York",
+      "pays": "États-Unis",
+      "address": "New York puis San Francisco",
+      "age": [
+        "U15",
+        "U17",
+        "U18",
+        "U21",
+        "Adulte"
+      ],
+      "description": "Road trip basket de 10 jours aux États-Unis : entraînements et matchs contre des écoles américaines, un match NBA, visites. Opportunité de se faire repérer par des écoles américaines. Ouvert aux joueurs de 14 à 23 ans, sur candidature. Places limitées.",
+      "voyage": {
+        "dateDepart": "2027-04-06",
+        "dateRetour": "2027-04-15",
+        "destination": "New York • San Francisco"
+      },
+      "orgName": "Baz'n Camp",
+      "insta": "@bazncamp",
+      "lienInscription": "https://bazncamp.com/inscription/",
+      "siteOfficiel": "https://bazncamp.com/nos-formules-destination-usa/",
+      "source": "https://www.instagram.com/p/DgnWfnosOEU/",
+      "doutes": [
+        {
+          "champ": "tarif",
+          "note": "Tarifs sur la page Destination USA du site (2 060 € et 2 790 € selon la formule) : formule exacte du road trip d'avril à confirmer"
+        },
+        {
+          "champ": "age",
+          "note": "« 14 à 23 ans » converti en catégories U15 à Adulte"
+        }
+      ],
+      "affiche": "02-bazncamp-usa-road-trip.jpg"
+    },
+    {
+      "title": "Come & Play – 3e édition (The One Ball)",
+      "type": "Tournoi",
+      "dateStart": "2026-12-18",
+      "city": "Noisy-le-Grand",
+      "address": "The One Ball, 38 rue du Ballon, 93160 Noisy-le-Grand",
+      "age": [
+        "U17",
+        "U18",
+        "Adulte"
+      ],
+      "tarif": "15 € par personne",
+      "horaires": "20h à minuit",
+      "description": "Tournoi 5c5, 7 joueurs maximum par équipe, à partir de 16 ans. Un prix est remis à chaque joueur de l'équipe gagnante. Inscriptions par téléphone ou en message privé Instagram.",
+      "orgName": "The One Ball",
+      "insta": "@theoneballfr",
+      "tel": "01 80 90 94 90",
+      "siteOfficiel": "https://www.instagram.com/p/Dgp6Yh5OBfz/",
+      "source": "https://www.instagram.com/p/Dgp6Yh5OBfz/",
+      "affiche": "03-the-one-ball-come-and-play.jpg"
+    },
+    {
+      "title": "Swiss Basketball Summer Camp 2027 (Macolin)",
+      "type": "Camp",
+      "dateStart": "2027-07-04",
+      "dateEnd": "2027-07-08",
+      "city": "Macolin",
+      "pays": "Suisse",
+      "address": "Macolin / Magglingen (Suisse)",
+      "age": [
+        "U13",
+        "U15",
+        "U17",
+        "U18"
+      ],
+      "description": "Cinq jours de basket avec des entraîneurs professionnels et des joueurs et joueuses de l'équipe nationale suisse. Repas et hébergement compris. Catégories U12, U14, U16 et U18 (catégories suisses). Inscriptions sur le site de Swiss Basketball.",
+      "orgName": "Swiss Basketball",
+      "insta": "@swiss_basketball",
+      "email": "info@swissbasket.ch",
+      "siteOfficiel": "https://www.swiss.basketball/",
+      "source": "https://www.instagram.com/p/Dg-DPzat09E/",
+      "doutes": [
+        {
+          "champ": "age",
+          "note": "Affiche : U12, U14, U16, U18 (catégories suisses) converties en U13 à U18"
+        },
+        {
+          "champ": "lienInscription",
+          "note": "Lien direct d'inscription non trouvé : « sign up on swiss.basketball »"
+        }
+      ],
+      "affiche": "04-swiss-summer-camp.jpg"
+    },
+    {
+      "title": "Détections Centre de formation FC Lyon ASVEL Féminin (1/3)",
+      "type": "Détections",
+      "dateStart": "2027-02-14",
+      "city": "Lyon",
+      "address": "Tony Parker Adéquat Academy, 69007 Lyon",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "horaires": "Journée entière",
+      "description": "Journées de détection du centre de formation du FC Lyon ASVEL Féminin pour la saison 2027-2028 (dates : 14, 24 et 28 février 2027). Candidature uniquement via le formulaire en ligne (lien en bio du compte Instagram) ; chaque candidature est étudiée.",
+      "orgName": "FC Lyon ASVEL Féminin",
+      "insta": "@fclyonasvelfeminin",
+      "lienInscription": "https://forms.gle/Uawyd6V26BqMvPRU8",
+      "siteOfficiel": "https://www.instagram.com/p/Dg-gPtVNGmW/",
+      "source": "https://www.instagram.com/p/Dg-gPtVNGmW/",
+      "doutes": [
+        {
+          "champ": "lienInscription",
+          "note": "Formulaire repris de detection-basket.info (lecture impossible sans compte Google) : vérifier que c'est bien celui du lien en bio"
+        },
+        {
+          "champ": "age",
+          "note": "Catégorie U18 Élite d'après detection-basket.info ; l'affiche dit seulement « centre de formation »"
+        }
+      ],
+      "affiche": "05-asvel-feminin-1.jpg"
+    },
+    {
+      "title": "Détections Centre de formation FC Lyon ASVEL Féminin (2/3)",
+      "type": "Détections",
+      "dateStart": "2027-02-24",
+      "city": "Lyon",
+      "address": "Tony Parker Adéquat Academy, 69007 Lyon",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "horaires": "Journée entière",
+      "description": "Journées de détection du centre de formation du FC Lyon ASVEL Féminin pour la saison 2027-2028 (dates : 14, 24 et 28 février 2027). Candidature uniquement via le formulaire en ligne (lien en bio du compte Instagram) ; chaque candidature est étudiée.",
+      "orgName": "FC Lyon ASVEL Féminin",
+      "insta": "@fclyonasvelfeminin",
+      "lienInscription": "https://forms.gle/Uawyd6V26BqMvPRU8",
+      "siteOfficiel": "https://www.instagram.com/p/Dg-gPtVNGmW/",
+      "source": "https://www.instagram.com/p/Dg-gPtVNGmW/",
+      "doutes": [
+        {
+          "champ": "lienInscription",
+          "note": "Formulaire repris de detection-basket.info (lecture impossible sans compte Google) : vérifier que c'est bien celui du lien en bio"
+        },
+        {
+          "champ": "age",
+          "note": "Catégorie U18 Élite d'après detection-basket.info ; l'affiche dit seulement « centre de formation »"
+        }
+      ],
+      "affiche": "06-asvel-feminin-2.jpg"
+    },
+    {
+      "title": "Détections Centre de formation FC Lyon ASVEL Féminin (3/3)",
+      "type": "Détections",
+      "dateStart": "2027-02-28",
+      "city": "Lyon",
+      "address": "Tony Parker Adéquat Academy, 69007 Lyon",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "horaires": "Journée entière",
+      "description": "Journées de détection du centre de formation du FC Lyon ASVEL Féminin pour la saison 2027-2028 (dates : 14, 24 et 28 février 2027). Candidature uniquement via le formulaire en ligne (lien en bio du compte Instagram) ; chaque candidature est étudiée.",
+      "orgName": "FC Lyon ASVEL Féminin",
+      "insta": "@fclyonasvelfeminin",
+      "lienInscription": "https://forms.gle/Uawyd6V26BqMvPRU8",
+      "siteOfficiel": "https://www.instagram.com/p/Dg-gPtVNGmW/",
+      "source": "https://www.instagram.com/p/Dg-gPtVNGmW/",
+      "doutes": [
+        {
+          "champ": "lienInscription",
+          "note": "Formulaire repris de detection-basket.info (lecture impossible sans compte Google) : vérifier que c'est bien celui du lien en bio"
+        },
+        {
+          "champ": "age",
+          "note": "Catégorie U18 Élite d'après detection-basket.info ; l'affiche dit seulement « centre de formation »"
+        }
+      ],
+      "affiche": "07-asvel-feminin-3.jpg"
+    },
+    {
+      "title": "Détection U18 France – Tours Métropole Basket PLLL",
+      "type": "Détections",
+      "dateStart": "2027-02-24",
+      "city": "Tours",
+      "address": "Gymnase Dabilly, Tours",
+      "sexe": "Masculin",
+      "age": [
+        "U18"
+      ],
+      "horaires": "14h à 17h",
+      "description": "Détection pour le centre d'entraînement U18 France de Tours Métropole Basket PLLL, saison 2027-2028. Réservée aux joueurs licenciés en Indre-et-Loire nés en 2010, 2011 ou 2012. Inscription obligatoire via le formulaire.",
+      "orgName": "Tours Métropole Basket PLLL",
+      "insta": "@tmb_association",
+      "email": "detections.tmbplll@gmail.com",
+      "lienInscription": "https://docs.google.com/forms/d/e/1FAIpQLSdQU8HELAcaB89Y7uM7l8M6iIzSdCl1dBOx0G1ZilUV-gNzuQ/viewform",
+      "siteOfficiel": "https://www.instagram.com/p/Dg-j-BONRmH/",
+      "source": "https://www.instagram.com/p/Dg-j-BONRmH/",
+      "affiche": "08-tmb-u18-tours.jpg"
+    },
+    {
+      "title": "Stage Élite CTC Centre Essonne",
+      "type": "Stage",
+      "dateStart": "2027-01-02",
+      "dateEnd": "2027-01-03",
+      "city": "Brétigny-sur-Orge",
+      "address": "Gymnase Joliot Curie, Brétigny-sur-Orge",
+      "age": [
+        "U11",
+        "U13",
+        "U15"
+      ],
+      "tarif": "50 € le stage",
+      "horaires": "9h à 16h",
+      "description": "Deux jours d'entraînement pour les U11, U13 et U15, encadrés par Mouadib, coach U15 France. Prévoir un pique-nique. Inscriptions sur HelloAsso (lien en bio du compte Instagram). Places limitées.",
+      "orgName": "CTC Centre Essonne Basketball",
+      "insta": "@ctccentreessonne",
+      "siteOfficiel": "https://www.instagram.com/p/Dg8cAv8i5Nj/",
+      "source": "https://www.instagram.com/p/Dg8cAv8i5Nj/",
+      "doutes": [
+        {
+          "champ": "sexe",
+          "note": "Filles / garçons non précisé : laissé Mixte"
+        },
+        {
+          "champ": "lienInscription",
+          "note": "Page HelloAsso dans le lien en bio d'Instagram, non lisible ici"
+        }
+      ],
+      "affiche": "09-ctc-centre-essonne-stage-elite.jpg"
+    },
+    {
+      "title": "Détection spéciale Jeunes Talents – Slam Elite",
+      "type": "Détections",
+      "dateStart": "2027-02-22",
+      "dateEnd": "2027-02-23",
+      "city": "Kingersheim",
+      "address": "COSEC de Kingersheim (68)",
+      "age": [
+        "U15",
+        "U17",
+        "U18",
+        "U21"
+      ],
+      "tarif": "Demi-pension 100 € · Pension complète 200 €",
+      "horaires": "9h à 17h",
+      "reservation": "Participation uniquement sur sélection : envoyer infos personnelles, CV sportif, parcours scolaire et vidéos par e-mail ou réseaux sociaux",
+      "description": "Détection pour les joueurs nés de 2008 à 2012, de bon niveau régional ou championnat de France, devant des coachs, clubs professionnels, centres de formation et managers. Matchs filmés, vidéos disponibles pour les highlights.",
+      "orgName": "Slam Elite",
+      "insta": "@slamelite",
+      "email": "slamelitemedia@outlook.com",
+      "siteOfficiel": "https://www.instagram.com/p/DgnH9EaqfWO/",
+      "source": "https://www.instagram.com/p/DgnH9EaqfWO/",
+      "doutes": [
+        {
+          "champ": "sexe",
+          "note": "Filles / garçons non précisé : laissé Mixte"
+        }
+      ],
+      "affiche": "10-slam-elite-detection-kingersheim.jpg"
+    },
+    {
+      "title": "Slam Elite – Camp Basketball de Noël avec Nobel Boungou Colo",
+      "type": "Camp",
+      "dateStart": "2026-12-26",
+      "dateEnd": "2026-12-30",
+      "city": "La Croix-Saint-Ouen",
+      "address": "La Croix-Saint-Ouen (60)",
+      "sexe": "Mixte",
+      "age": [
+        "U9",
+        "U11",
+        "U13",
+        "U15",
+        "U17",
+        "U18"
+      ],
+      "tarif": "150 € la semaine",
+      "description": "Camp de Noël mixte (U9 à U18) avec Nobel Boungou Colo, ancien international français, joueur du Paris Basketball et champion de France : fondamentaux, technique, perfectionnement. Un t-shirt offert à chaque participant. Inscriptions sur HelloAsso (Slam Elite).",
+      "orgName": "Slam Elite",
+      "insta": "@slamelite",
+      "siteOfficiel": "https://www.instagram.com/p/DhLf6fBsJlF/",
+      "source": "https://www.instagram.com/p/DhLf6fBsJlF/",
+      "doutes": [
+        {
+          "champ": "lienInscription",
+          "note": "Page HelloAsso « Slam Elite » citée sans lien : à ajouter"
+        }
+      ],
+      "affiche": "11-slam-elite-camp-noel.jpg"
+    },
+    {
+      "title": "Détections Espoirs Élite 2 – Metropolitans 92",
+      "type": "Détections",
+      "dateStart": "2026-12-21",
+      "city": "Levallois-Perret",
+      "address": "Palais des Sports Gabriel-Péri – Salle Sonko",
+      "sexe": "Masculin",
+      "age": [
+        "U21"
+      ],
+      "horaires": "17h à 19h30",
+      "description": "Détections du centre de formation des Metropolitans pour l'équipe Espoirs Élite 2, saison 2027-2028 (générations 2008, 2009, 2010). Inscription obligatoire via Google Form (lien en bio du compte Instagram).",
+      "orgName": "Metropolitans Basketball Club",
+      "insta": "@metropolitansbasketballclub",
+      "siteOfficiel": "https://www.instagram.com/p/DhBELgxRNoE/",
+      "source": "https://www.instagram.com/p/DhBELgxRNoE/",
+      "doutes": [
+        {
+          "champ": "address",
+          "note": "Ville de la salle Gabriel-Péri non écrite : Levallois-Perret supposé"
+        },
+        {
+          "champ": "dateStart",
+          "note": "Année absente : lundi 21 décembre 2026 supposé"
+        },
+        {
+          "champ": "lienInscription",
+          "note": "Google Form dans le lien en bio d'Instagram, non lisible ici"
+        }
+      ],
+      "affiche": "12-metropolitans-espoirs.jpg"
+    },
+    {
+      "title": "Détections U18 France – Metropolitans 92",
+      "type": "Détections",
+      "dateStart": "2026-12-23",
+      "city": "Levallois-Perret",
+      "address": "Palais des Sports Marcel-Cerdan",
+      "sexe": "Masculin",
+      "age": [
+        "U18"
+      ],
+      "horaires": "À partir de 14h",
+      "description": "Détections du centre de formation des Metropolitans pour l'équipe U18 France, saison 2027-2028 (générations 2011, 2012). Inscription obligatoire via Google Form (lien en bio du compte Instagram).",
+      "orgName": "Metropolitans Basketball Club",
+      "insta": "@metropolitansbasketballclub",
+      "siteOfficiel": "https://www.instagram.com/p/DhBELgxRNoE/",
+      "source": "https://www.instagram.com/p/DhBELgxRNoE/",
+      "doutes": [
+        {
+          "champ": "dateStart",
+          "note": "Année absente : mercredi 23 décembre 2026 supposé"
+        },
+        {
+          "champ": "lienInscription",
+          "note": "Google Form dans le lien en bio d'Instagram, non lisible ici"
+        }
+      ],
+      "affiche": "13-metropolitans-u18.jpg"
+    },
+    {
+      "title": "Détections U15 & U18 Élite – JSA Bordeaux Basket",
+      "type": "Détections",
+      "dateStart": "2027-01-03",
+      "city": "Bordeaux",
+      "address": "Salle des Peupliers, 11 allée des Peupliers",
+      "sexe": "Masculin",
+      "age": [
+        "U15",
+        "U18"
+      ],
+      "description": "Journée de détections pour les catégories U15 et U18 Élite en vue de la saison 2027-2028. Le staff observe le potentiel, les qualités techniques, tactiques, physiques et l'état d'esprit. Inscription obligatoire via le formulaire ; l'inscription ne garantit pas une sélection.",
+      "orgName": "JSA Bordeaux Basket",
+      "insta": "@jsabasket",
+      "lienInscription": "https://forms.gle/xZc3gFeEhv7G8v5L9",
+      "siteOfficiel": "https://www.instagram.com/p/DgvFnyImBJC/",
+      "source": "https://www.instagram.com/p/DgvFnyImBJC/",
+      "doutes": [
+        {
+          "champ": "sexe",
+          "note": "Garçons d'après detection-basket.info, non écrit par le club"
+        }
+      ],
+      "affiche": "14-jsa-bordeaux.jpg"
+    },
+    {
+      "title": "Détection SEPA Academy #1 – Aulnay-sous-Bois",
+      "dateStart": "2027-01-02",
+      "city": "Aulnay-sous-Bois",
+      "address": "Aulnay-sous-Bois (93)",
+      "source": "https://www.instagram.com/p/Dha51WkTk1T/",
+      "doutes": [
+        {
+          "champ": "dateStart",
+          "note": "Affiche : samedi 2 janvier 2027 à Aulnay-sous-Bois ; le site du club et la 1re publication disent dimanche 3 janvier 2027 en Île-de-France (93)"
+        }
+      ],
+      "type": "Détections",
+      "sexe": "Masculin",
+      "age": [
+        "U18"
+      ],
+      "orgName": "SEPA Academy",
+      "insta": "@sepaacademy",
+      "lienInscription": "https://www.helloasso.com/associations/sports-events-projects-association/evenements/detection-sepa-academy-2027-2028",
+      "siteOfficiel": "https://www.sepa-basket.com/academy/",
+      "description": "Détection de la SEPA Academy (U18 Élite nationale, en partenariat avec l'Étoile Rouge de Belgrade) pour les joueurs nés en 2010, 2011, 2012 (2013 en surclassement). Dépôt de candidature obligatoire, puis réservation de la journée sur HelloAsso. Trois journées : Île-de-France (93) en janvier, Île-de-France (91) le 19 février, La Roche-sur-Yon le 7 avril 2027.",
+      "affiche": "15-sepa-aulnay.jpg"
+    },
+    {
+      "title": "Détection SEPA Academy #2 – Essonne",
+      "dateStart": "2027-02-19",
+      "city": "Évry-Courcouronnes",
+      "address": "Île-de-France (91), lieu exact non communiqué",
+      "source": "https://www.instagram.com/p/DgzQLtPtN-C/",
+      "doutes": [
+        {
+          "champ": "address",
+          "note": "Seul « Île-de-France (91) » est indiqué : épinglé sur Évry-Courcouronnes, lieu exact à confirmer"
+        }
+      ],
+      "type": "Détections",
+      "sexe": "Masculin",
+      "age": [
+        "U18"
+      ],
+      "orgName": "SEPA Academy",
+      "insta": "@sepaacademy",
+      "lienInscription": "https://www.helloasso.com/associations/sports-events-projects-association/evenements/detection-sepa-academy-2027-2028",
+      "siteOfficiel": "https://www.sepa-basket.com/academy/",
+      "description": "Détection de la SEPA Academy (U18 Élite nationale, en partenariat avec l'Étoile Rouge de Belgrade) pour les joueurs nés en 2010, 2011, 2012 (2013 en surclassement). Dépôt de candidature obligatoire, puis réservation de la journée sur HelloAsso. Trois journées : Île-de-France (93) en janvier, Île-de-France (91) le 19 février, La Roche-sur-Yon le 7 avril 2027.",
+      "affiche": "16-sepa-essonne.jpg"
+    },
+    {
+      "title": "Détection SEPA Academy #3 – La Roche-sur-Yon",
+      "dateStart": "2027-04-07",
+      "city": "La Roche-sur-Yon",
+      "address": "La Roche-sur-Yon (85)",
+      "source": "https://www.instagram.com/p/DgzQLtPtN-C/",
+      "type": "Détections",
+      "sexe": "Masculin",
+      "age": [
+        "U18"
+      ],
+      "orgName": "SEPA Academy",
+      "insta": "@sepaacademy",
+      "lienInscription": "https://www.helloasso.com/associations/sports-events-projects-association/evenements/detection-sepa-academy-2027-2028",
+      "siteOfficiel": "https://www.sepa-basket.com/academy/",
+      "description": "Détection de la SEPA Academy (U18 Élite nationale, en partenariat avec l'Étoile Rouge de Belgrade) pour les joueurs nés en 2010, 2011, 2012 (2013 en surclassement). Dépôt de candidature obligatoire, puis réservation de la journée sur HelloAsso. Trois journées : Île-de-France (93) en janvier, Île-de-France (91) le 19 février, La Roche-sur-Yon le 7 avril 2027.",
+      "affiche": "17-sepa-la-roche.jpg"
+    },
+    {
+      "title": "Détection U18 Élite – TOAC Basket",
+      "type": "Détections",
+      "dateStart": "2027-02-27",
+      "city": "Toulouse",
+      "address": "Gymnase Dewoitine, Toulouse",
+      "sexe": "Masculin",
+      "age": [
+        "U18"
+      ],
+      "horaires": "9h à 12h",
+      "description": "Matinée de détection pour l'équipe U18 Élite du TOAC Basket (générations 2010, 2011, 2012). Inscription obligatoire via le formulaire. Sans réponse du club avant le 20 février, le dossier n'est pas retenu.",
+      "orgName": "TOAC Basket",
+      "insta": "@toacbasket",
+      "lienInscription": "https://forms.gle/DdWQ7qqfHwMs2qH86",
+      "siteOfficiel": "https://toacbasket.org/",
+      "source": "https://www.instagram.com/p/DhBY2pSgA54/",
+      "affiche": "18-toac-u18.jpg"
+    },
+    {
+      "title": "Détections Centre de formation BCTM (1/2)",
+      "type": "Détections",
+      "dateStart": "2027-02-13",
+      "city": "Meylan",
+      "sexe": "Féminin",
+      "age": [
+        "U18",
+        "U21"
+      ],
+      "description": "Détections du centre de formation du Basket Club La Tronche Meylan, saison 2027-2028, pour les joueuses nées entre 2007 et 2012 (samedi 13 février et dimanche 21 mars 2027). Candidature par e-mail : CV sportif, lettre de motivation, 3 derniers bulletins scolaires et vidéos de match. Plaquette du centre sur le site du club.",
+      "orgName": "Basket Club La Tronche Meylan (BCTM)",
+      "insta": "@bctm_cdf_",
+      "email": "centredeformation@bctm-feminin.fr",
+      "lienInscription": "https://bctm-feminin.fr/inscriptions/",
+      "siteOfficiel": "https://bctm-feminin.fr/inscriptions/",
+      "source": "https://www.instagram.com/p/DhC2f2RIhG3/",
+      "doutes": [
+        {
+          "champ": "address",
+          "note": "Salle non indiquée"
+        }
+      ],
+      "affiche": "19-bctm-1.jpg"
+    },
+    {
+      "title": "Détections Centre de formation BCTM (2/2)",
+      "type": "Détections",
+      "dateStart": "2027-03-21",
+      "city": "Meylan",
+      "sexe": "Féminin",
+      "age": [
+        "U18",
+        "U21"
+      ],
+      "description": "Détections du centre de formation du Basket Club La Tronche Meylan, saison 2027-2028, pour les joueuses nées entre 2007 et 2012 (samedi 13 février et dimanche 21 mars 2027). Candidature par e-mail : CV sportif, lettre de motivation, 3 derniers bulletins scolaires et vidéos de match. Plaquette du centre sur le site du club.",
+      "orgName": "Basket Club La Tronche Meylan (BCTM)",
+      "insta": "@bctm_cdf_",
+      "email": "centredeformation@bctm-feminin.fr",
+      "lienInscription": "https://bctm-feminin.fr/inscriptions/",
+      "siteOfficiel": "https://bctm-feminin.fr/inscriptions/",
+      "source": "https://www.instagram.com/p/DhC2f2RIhG3/",
+      "doutes": [
+        {
+          "champ": "address",
+          "note": "Salle non indiquée"
+        }
+      ],
+      "affiche": "20-bctm-2.jpg"
+    },
+    {
+      "title": "Détections Centre de formation Charnay Basket (1/3)",
+      "type": "Détections",
+      "dateStart": "2027-02-14",
+      "city": "Charnay-lès-Mâcon",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "description": "Détections du centre de formation des Pinkies (Charnay Basket Bourgogne Sud) pour les joueuses nées en 2009, 2010, 2011 et 2012 (dimanche 14, mercredi 24 et dimanche 28 février 2027). Dossier à envoyer par e-mail : lettre de motivation, CV sportif, bulletins scolaires, vidéos si disponibles.",
+      "orgName": "Charnay Basket Bourgogne Sud",
+      "insta": "@cdfcharnaybasket",
+      "email": "centredeformation.charnaybasket@gmail.com",
+      "tel": "07 72 77 07 84",
+      "siteOfficiel": "https://www.instagram.com/p/DhDfRw6Sl7e/",
+      "source": "https://www.instagram.com/p/DhDfRw6Sl7e/",
+      "doutes": [
+        {
+          "champ": "dateStart",
+          "note": "Année absente de l'affiche : 2027 supposé (jours de semaine cohérents)"
+        }
+      ],
+      "affiche": "21-charnay-1.jpg"
+    },
+    {
+      "title": "Détections Centre de formation Charnay Basket (2/3)",
+      "type": "Détections",
+      "dateStart": "2027-02-24",
+      "city": "Charnay-lès-Mâcon",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "description": "Détections du centre de formation des Pinkies (Charnay Basket Bourgogne Sud) pour les joueuses nées en 2009, 2010, 2011 et 2012 (dimanche 14, mercredi 24 et dimanche 28 février 2027). Dossier à envoyer par e-mail : lettre de motivation, CV sportif, bulletins scolaires, vidéos si disponibles.",
+      "orgName": "Charnay Basket Bourgogne Sud",
+      "insta": "@cdfcharnaybasket",
+      "email": "centredeformation.charnaybasket@gmail.com",
+      "tel": "07 72 77 07 84",
+      "siteOfficiel": "https://www.instagram.com/p/DhDfRw6Sl7e/",
+      "source": "https://www.instagram.com/p/DhDfRw6Sl7e/",
+      "doutes": [
+        {
+          "champ": "dateStart",
+          "note": "Année absente de l'affiche : 2027 supposé (jours de semaine cohérents)"
+        }
+      ],
+      "affiche": "22-charnay-2.jpg"
+    },
+    {
+      "title": "Détections Centre de formation Charnay Basket (3/3)",
+      "type": "Détections",
+      "dateStart": "2027-02-28",
+      "city": "Charnay-lès-Mâcon",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "description": "Détections du centre de formation des Pinkies (Charnay Basket Bourgogne Sud) pour les joueuses nées en 2009, 2010, 2011 et 2012 (dimanche 14, mercredi 24 et dimanche 28 février 2027). Dossier à envoyer par e-mail : lettre de motivation, CV sportif, bulletins scolaires, vidéos si disponibles.",
+      "orgName": "Charnay Basket Bourgogne Sud",
+      "insta": "@cdfcharnaybasket",
+      "email": "centredeformation.charnaybasket@gmail.com",
+      "tel": "07 72 77 07 84",
+      "siteOfficiel": "https://www.instagram.com/p/DhDfRw6Sl7e/",
+      "source": "https://www.instagram.com/p/DhDfRw6Sl7e/",
+      "doutes": [
+        {
+          "champ": "dateStart",
+          "note": "Année absente de l'affiche : 2027 supposé (jours de semaine cohérents)"
+        }
+      ],
+      "affiche": "23-charnay-3.jpg"
+    },
+    {
+      "title": "Détection U18 Élite – Cavigal Nice Basket (Centre d'entraînement LF2)",
+      "type": "Détections",
+      "dateStart": "2027-02-20",
+      "city": "Nice",
+      "address": "Salle Leyrit, Nice",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "description": "Journée de détection du centre d'entraînement LF2 du Cavigal Nice Basket pour la saison 2027-2028, joueuses nées en 2010, 2011 ou 2012. Candidature par e-mail avec CV sportif, lettre de motivation, vidéos et bulletin scolaire.",
+      "orgName": "Cavigal Nice Basket",
+      "insta": "@cnb06",
+      "email": "rakehugo59@gmail.com",
+      "siteOfficiel": "https://www.instagram.com/p/DhFhbiFoR4y/",
+      "source": "https://www.instagram.com/p/DhFhbiFoR4y/",
+      "affiche": "24-cavigal-nice.jpg"
+    },
+    {
+      "title": "Détections U18F Élite – Canet RBC (février)",
+      "dateStart": "2027-02-15",
+      "dateEnd": "2027-02-19",
+      "description": "Entraînements de détection U18F Élite (objectif poule haute) pour les joueuses nées en 2010, 2011 ou 2012 : lundi 15, mercredi 17 et vendredi 19 février 2027. Deuxième série en avril. Inscription obligatoire sur le site du club.",
+      "type": "Détections",
+      "city": "Canet-en-Roussillon",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "horaires": "17h30 à 19h",
+      "orgName": "Canet en Roussillon Basket Club",
+      "insta": "@canetbasketclub",
+      "lienInscription": "https://www.crbc66.fr/detections-u18f-elite/",
+      "siteOfficiel": "https://www.crbc66.fr/detections-u18f-elite/",
+      "source": "https://www.instagram.com/p/DhLKfkGgntA/",
+      "doutes": [
+        {
+          "champ": "address",
+          "note": "Salle non indiquée"
+        }
+      ],
+      "affiche": "25-canet-fevrier.jpg"
+    },
+    {
+      "title": "Détections U18F Élite – Canet RBC (avril)",
+      "dateStart": "2027-04-12",
+      "dateEnd": "2027-04-16",
+      "description": "Entraînements de détection U18F Élite (objectif poule haute) pour les joueuses nées en 2010, 2011 ou 2012 : lundi 12, mercredi 14 et vendredi 16 avril 2027. Première série en février. Inscription obligatoire sur le site du club.",
+      "type": "Détections",
+      "city": "Canet-en-Roussillon",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "horaires": "17h30 à 19h",
+      "orgName": "Canet en Roussillon Basket Club",
+      "insta": "@canetbasketclub",
+      "lienInscription": "https://www.crbc66.fr/detections-u18f-elite/",
+      "siteOfficiel": "https://www.crbc66.fr/detections-u18f-elite/",
+      "source": "https://www.instagram.com/p/DhLKfkGgntA/",
+      "doutes": [
+        {
+          "champ": "address",
+          "note": "Salle non indiquée"
+        }
+      ],
+      "affiche": "26-canet-avril.jpg"
+    },
+    {
+      "title": "Détections U15 Élite – Rumilly Basket Club",
+      "type": "Détections",
+      "dateStart": "2027-02-07",
+      "city": "Rumilly",
+      "address": "Gymnase du Clergeon, Rumilly",
+      "sexe": "Masculin",
+      "age": [
+        "U15"
+      ],
+      "horaires": "10h30 à 12h",
+      "description": "Séance de détection pour l'équipe U15 Élite du Rumilly Basket Club, saison 2027-2028. Inscription obligatoire sur HelloAsso. Contact : Bertrand Catrix.",
+      "orgName": "Rumilly Basket Club",
+      "insta": "@rumilly_basket_club",
+      "tel": "06 07 09 15 03",
+      "lienInscription": "https://www.helloasso.com/associations/rumilly-basket-club/evenements/inscription-detections-u15m-elite-saison-27-28",
+      "siteOfficiel": "https://www.instagram.com/p/DhQ1KRrnKpg/",
+      "source": "https://www.instagram.com/p/DhQ1KRrnKpg/",
+      "doutes": [
+        {
+          "champ": "sexe",
+          "note": "Masculin d'après l'adresse HelloAsso (« u15m »)"
+        }
+      ],
+      "affiche": "27-rumilly-u15.jpg"
+    },
+    {
+      "title": "Détections PEBF – Pôle Excellence Basket Féminin du SMUC",
+      "type": "Détections",
+      "dateStart": "2027-02-17",
+      "city": "Marseille",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "description": "Candidatures ouvertes au Pôle Excellence Basket Féminin du SMUC pour 2027-2028 (projets U18F Élite, sous réserve d'attribution FFBB, et U18F Région), joueuses nées en 2010, 2011, 2012 ou 2013. Double projet avec le lycée Périer et Aix-Marseille Université. Première date de détection : mercredi 17 février 2027. Pré-inscription obligatoire via le formulaire (lien en bio et en story).",
+      "orgName": "SMUC Basket Féminin",
+      "insta": "@smucfeminin",
+      "siteOfficiel": "https://www.instagram.com/p/DhS3FPYoSvb/",
+      "source": "https://www.instagram.com/p/DhS3FPYoSvb/",
+      "doutes": [
+        {
+          "champ": "address",
+          "note": "Salle non indiquée"
+        },
+        {
+          "champ": "lienInscription",
+          "note": "Formulaire dans le lien en bio d'Instagram, non lisible ici"
+        }
+      ],
+      "affiche": "28-smuc-pebf.jpg"
+    },
+    {
+      "title": "Détection Centre de formation – Boulazac Basket Dordogne",
+      "type": "Détections",
+      "dateStart": "2027-02-21",
+      "city": "Boulazac Isle Manoire",
+      "address": "Complexe Agora, Boulazac",
+      "sexe": "Masculin",
+      "age": [
+        "U18",
+        "U21"
+      ],
+      "description": "Journée de détection du centre de formation du Boulazac Basket Dordogne pour les jeunes nés entre 2009 et 2012. Candidature sur le site du club.",
+      "orgName": "Boulazac Basket Dordogne",
+      "insta": "@boulazacbasketofficiel",
+      "lienInscription": "https://www.boulazac-basket-dordogne.com/centre-de-formation/candidatez/",
+      "siteOfficiel": "https://www.boulazac-basket-dordogne.com/centre-de-formation/",
+      "source": "https://www.instagram.com/p/DhVQrfUJVZ2/",
+      "affiche": "29-boulazac.jpg"
+    },
+    {
+      "title": "Détections Centre de formation PVBC Voiron (1/3)",
+      "dateStart": "2027-02-12",
+      "type": "Détections",
+      "city": "Voiron",
+      "address": "Gymnase Henri Chautard, 35 boulevard Denfert Rochereau, 38500 Voiron",
+      "sexe": "Féminin",
+      "age": [
+        "U18",
+        "U21"
+      ],
+      "horaires": "9h à 17h45",
+      "tarif": "Gratuit (repas pris en charge)",
+      "description": "Journée de détection du centre de formation du Pays Voironnais Basket Club (U18 Élite et Espoirs NF2), joueuses nées de 2009 à 2012. Dossier complet à envoyer avant le 1er février 2027 (CV, vidéos, bulletins, lettre de motivation), puis le club recontacte. Programme : accueil au gymnase Henri Chautard, entraînements, repas et visite de Tremplin Sport Formation. Trois dates : 12, 24 et 26 février 2027.",
+      "orgName": "Pays Voironnais Basket Club (PVBC)",
+      "lienInscription": "https://www.pvbc.fr/295-detections-2027-2028.html",
+      "siteOfficiel": "https://www.pvbc.fr/295-detections-2027-2028.html",
+      "source": "https://www.pvbc.fr/295-detections-2027-2028.html"
+    },
+    {
+      "title": "Détections Centre de formation PVBC Voiron (2/3)",
+      "dateStart": "2027-02-24",
+      "type": "Détections",
+      "city": "Voiron",
+      "address": "Gymnase Henri Chautard, 35 boulevard Denfert Rochereau, 38500 Voiron",
+      "sexe": "Féminin",
+      "age": [
+        "U18",
+        "U21"
+      ],
+      "horaires": "9h à 17h45",
+      "tarif": "Gratuit (repas pris en charge)",
+      "description": "Journée de détection du centre de formation du Pays Voironnais Basket Club (U18 Élite et Espoirs NF2), joueuses nées de 2009 à 2012. Dossier complet à envoyer avant le 1er février 2027 (CV, vidéos, bulletins, lettre de motivation), puis le club recontacte. Programme : accueil au gymnase Henri Chautard, entraînements, repas et visite de Tremplin Sport Formation. Trois dates : 12, 24 et 26 février 2027.",
+      "orgName": "Pays Voironnais Basket Club (PVBC)",
+      "lienInscription": "https://www.pvbc.fr/295-detections-2027-2028.html",
+      "siteOfficiel": "https://www.pvbc.fr/295-detections-2027-2028.html",
+      "source": "https://www.pvbc.fr/295-detections-2027-2028.html"
+    },
+    {
+      "title": "Détections Centre de formation PVBC Voiron (3/3)",
+      "dateStart": "2027-02-26",
+      "type": "Détections",
+      "city": "Voiron",
+      "address": "Gymnase Henri Chautard, 35 boulevard Denfert Rochereau, 38500 Voiron",
+      "sexe": "Féminin",
+      "age": [
+        "U18",
+        "U21"
+      ],
+      "horaires": "9h à 17h45",
+      "tarif": "Gratuit (repas pris en charge)",
+      "description": "Journée de détection du centre de formation du Pays Voironnais Basket Club (U18 Élite et Espoirs NF2), joueuses nées de 2009 à 2012. Dossier complet à envoyer avant le 1er février 2027 (CV, vidéos, bulletins, lettre de motivation), puis le club recontacte. Programme : accueil au gymnase Henri Chautard, entraînements, repas et visite de Tremplin Sport Formation. Trois dates : 12, 24 et 26 février 2027.",
+      "orgName": "Pays Voironnais Basket Club (PVBC)",
+      "lienInscription": "https://www.pvbc.fr/295-detections-2027-2028.html",
+      "siteOfficiel": "https://www.pvbc.fr/295-detections-2027-2028.html",
+      "source": "https://www.pvbc.fr/295-detections-2027-2028.html"
+    },
+    {
+      "title": "Journée de détection Centre de formation Basket Landes (1/2)",
+      "type": "Détections",
+      "dateStart": "2027-02-15",
+      "city": "Mont-de-Marsan",
+      "address": "Espace François Mitterrand, 610 rue de la Ferme du Conte, 40000 Mont-de-Marsan",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "horaires": "9h à 17h",
+      "description": "Journée de détection du centre de formation de Basket Landes pour les joueuses nées en 2011 et 2012 : tests médicaux, tests basket, entretiens individuels, présentation du centre. Candidature par e-mail (CV, lettre de projet sportif et scolaire, bulletin du 1er trimestre) ; première sélection sur dossier. Deux dates : 15 et 17 février 2027.",
+      "orgName": "Basket Landes",
+      "email": "formation@basket-landes.com",
+      "lienInscription": "https://www.basket-landes.com/journees-de-detection-centre-de-formation",
+      "siteOfficiel": "https://www.basket-landes.com/journees-de-detection-centre-de-formation",
+      "source": "https://www.basket-landes.com/journees-de-detection-centre-de-formation",
+      "doutes": [
+        {
+          "champ": "dateStart",
+          "note": "detection-basket.info indique 15/02 ; le site du club donne 15 et 17 février"
+        }
+      ],
+      "affiche": "33-basket-landes-1.jpg"
+    },
+    {
+      "title": "Journée de détection Centre de formation Basket Landes (2/2)",
+      "type": "Détections",
+      "dateStart": "2027-02-17",
+      "city": "Mont-de-Marsan",
+      "address": "Espace François Mitterrand, 610 rue de la Ferme du Conte, 40000 Mont-de-Marsan",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "horaires": "9h à 17h",
+      "description": "Journée de détection du centre de formation de Basket Landes pour les joueuses nées en 2011 et 2012 : tests médicaux, tests basket, entretiens individuels, présentation du centre. Candidature par e-mail (CV, lettre de projet sportif et scolaire, bulletin du 1er trimestre) ; première sélection sur dossier. Deux dates : 15 et 17 février 2027.",
+      "orgName": "Basket Landes",
+      "email": "formation@basket-landes.com",
+      "lienInscription": "https://www.basket-landes.com/journees-de-detection-centre-de-formation",
+      "siteOfficiel": "https://www.basket-landes.com/journees-de-detection-centre-de-formation",
+      "source": "https://www.basket-landes.com/journees-de-detection-centre-de-formation",
+      "affiche": "34-basket-landes-2.jpg"
+    },
+    {
+      "title": "Détections U18 Élite – Basket Club Montbrison Féminin (1/2)",
+      "type": "Détections",
+      "dateStart": "2027-02-17",
+      "city": "Montbrison",
+      "address": "Gymnase Dubruc, Montbrison",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "horaires": "14h à 16h",
+      "description": "Détections pour l'équipe U18 Élite du Basket Club Montbrison Féminin (mercredi 17 février 14h-16h et mercredi 24 février 16h-18h, gymnase Dubruc). Candidature via le formulaire en ligne ; prévenir son club et son coach.",
+      "orgName": "Basket Club Montbrison Féminin",
+      "lienInscription": "https://docs.google.com/forms/d/e/1FAIpQLSd4ReIRin4rfwZxdeTmoG9JHX2rgSIBRhCRUkIs5waj4sPRjg/viewform",
+      "source": "https://detection-basket.info/detection/basket-club-montbrison-feminin/"
+    },
+    {
+      "title": "Détections U18 Élite – Basket Club Montbrison Féminin (2/2)",
+      "type": "Détections",
+      "dateStart": "2027-02-24",
+      "city": "Montbrison",
+      "address": "Gymnase Dubruc, Montbrison",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "horaires": "16h à 18h",
+      "description": "Détections pour l'équipe U18 Élite du Basket Club Montbrison Féminin (mercredi 17 février 14h-16h et mercredi 24 février 16h-18h, gymnase Dubruc). Candidature via le formulaire en ligne ; prévenir son club et son coach.",
+      "orgName": "Basket Club Montbrison Féminin",
+      "lienInscription": "https://docs.google.com/forms/d/e/1FAIpQLSd4ReIRin4rfwZxdeTmoG9JHX2rgSIBRhCRUkIs5waj4sPRjg/viewform",
+      "source": "https://detection-basket.info/detection/basket-club-montbrison-feminin/"
+    },
+    {
+      "title": "Détection U18 Élite – AS Aulnoye Basket",
+      "type": "Détections",
+      "dateStart": "2027-02-13",
+      "city": "Aulnoye-Aymeries",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "description": "Détection pour l'équipe U18 Élite féminine de l'AS Aulnoye Basket.",
+      "orgName": "AS Aulnoye Basket",
+      "siteOfficiel": "https://www.aulnoye-basket.fr/",
+      "source": "https://detection-basket.info/detection/as-aulnoye-basket/",
+      "doutes": [
+        {
+          "champ": "dateStart",
+          "note": "Date reprise de detection-basket.info, non retrouvée sur le site du club"
+        },
+        {
+          "champ": "email",
+          "note": "detection-basket.info affiche un contact maysan31@icloud.com : non repris, à vérifier auprès du club"
+        }
+      ]
+    },
+    {
+      "title": "Détection U18 Élite – Landerneau Bretagne Basket",
+      "type": "Détections",
+      "dateStart": "2027-02-24",
+      "city": "Landerneau",
+      "address": "La Cimenterie, Landerneau",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "description": "Détection pour l'équipe U18 Élite féminine de Landerneau Bretagne Basket.",
+      "orgName": "Landerneau Bretagne Basket",
+      "source": "https://detection-basket.info/detection/landerneau-bretagne-basket/",
+      "doutes": [
+        {
+          "champ": "dateStart",
+          "note": "Date et lieu repris de detection-basket.info, non vérifiés à la source du club"
+        }
+      ]
+    },
+    {
+      "title": "Détection U18 Élite – C'Chartres Basket Féminin",
+      "type": "Détections",
+      "dateStart": "2027-03-03",
+      "city": "Chartres",
+      "sexe": "Féminin",
+      "age": [
+        "U18"
+      ],
+      "description": "Détection pour l'équipe U18 Élite de C'Chartres Basket Féminin. Inscription via le formulaire en ligne.",
+      "orgName": "C'Chartres Basket Féminin",
+      "lienInscription": "https://docs.google.com/forms/d/e/1FAIpQLSdwkCR4VBKEMDwhnLJ0dBu3El4RUbVwCIfQLhtibKne3c0Rxw/viewform",
+      "source": "https://detection-basket.info/detection/c-chartres-basket-feminin/",
+      "doutes": [
+        {
+          "champ": "dateStart",
+          "note": "Date reprise de detection-basket.info (formulaire illisible sans compte Google)"
+        }
+      ]
+    },
+    {
+      "title": "Détection Nanterre 92 à Bordeaux – U18 France et U21 Espoirs",
+      "type": "Détections",
+      "dateStart": "2026-11-18",
+      "city": "Bordeaux",
+      "sexe": "Masculin",
+      "age": [
+        "U18",
+        "U21"
+      ],
+      "description": "Détection liée au centre de formation de Nanterre 92, organisée à Bordeaux avec la Bordeaux Basket Academy et l'US Chartrons Basketball : U18 France (joueurs nés de 2010 à 2012) et U21 Espoirs (nés de 2006 à 2008), saison 2027-2028.",
+      "orgName": "Nanterre 92",
+      "lienInscription": "https://tally.so/r/PRjZyd",
+      "source": "https://detection-basket.info/detection/nanterre-92-u18/",
+      "doutes": [
+        {
+          "champ": "dateStart",
+          "note": "« 18 novembre » sans année : 2026 supposé (fiche publiée en octobre 2026)"
+        },
+        {
+          "champ": "address",
+          "note": "Salle et horaires non communiqués"
+        },
+        {
+          "champ": "lienInscription",
+          "note": "Formulaire Tally désormais clos"
+        }
+      ]
+    }
+  ]
+}
