@@ -3671,6 +3671,16 @@ body:has(#page-event.active .fm-bar) .tabbar{display:none;}
 .fm-tab .fm-pt{display:none;}
 .fm-tab.on{color:var(--chalk);border-bottom-color:var(--accent);}
 .fm-tab.on .fm-pt{display:inline-block;}
+/* Téléphone (maquette 1, « commutateur ») : un rail gris, l'onglet actif est
+   une pastille pleine. Le rail reste collé sous l'en-tête ; l'ombre de la
+   couleur du fond masque le contenu qui défile autour. Ordinateur : inchangé. */
+.fm-a .fm-tabs{top:72px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:16px 0 8px;padding:4px;overflow:visible;
+  background:var(--asphalt-3);border-bottom:0;border-radius:var(--forme-bouton,14px 3px 14px 3px);box-shadow:0 0 0 8px var(--asphalt);}
+.fm-a .fm-tab{justify-content:center;min-width:0;height:42px;padding:0 6px;border:0;border-radius:var(--forme-bouton-s,11px 2px 11px 2px);
+  color:var(--chalk-dim);font-size:14px;white-space:nowrap;transition:background .2s var(--ease,ease),color .2s var(--ease,ease);}
+.fm-a .fm-tab.on{background:var(--chalk);color:var(--asphalt);box-shadow:0 2px 6px rgba(28,26,23,.18);}
+.fm-a .fm-tab.on .fm-pt{display:none;}
+.fm-a .fm-tabs:has(.fm-tab:nth-child(4)) .fm-tab{padding:0 2px;font-size:13px;}
 .fm-panel{padding:6px 0 10px;}
 .fm-lig{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;}
 .fm-panel > .fm-lig:first-child{border-top:0;}
