@@ -129,6 +129,16 @@ def couverture_carte_v4():
         f'<img src="{LOGO}" style="height:84px;display:block"><span style="font:700 46px JBM,monospace;color:{PAPIER};letter-spacing:.04em">ebok.fr</span></span>')
 
 
+def couverture_carte_v5():
+    """Couverture V5 : « EBOK.FR » seul, dans un cadre bordeaux à la forme du logo
+    (angles arrondis en haut à gauche et en bas à droite, droits aux deux autres)."""
+    impact = F('fonts/Impact.ttf')
+    return couverture_carte_v3().replace(
+        '<span style="display:inline-block;background:' + BX + ';color:' + PAPIER + ';font:700 44px JBM,monospace;letter-spacing:.06em;padding:16px 40px 18px;border-radius:18px">ebok.fr</span>',
+        f'<style>@font-face{{font-family:ImpactEbok;src:url({impact})}}</style>'
+        f'<span style="display:inline-block;background:{BX};color:{PAPIER};font:64px/1 ImpactEbok,Impact,sans-serif;letter-spacing:.02em;padding:18px 48px 20px;border-radius:40px 0 40px 0">EBOK.FR</span>')
+
+
 def fin(serie, i, n, titre, lignes, visuel):
     li = ''.join(f'<div style="display:flex;gap:18px;align-items:center;margin-top:18px"><span class="pin"></span>{t}</div>' for t in lignes)
     return page(barre(serie, i, n) + f'''<div class="haut"><div class="tag" style="font-size:112px">Partout où<br>ça game !</div>
@@ -204,6 +214,7 @@ S['b-01-V2'] = couverture_carte('JOUEURS', 'Trouve ton prochain tournoi, camp ou
 
 S['b-01-V3'] = couverture_carte_v3()
 S['b-01-V4'] = couverture_carte_v4()
+S['b-01-V5'] = couverture_carte_v5()
 
 S['b-02'] = contenu('Joueurs', 2, N,
     'Tape ce que<br><em>tu cherches</em>',
@@ -257,6 +268,7 @@ S['c-01-V2'] = couverture_carte('ORGANISATEURS', 'Ton affiche suffit pour publie
 
 S['c-01-V3'] = couverture_carte_v3()
 S['c-01-V4'] = couverture_carte_v4()
+S['c-01-V5'] = couverture_carte_v5()
 
 S['c-02'] = contenu('Organisateurs', 2, N,
     'Envoie ton affiche<br><em>ou ton lien</em>',

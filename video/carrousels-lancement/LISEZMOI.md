@@ -11,8 +11,8 @@ Les slides `a-*` (ancien carrousel « Présentation ») sont remplacées par la 
 Couvertures : 5 pistes pour distinguer Joueurs et Organisateurs dans `maquettes/`
 (aperçu : `maquettes/planche-maquettes.png`).
 
-**Couverture retenue : `png/b-01-V4.png` = `png/c-01-V4.png`** (la même pour les deux ; à publier à la place de `b-01` et `c-01`, gardées, comme les V2 et V3) :
-la carte de l’intro du site avec les 10 villes qui vibrent, « Partout où ça game ! » et le logo EBOK et « ebok.fr » dans le cadre bordeaux.
+**Couverture retenue : `png/b-01-V5.png` = `png/c-01-V5.png`** (la même pour les deux ; à publier à la place de `b-01` et `c-01`, gardées, comme les V2 à V4) :
+la carte de l’intro du site avec les 10 villes qui vibrent, « Partout où ça game ! » et « EBOK.FR » dans un cadre bordeaux à la forme du logo.
 
 Aperçus : `planche-b.png`, `planche-c.png`.
 
