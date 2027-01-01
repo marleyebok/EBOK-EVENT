@@ -4238,12 +4238,28 @@ function initMenu(){
    Passable : « Plus tard » ferme sans rien enregistrer. Un rappel reste alors
    sur la page « Mon profil » jusqu'à ce que ce soit fait. On ne redemande pas
    dans la même session, pour ne pas harceler.
+
+   Dernière carte : proposition d'une alerte e-mail sur la région du membre
+   (oui / non), puis un écran de bienvenue.
+
+   La fenêtre se fermait ou repartait à zéro en cours de saisie. Trois gardes :
+   - Clerk prévient à chaque rafraîchissement de session : une fenêtre déjà
+     ouverte n'est plus réinitialisée ;
+   - l'ouverture attend que la fenêtre de Clerk soit partie (redirection qui
+     recharge la page juste après l'inscription), et un brouillon en
+     sessionStorage permet de reprendre si la page se recharge quand même ;
+   - sur téléphone, un double appui sur « Suivant » n'envoie plus le formulaire.
    ========================================================= */
 let onboardingVille = null;      // ville choisie dans l'autocomplétion (lat/lng)
 let onboardingRefuse = false;    // « Plus tard » cliqué dans cette session
 let obRole = '';                 // rôle choisi (pilote l'étape « joueur »)
 let obNiveau = '';               // niveau choisi
+let obAlerte = '';               // « Oui » / « Non » à l'alerte sur la région
 let obEtape = 0;                 // index dans la liste des étapes actives
+let obFini = false;              // écran de bienvenue affiché
+let obArriveeDerniere = 0;       // horodatage d'arrivée sur la dernière carte
+let obOuvertureTimer = null;     // ouverture différée (voir maybeOpenOnboarding)
+const OB_BROUILLON = 'ebok_onboarding_v1';
 
 /* Étapes affichées, dans l'ordre. L'étape « joueur » n'existe que pour un
    joueur : la liste est donc recalculée à chaque changement de rôle, et la
@@ -4252,7 +4268,69 @@ function obEtapes(){
   let specifique = [];
   if(obRole === 'Joueur') specifique = ['joueur'];
   else if(ROLES_STRUCTURE.includes(obRole)) specifique = ['structure'];
-  return ['pseudo', 'role', ...specifique, 'ville', 'interets', 'reseaux'];
+  return ['pseudo', 'role', ...specifique, 'ville', 'interets', 'reseaux', 'alerte'];
+}
+
+/* ---- Brouillon ----
+   Les réponses sont recopiées dans le sessionStorage à chaque saisie. Si la
+   page se recharge (redirection de Clerk juste après l'inscription, retour
+   sur l'onglet après être allé copier un lien Instagram…), on reprend là où
+   on en était au lieu de tout redemander. */
+const OB_CHAMPS = ['ob-pseudo', 'ob-age', 'ob-orgname', 'ob-orgsite', 'ob-ville', 'ob-alerte-region'];
+function obSauverBrouillon(){
+  if(!currentUser || obFini) return;
+  const champs = {};
+  for(const id of [...OB_CHAMPS, ...SOCIAL_KEYS.map(k=> 'ob-' + k)]){
+    const el = document.getElementById(id);
+    if(el) champs[id] = el.value;
+  }
+  const brouillon = {
+    uid: currentUser.uid, at: Date.now(), etape: obEtapes()[obEtape],
+    role: obRole, niveau: obNiveau, alerte: obAlerte, ville: onboardingVille, champs,
+    interets: [...document.querySelectorAll('#ob-interests input:checked')].map(b=> b.value),
+  };
+  try{ sessionStorage.setItem(OB_BROUILLON, JSON.stringify(brouillon)); }catch(e){}
+}
+function obLireBrouillon(){
+  try{
+    const b = JSON.parse(sessionStorage.getItem(OB_BROUILLON) || 'null');
+    if(!b || !currentUser || b.uid !== currentUser.uid) return null;
+    if(Date.now() - (b.at || 0) > 2 * 3600 * 1000) return null;
+    return b;
+  }catch(e){ return null; }
+}
+function obEffacerBrouillon(){
+  try{ sessionStorage.removeItem(OB_BROUILLON); }catch(e){}
+}
+
+/* Région proposée pour l'alerte : celle de la ville choisie dans la liste,
+   sinon celle qu'on retrouve dans la base des villes, sinon celle du profil. */
+function obRegionProbable(){
+  const saisie = document.getElementById('ob-ville').value.trim();
+  if(onboardingVille && onboardingVille.region && onboardingVille.city === saisie) return onboardingVille.region;
+  if(saisie){
+    const v = searchCitiesLocal(saisie).find(x=> normalizeCity(x.city) === normalizeCity(saisie));
+    if(v && v.region) return v.region;
+  }
+  return (currentProfile && currentProfile.region) || '';
+}
+
+/* Prépare la carte « alerte » : liste des régions, région présélectionnée. */
+function obPreparerAlerte(){
+  const select = document.getElementById('ob-alerte-region');
+  const regions = regionsDisponibles();
+  const actuelle = select.value;
+  const probable = obRegionProbable();
+  select.innerHTML = `<option value="">Choisis une région</option>` +
+    regions.map(r=> `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+  // Un choix déjà fait à la main l'emporte sur la déduction.
+  select.value = regions.includes(actuelle) ? actuelle : (regions.includes(probable) ? probable : '');
+  const sub = document.getElementById('ob-alerte-sub');
+  const r = select.value;
+  sub.textContent = r
+    ? `Souhaites-tu créer une alerte pour les événements en ${r} ? Tu reçois un e-mail dès qu'un nouvel événement y est publié.`
+    : `Souhaites-tu créer une alerte pour les événements de ta région ? Tu reçois un e-mail dès qu'un nouvel événement y est publié.`;
+  document.getElementById('ob-alerte-region-wrap').classList.toggle('hidden', obAlerte !== 'Oui');
 }
 
 /* Vrai si le profil mérite encore d'être complété. `onboarded` est posé à
@@ -4271,6 +4349,11 @@ function obAller(i){
   const etapes = obEtapes();
   obEtape = Math.max(0, Math.min(i, etapes.length - 1));
   const courante = etapes[obEtape];
+  obFini = false;
+  document.getElementById('obFin').classList.add('hidden');
+  document.getElementById('obActions').classList.remove('hidden');
+  document.querySelector('#onboardingModal .ob-progress').classList.remove('hidden');
+  if(courante === 'alerte') obPreparerAlerte();
 
   for(const el of document.querySelectorAll('#onboardingModal .ob-step')){
     el.hidden = el.dataset.step !== courante;
@@ -4288,7 +4371,13 @@ function obAller(i){
   // La dernière carte est facultative : le bouton doit le dire, pour qu'on ose
   // la traverser sans rien remplir.
   const done = document.getElementById('obDone');
-  if(derniere) done.textContent = courante === 'reseaux' ? 'Terminer' : "C'est parti";
+  if(derniere){
+    done.textContent = 'Terminer';
+    // Sur téléphone, « Suivant » et « Terminer » occupent la même place : un
+    // double appui sur « Suivant » validait tout le formulaire et fermait la
+    // fenêtre. On ignore donc tout envoi dans l'instant qui suit l'arrivée.
+    obArriveeDerniere = Date.now();
+  }
   // Sur la carte « rôle », choisir une pastille fait avancer tout seul :
   // un bouton « Suivant » n'y ajoute rien et encombre l'écran au doigt.
   const avanceSeule = courante === 'role';
@@ -4309,6 +4398,7 @@ function obAller(i){
   // Le curseur va dans le champ de la carte : une saisie de moins au doigt.
   const champ = document.querySelector(`.ob-step[data-step="${courante}"] input[type=text], .ob-step[data-step="${courante}"] input[type=number]`);
   if(champ) setTimeout(()=> champ.focus(), 50);
+  obSauverBrouillon();
 }
 
 /* Contrôle de l'étape courante. Renvoie un message d'erreur, ou null si tout va
@@ -4320,6 +4410,9 @@ function obValide(){
     return "Indique le nom qu'on affichera.";
   }
   if(etape === 'role' && !obRole) return "Choisis ce qui te correspond le mieux.";
+  if(etape === 'alerte' && obAlerte === 'Oui' && !document.getElementById('ob-alerte-region').value){
+    return "Choisis la région à suivre, ou réponds « Non ».";
+  }
   return null;
 }
 
@@ -4344,6 +4437,9 @@ function closeOnboarding(){
 function openOnboarding(){
   const modal = document.getElementById('onboardingModal');
   if(!modal || !currentUser) return;
+  // Déjà ouverte : Clerk prévient de nouveau à chaque rafraîchissement de
+  // session ou retour sur l'onglet. Rouvrir remettait tout à la question 1.
+  if(modal.classList.contains('open')) return;
   const p = currentProfile || {};
 
   // Pré-remplissage : le nom vient de Google, autant ne pas le redemander.
@@ -4370,7 +4466,32 @@ function openOnboarding(){
     }
   }
 
-  obAller(0);
+  // Brouillon d'une ouverture précédente : il l'emporte sur le profil.
+  let depart = 0;
+  const b = obLireBrouillon();
+  if(b){
+    for(const [id, v] of Object.entries(b.champs || {})){
+      const el = document.getElementById(id);
+      if(el && id !== 'ob-alerte-region') el.value = v;
+    }
+    if(b.role){ obRole = b.role; obMarquePastille('ob-role', b.role); }
+    if(b.niveau){ obNiveau = b.niveau; obMarquePastille('ob-niveau', b.niveau); }
+    if(b.alerte){ obAlerte = b.alerte; obMarquePastille('ob-alerte', b.alerte); }
+    if(b.ville) onboardingVille = b.ville;
+    if(Array.isArray(b.interets)){
+      for(const box of document.querySelectorAll('#ob-interests input[type=checkbox]')){
+        box.checked = b.interets.includes(box.value);
+      }
+    }
+    const i = obEtapes().indexOf(b.etape);
+    if(i > 0) depart = i;
+    if(b.champs && b.champs['ob-alerte-region']){
+      obPreparerAlerte();
+      document.getElementById('ob-alerte-region').value = b.champs['ob-alerte-region'];
+    }
+  }
+
+  obAller(depart);
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
 }
@@ -4408,7 +4529,55 @@ function renderOnboardingNudge(){
 function maybeOpenOnboarding(){
   if(!currentUser || onboardingRefuse) return;
   if(!profilIncomplet()) return;
-  openOnboarding();
+  // Juste après l'inscription, la fenêtre de Clerk est encore là et Clerk
+  // recharge la page pour sa redirection : ouverte trop tôt, la nôtre
+  // disparaissait en cours de saisie. On attend que Clerk ait fini.
+  clearTimeout(obOuvertureTimer);
+  let essais = 0;
+  const tenter = ()=>{
+    if(!currentUser || onboardingRefuse || !profilIncomplet()) return;
+    const clerkOuvert = document.querySelector('.cl-modalBackdrop');
+    if(clerkOuvert && essais++ < 240){ obOuvertureTimer = setTimeout(tenter, 500); return; }
+    openOnboarding();
+  };
+  obOuvertureTimer = setTimeout(tenter, 900);
+}
+
+/* Écran de bienvenue, affiché une fois le profil enregistré. */
+function obBienvenue(data, alerte){
+  obFini = true;
+  for(const el of document.querySelectorAll('#onboardingModal .ob-step')){
+    el.hidden = el.dataset.step !== 'bienvenue';
+  }
+  document.getElementById('onboardingError').classList.add('hidden');
+  document.querySelector('#onboardingModal .ob-progress').classList.add('hidden');
+  document.getElementById('obActions').classList.add('hidden');
+  document.getElementById('obFin').classList.remove('hidden');
+
+  const prenom = data.pseudo || '';
+  document.getElementById('ob-bienvenue-titre').textContent =
+    prenom ? `Bienvenue sur EBOK, ${prenom} !` : 'Bienvenue sur EBOK !';
+  let texte;
+  if(ROLES_STRUCTURE.includes(data.role)){
+    texte = "Ton profil est prêt. Publie tes événements gratuitement : ils apparaîtront dans l'agenda et sur la carte, avec le nom et les contacts de ta structure.";
+  }else if(data.role === 'Joueur'){
+    texte = "Ton profil est prêt. Tournois, camps, détections, matchs : retrouve tout le basket français au même endroit et garde tes événements en favoris.";
+  }else{
+    texte = "Ton profil est prêt. Retrouve tout le basket français au même endroit : tournois, camps, stages, matchs, formations. Ajoute des événements en favoris pour ne rien rater.";
+  }
+  document.getElementById('ob-bienvenue-texte').textContent = texte;
+
+  const note = document.getElementById('ob-bienvenue-alerte');
+  note.classList.toggle('hidden', !alerte);
+  note.classList.toggle('is-ko', !!(alerte && !alerte.ok));
+  if(alerte){
+    note.textContent = alerte.ok
+      ? (alerte.deja
+          ? `🔔 Tu as déjà une alerte pour ${alerte.region} : elle reste active.`
+          : `🔔 Ton alerte ${alerte.region} est active : tu recevras un e-mail à chaque nouvel événement publié.`)
+      : `L'alerte n'a pas pu être créée. Tu peux la créer à tout moment depuis « Mes alertes ».`;
+  }
+  setTimeout(()=> document.getElementById('obFinAgenda').focus(), 50);
 }
 
 function initOnboarding(){
@@ -4417,11 +4586,25 @@ function initOnboarding(){
 
   // Pastilles plutôt qu'un menu déroulant : bien plus confortable au pouce.
   // Choisir fait avancer tout seul — un geste de moins par question.
+  // Un double appui sur une pastille sautait la carte suivante : un seul
+  // passage à la fois, et seulement si on est toujours sur la carte « rôle ».
+  let roleTimer = null;
   obGroupePastilles('ob-role', ROLE_OPTIONS, v=>{
     obRole = v;
-    setTimeout(()=> obSuivant(), 180);   // laisse voir la sélection
+    clearTimeout(roleTimer);
+    roleTimer = setTimeout(()=>{ if(obEtapes()[obEtape] === 'role') obSuivant(); }, 180);   // laisse voir la sélection
   });
-  obGroupePastilles('ob-niveau', NIVEAU_OPTIONS, v=>{ obNiveau = v; });
+  obGroupePastilles('ob-niveau', NIVEAU_OPTIONS, v=>{ obNiveau = v; obSauverBrouillon(); });
+  obGroupePastilles('ob-alerte', ['Oui', 'Non'], v=>{
+    obAlerte = v;
+    document.getElementById('onboardingError').classList.add('hidden');
+    obPreparerAlerte();
+    obSauverBrouillon();
+  });
+  document.getElementById('ob-alerte-region').addEventListener('change', ()=>{ obPreparerAlerte(); obSauverBrouillon(); });
+  // Chaque saisie est recopiée dans le brouillon.
+  document.getElementById('onboardingForm').addEventListener('input', ()=> obSauverBrouillon());
+  document.getElementById('onboardingForm').addEventListener('change', ()=> obSauverBrouillon());
 
   document.getElementById('ob-interests').innerHTML = INTEREST_OPTIONS.map(i=>
     `<label class="chip-check"><input type="checkbox" value="${esc(i)}"><span>${esc(i)}</span></label>`
@@ -4449,21 +4632,37 @@ function initOnboarding(){
 
   // Entrée valide l'étape au lieu d'envoyer le formulaire incomplet.
   modal.addEventListener('keydown', e=>{
-    if(e.key !== 'Enter') return;
+    if(e.key !== 'Enter' || obFini) return;
+    if(e.target && e.target.tagName === 'BUTTON') return;   // le bouton fait son travail
     const etapes = obEtapes();
     if(obEtape < etapes.length - 1){ e.preventDefault(); obSuivant(); }
   });
 
-  const plusTard = ()=>{ onboardingRefuse = true; closeOnboarding(); renderOnboardingNudge(); };
+  // « Plus tard » : on garde le brouillon pour la prochaine ouverture depuis
+  // « Mon profil ». Une fois le profil enregistré, la croix ferme simplement.
+  const plusTard = ()=>{
+    if(!obFini){ onboardingRefuse = true; obSauverBrouillon(); }
+    closeOnboarding(); renderOnboardingNudge();
+  };
+  document.getElementById('obFinAgenda').addEventListener('click', ()=>{ closeOnboarding(); showPage('home'); });
+  document.getElementById('obFinProfil').addEventListener('click', ()=>{ closeOnboarding(); showPage('profile'); });
   document.getElementById('onboardingSkip').addEventListener('click', plusTard);
   document.getElementById('onboardingLater').addEventListener('click', plusTard);
 
   const rouvrir = document.getElementById('btnOpenOnboarding');
   if(rouvrir) rouvrir.addEventListener('click', ()=>{ onboardingRefuse = false; openOnboarding(); });
 
+  let envoiEnCours = false;
   document.getElementById('onboardingForm').addEventListener('submit', async e=>{
     e.preventDefault();
     const erreur = document.getElementById('onboardingError');
+    // Envoi seulement depuis la dernière carte, pas dans l'instant qui suit
+    // l'arrivée (double appui), et jamais deux fois.
+    if(obFini || envoiEnCours) return;
+    if(obEtape !== obEtapes().length - 1){ obSuivant(); return; }
+    if(Date.now() - obArriveeDerniere < 600) return;
+    const invalide = obValide();
+    if(invalide){ erreur.textContent = invalide; erreur.classList.remove('hidden'); return; }
 
     const data = {
       pseudo: document.getElementById('ob-pseudo').value.trim(),
@@ -4515,18 +4714,40 @@ function initOnboarding(){
       data.region = onboardingVille.region || '';
     }
 
+    const bouton = document.getElementById('obDone');
+    envoiEnCours = true; bouton.disabled = true; bouton.textContent = 'Enregistrement…';
     if(window.EBOK_DATA && window.EBOK_DATA.updateUserProfile){
       try{
         await window.EBOK_DATA.updateUserProfile(currentUser.uid, data);
       }catch(err){
         erreur.textContent = "Enregistrement impossible. Réessaie dans un instant.";
         erreur.classList.remove('hidden');
+        envoiEnCours = false; bouton.disabled = false; bouton.textContent = 'Terminer';
         return;
       }
     }
 
     currentProfile = Object.assign({}, currentProfile, data);
-    closeOnboarding();
+    obEffacerBrouillon();
+
+    // Alerte sur la région, si demandée. Un échec ne bloque pas l'inscription :
+    // le profil est déjà enregistré, on le signale sur l'écran de bienvenue.
+    let alerte = null;
+    const region = document.getElementById('ob-alerte-region').value;
+    if(obAlerte === 'Oui' && region){
+      const criteres = { regions: [region], types: [], ages: [], du: '', au: '' };
+      alerte = { region, ok: true, deja: mesAlertes.some(a=> memesCriteres(a.criteres || {}, criteres)) };
+      if(!alerte.deja){
+        try{
+          const creee = await window.EBOK_DATA.createAlert({ nom: `Événements en ${region}`, criteres });
+          if(creee) mesAlertes.unshift(creee);
+          renderAlertes();
+        }catch(err){ alerte.ok = false; }
+      }
+    }
+
+    envoiEnCours = false; bouton.disabled = false; bouton.textContent = 'Terminer';
+    obBienvenue(data, alerte);
     updateAuthUI();
     renderOnboardingNudge();
     if(document.getElementById('page-profile').classList.contains('active')) renderProfile();

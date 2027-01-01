@@ -1159,6 +1159,26 @@ main{max-width:1240px;margin:0 auto;padding:0 32px 80px;}
   .chip-pick{flex:1 1 auto;text-align:center;}
 }
 
+/* Carte « alerte » : le choix de région n'apparaît qu'après un « Oui ». */
+#ob-alerte-region-wrap{margin-top:18px;}
+#ob-alerte-region{width:100%;}
+
+/* Écran de bienvenue, après l'enregistrement du profil. */
+.ob-bienvenue{text-align:center;padding-top:6px;}
+.ob-bienvenue-ico{font-size:46px;line-height:1;margin-bottom:14px;}
+.ob-bienvenue .edit-sub{margin:10px auto 0;max-width:400px;line-height:1.55;}
+.ob-bienvenue-alerte{
+  margin:18px auto 0;max-width:400px;padding:12px 14px;border-radius:10px;
+  background:rgba(31,143,107,0.10);border:1px solid rgba(31,143,107,0.35);
+  color:var(--chalk);font-size:14px;line-height:1.45;
+}
+.ob-bienvenue-alerte.is-ko{background:rgba(232,72,58,0.08);border-color:rgba(232,72,58,0.35);}
+.ob-actions-fin{justify-content:center;}
+@media(max-width:600px){
+  .ob-actions-fin #obFinAgenda{order:-1;width:100%;}
+  .ob-actions-fin #obFinProfil{width:100%;}
+}
+
 /* Rappel sur « Mon profil » tant que le profil n'est pas complété. */
 .onboarding-nudge{
   display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
