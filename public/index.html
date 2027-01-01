@@ -1061,9 +1061,37 @@
         </div>
       </div>
 
+      <!-- 7 — Alerte sur la région, facultative -->
+      <div class="ob-step" data-step="alerte" hidden>
+        <h3>Une alerte pour ta région ?</h3>
+        <p class="edit-sub" id="ob-alerte-sub">
+          Souhaites-tu créer une alerte pour les événements de ta région ? Tu reçois
+          un e-mail dès qu'un nouvel événement y est publié.
+        </p>
+        <div class="chip-picks" id="ob-alerte"></div>
+        <div class="field hidden" id="ob-alerte-region-wrap">
+          <label for="ob-alerte-region">Région</label>
+          <select id="ob-alerte-region"></select>
+          <p class="field-hint">Tu pourras la modifier ou la supprimer dans « Mes alertes ».</p>
+        </div>
+      </div>
+
+      <!-- 8 — Bienvenue (après l'enregistrement) -->
+      <div class="ob-step ob-bienvenue" data-step="bienvenue" hidden>
+        <div class="ob-bienvenue-ico" aria-hidden="true">🏀</div>
+        <h3 id="ob-bienvenue-titre">Bienvenue sur EBOK !</h3>
+        <p class="edit-sub" id="ob-bienvenue-texte"></p>
+        <p class="ob-bienvenue-alerte hidden" id="ob-bienvenue-alerte"></p>
+      </div>
+
       <div class="edit-error hidden" id="onboardingError"></div>
 
-      <div class="ob-actions">
+      <div class="ob-actions ob-actions-fin hidden" id="obFin">
+        <button type="button" class="btn btn-ghost" id="obFinProfil">Voir mon profil</button>
+        <button type="button" class="btn btn-primary" id="obFinAgenda">Découvrir l'agenda</button>
+      </div>
+
+      <div class="ob-actions" id="obActions">
         <button type="button" class="btn btn-ghost" id="obBack">← Retour</button>
         <div class="ob-actions-right">
           <button type="button" class="btn btn-ghost" id="onboardingLater">Plus tard</button>
