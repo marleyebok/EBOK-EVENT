@@ -9,6 +9,7 @@ import { V2Trouver, V2_DURATION } from './insta/V2Trouver';
 import { V3Organisateurs, V3_DURATION } from './insta/V3Organisateurs';
 import { V4Presentation, V4_DURATION } from './insta/V4Presentation';
 import { V5Lancement, V5_DURATION } from './insta/V5Lancement';
+import { ReelPresentationV2, REEL2_DURATION } from './insta/ReelPresentationV2';
 
 const Root: React.FC = () => (
   <>
@@ -21,6 +22,7 @@ const Root: React.FC = () => (
     <Composition id="V4Presentation" component={V4Presentation} durationInFrames={V4_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: true }} />
     <Composition id="V5Lancement" component={V5Lancement} durationInFrames={V5_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: true }} />
     <Composition id="V3Organisateurs" component={V3Organisateurs} durationInFrames={V3_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: false }} />
+    <Composition id="ReelPresentationV2" component={ReelPresentationV2} durationInFrames={REEL2_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: true }} />
   </>
 );
 
