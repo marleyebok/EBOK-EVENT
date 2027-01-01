@@ -108,6 +108,31 @@ const Cadre: React.FC<{ r: number[]; at: number; until: number; radius?: number 
   return <div style={{ position: 'absolute', left: r[0] - 8, top: r[1] - 8, width: r[2] + 16, height: r[3] + 16, borderRadius: radius, border: `6px solid ${BX}`, boxShadow: '0 0 0 10px rgba(155,28,43,0.16)', opacity: a, transform: `scale(${1.06 - 0.06 * a})` }} />;
 };
 
+const Etiquette: React.FC<{ at: number; until: number; y: number; texte: string }> = ({ at, until, y, texte }) => {
+  const f = useCurrentFrame();
+  if (f < s(at) || f > s(until) + 8) return null;
+  const a = ramp(f, s(at), s(at) + 9, EASE.pop) * (1 - ramp(f, s(until), s(until) + 8));
+  return (
+    <div style={{ position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center' }}>
+      <span style={{ display: 'inline-block', fontFamily: 'Impact, sans-serif', fontSize: 44, letterSpacing: 1, color: '#fff', background: BX, padding: '8px 24px 10px', borderRadius: 14, textTransform: 'uppercase', boxShadow: '0 10px 26px rgba(155,28,43,0.3)', opacity: a, transform: `scale(${0.7 + 0.3 * a}) rotate(-2deg)` }}>{texte}</span>
+    </div>
+  );
+};
+
+/* --- 5. Nouveau titre : des outils en option (pas un listing parallèle) --- */
+const TitreGere: React.FC = () => {
+  const f = useCurrentFrame();
+  if (f < s(T.gere) || f >= s(T.fin)) return null;
+  const a = ramp(f, s(T.gere), s(T.gere) + 10);
+  return (
+    <AbsoluteFill>
+      <div style={{ position: 'absolute', left: 60, top: 252, width: 990, height: 232, background: BG }} />
+      <div style={{ position: 'absolute', left: 90, top: 250, fontFamily: TAG, fontSize: 132, color: '#1C1A17', lineHeight: 1.2, opacity: a }}>Gère ton event</div>
+      <div style={{ position: 'absolute', left: 90, top: 424, fontFamily: 'Archivo, sans-serif', fontWeight: 500, fontSize: 40, color: '#6E685E', opacity: a }}>En option : des outils pour t’aider</div>
+    </AbsoluteFill>
+  );
+};
+
 /* --- 3. La fiche, nouvelle capture, dans le téléphone du réel --- */
 const K3 = 608 / 390; // px vidéo par px CSS
 const Fiche: React.FC = () => {
@@ -115,8 +140,8 @@ const Fiche: React.FC = () => {
   const a = s(T.infos), b = s(T.orga);
   if (f < a || f >= b) return null;
   const o = ramp(f, a, a + 9) * (1 - ramp(f, b - 6, b));
-  const scroll = lerp(62, 470, ramp(f, s(21.2), s(22.0), EASE.inOut));
-  const page = f < s(22.6) ? 'fiche-lapcamp' : f < s(23.1) ? 'fiche-lapcamp-description' : 'fiche-lapcamp-contact';
+  const scroll = lerp(62, 470, ramp(f, s(T.infos + 1.0), s(T.infos + 1.8), EASE.inOut));
+  const page = f < s(T.infos + 2.4) ? 'fiche-lapcamp' : f < s(T.infos + 2.9) ? 'fiche-lapcamp-description' : 'fiche-lapcamp-contact';
   return (
     <AbsoluteFill style={{ opacity: o, transform: `translateY(${(1 - ramp(f, a, a + 12, EASE.enter)) * 30}px)` }}>
       <Img src={staticFile('reel2/fond-telephone.png')} style={{ width: 1080, height: 1920 }} />
@@ -125,9 +150,10 @@ const Fiche: React.FC = () => {
         <Img src={staticFile('reel2/fiche-barre.png')} style={{ position: 'absolute', left: 0, bottom: 0, width: 608 }} />
       </div>
       <div style={{ position: 'absolute', left: 470, top: 678, width: 140, height: 40, borderRadius: 20, background: '#141210' }} />
-      <Touche x={540} y={1150} at={22.55} />
-      <Touche x={725} y={1150} at={23.05} />
-      <Cadre r={[362, 1756, 358, 92]} at={23.5} until={24.5} radius={24} />
+      <Touche x={540} y={1150} at={T.infos + 2.35} />
+      <Touche x={725} y={1150} at={T.infos + 2.85} />
+      <Cadre r={[362, 1756, 358, 92]} at={T.infos + 3.3} until={T.orga - 0.3} radius={24} />
+      <Etiquette at={T.infos + 3.45} until={T.orga - 0.3} y={1660} texte="→ Direct chez l’organisateur" />
     </AbsoluteFill>
   );
 };
@@ -139,15 +165,15 @@ const Organise: React.FC = () => {
   const a = s(T.orga), b = s(T.gere);
   if (f < a || f >= b) return null;
   const o = ramp(f, a, a + 9) * (1 - ramp(f, b - 8, b));
-  const vol = ramp(f, s(26.0), s(26.85), EASE.enter);
-  const pose = ramp(f, s(26.85), s(27.1), EASE.pop);
+  const vol = ramp(f, s(T.orga + 1.2), s(T.orga + 2.05), EASE.enter);
+  const pose = ramp(f, s(T.orga + 2.05), s(T.orga + 2.3), EASE.pop);
   const px = lerp(-460, 62, vol), py = lerp(1560, 688, vol), rot = lerp(-16, 0, vol);
-  const scan = ramp(f, s(26.95), s(27.35), EASE.inOut);
-  const ia = ramp(f, s(26.9), s(27.1), EASE.pop) * (1 - ramp(f, s(28.9), s(29.3)));
-  const publie = ramp(f, s(28.85), s(29.1), EASE.pop);
-  const main = ramp(f, s(29.25), s(29.6), EASE.pop);
-  const ligne2 = ramp(f, s(29.2), s(29.6), EASE.enter);
-  const choisi = ramp(f, s(30.0), s(30.2));
+  const scan = ramp(f, s(T.orga + 2.15), s(T.orga + 2.55), EASE.inOut);
+  const ia = ramp(f, s(T.orga + 2.1), s(T.orga + 2.3), EASE.pop) * (1 - ramp(f, s(T.orga + 4.1), s(T.orga + 4.5)));
+  const publie = ramp(f, s(T.orga + 4.05), s(T.orga + 4.3), EASE.pop);
+  const main = ramp(f, s(T.orga + 4.45), s(T.orga + 4.8), EASE.pop);
+  const ligne2 = ramp(f, s(T.orga + 4.4), s(T.orga + 4.8), EASE.enter);
+  const choisi = ramp(f, s(T.orga + 5.2), s(T.orga + 5.4));
   return (
     <AbsoluteFill style={{ opacity: o, background: BG }}>
       <Img src={staticFile('reel2/entete-4.png')} style={{ position: 'absolute', left: 0, top: 140, width: 1080 }} />
@@ -155,14 +181,14 @@ const Organise: React.FC = () => {
         … ou remplis-la à la main
       </div>
       {/* zone de dépôt */}
-      <div style={{ position: 'absolute', left: 62, top: 688, width: 338, height: 480, borderRadius: 30, border: `4px dashed rgba(155,28,43,0.55)`, background: 'rgba(155,28,43,0.045)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, opacity: 1 - ramp(f, s(26.7), s(26.9)) }}>
+      <div style={{ position: 'absolute', left: 62, top: 688, width: 338, height: 480, borderRadius: 30, border: `4px dashed rgba(155,28,43,0.55)`, background: 'rgba(155,28,43,0.045)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, opacity: 1 - ramp(f, s(T.orga + 1.9), s(T.orga + 2.1)) }}>
         <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke={BX} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="9" cy="9" r="2" /><path d="M21 15l-5-5L5 21" /></svg>
         <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 34, color: BX, textAlign: 'center', lineHeight: 1.15 }}>Glisse ton<br />affiche ici</div>
       </div>
       {/* fiche : vide, puis remplie ligne par ligne */}
       <Img src={staticFile('reel2/fiche-champs-vide.png')} style={{ position: 'absolute', left: 530, top: 650, width: 500 }} />
       {LIGNES.map((y0, i) => {
-        const t = ramp(f, s(27.35 + i * 0.3), s(27.35 + i * 0.3) + 7, EASE.inOut);
+        const t = ramp(f, s(T.orga + 2.55 + i * 0.3), s(T.orga + 2.55 + i * 0.3) + 7, EASE.inOut);
         if (t <= 0) return null;
         const top = y0 - 650, bas = 522 - (y0 - 650 + 82);
         return <Img key={y0} src={staticFile('reel2/fiche-champs.png')} style={{ position: 'absolute', left: 530, top: 650, width: 500, clipPath: `inset(${top}px ${(1 - t) * 455}px ${bas}px 40px)` }} />;
@@ -187,7 +213,7 @@ const Organise: React.FC = () => {
           </div>
         </div>
       ) : null}
-      <Touche x={540} y={1530} at={30.0} />
+      <Touche x={540} y={1530} at={T.orga + 5.2} />
     </AbsoluteFill>
   );
 };
@@ -245,6 +271,7 @@ export const ReelPresentationV2: React.FC<{ bgm: boolean; voix: boolean; foule?:
       <Organise />
       <Src from={T.gere} to={T.gereGel} src={26.0} rate={0.6} />
       <Src from={T.gereGel} to={T.fin} src={27.6} freeze />
+      <TitreGere />
       <Src from={T.fin} to={41.55} src={27.9} />
 
       {/* Son */}
