@@ -4288,6 +4288,7 @@ function obSauverBrouillon(){
     uid: currentUser.uid, at: Date.now(), etape: obEtapes()[obEtape],
     role: obRole, niveau: obNiveau, alerte: obAlerte, ville: onboardingVille, champs,
     interets: [...document.querySelectorAll('#ob-interests input:checked')].map(b=> b.value),
+    orgtypes: [...document.querySelectorAll('#ob-orgtypes input:checked')].map(b=> b.value),
   };
   try{ sessionStorage.setItem(OB_BROUILLON, JSON.stringify(brouillon)); }catch(e){}
 }
@@ -4386,13 +4387,15 @@ function obAller(i){
 
   // « Quels événements t'intéressent » n'a pas de sens pour un club : il en
   // organise, il ne les suit pas.
+  // Une structure coche les types qu'elle organise (plusieurs, sans limite),
+  // rangés dans `orgtypes` comme dans sa fiche organisateur.
   if(courante === 'interets'){
+    const structure = ROLES_STRUCTURE.includes(obRole);
     const titre = document.querySelector('.ob-step[data-step="interets"] h3');
-    if(titre){
-      titre.textContent = ROLES_STRUCTURE.includes(obRole)
-        ? "Quels événements organises-tu ?"
-        : "Quels événements t'intéressent ?";
-    }
+    if(titre) titre.textContent = structure ? "Quels événements organises-tu ?" : "Quels événements t'intéressent ?";
+    document.getElementById('ob-interets-sub').textContent = structure ? 'Plusieurs choix possibles.' : 'Trois choix maximum.';
+    document.getElementById('ob-interests').classList.toggle('hidden', structure);
+    document.getElementById('ob-orgtypes').classList.toggle('hidden', !structure);
   }
 
   // Le curseur va dans le champ de la carte : une saisie de moins au doigt.
@@ -4465,6 +4468,11 @@ function openOnboarding(){
       box.checked = p.interests.includes(box.value);
     }
   }
+  if(Array.isArray(p.orgtypes)){
+    for(const box of document.querySelectorAll('#ob-orgtypes input[type=checkbox]')){
+      box.checked = p.orgtypes.includes(box.value);
+    }
+  }
 
   // Brouillon d'une ouverture précédente : il l'emporte sur le profil.
   let depart = 0;
@@ -4481,6 +4489,11 @@ function openOnboarding(){
     if(Array.isArray(b.interets)){
       for(const box of document.querySelectorAll('#ob-interests input[type=checkbox]')){
         box.checked = b.interets.includes(box.value);
+      }
+    }
+    if(Array.isArray(b.orgtypes)){
+      for(const box of document.querySelectorAll('#ob-orgtypes input[type=checkbox]')){
+        box.checked = b.orgtypes.includes(box.value);
       }
     }
     const i = obEtapes().indexOf(b.etape);
@@ -4609,6 +4622,9 @@ function initOnboarding(){
   document.getElementById('ob-interests').innerHTML = INTEREST_OPTIONS.map(i=>
     `<label class="chip-check"><input type="checkbox" value="${esc(i)}"><span>${esc(i)}</span></label>`
   ).join('');
+  document.getElementById('ob-orgtypes').innerHTML = Object.keys(TYPE_COLORS).map(t=>
+    `<label class="chip-check"><input type="checkbox" value="${esc(t)}"><span>${esc(t)}</span></label>`
+  ).join('');
 
   // Limite à MAX_INTERESTS. On réutilise la règle du formulaire de profil
   // plutôt que de la réécrire : elle grise aussi visuellement les chips
@@ -4695,7 +4711,15 @@ function initOnboarding(){
       data.socials[cle] = document.getElementById('ob-' + cle).value.trim().replace(/^@/, '');
     }
 
+    // Une seule fiche à la fois dans « Mon profil » (js/fiche-orga.js) :
+    // le rôle choisi ici décide laquelle on propose.
+    data.espace = data.role === 'Joueur' ? 'joueur'
+      : (ROLES_STRUCTURE.includes(data.role) || data.role === 'Coach') ? 'organisateur' : 'autre';
+
     if(ROLES_STRUCTURE.includes(data.role)){
+      data.orgtypes = [...document.querySelectorAll('#ob-orgtypes input:checked')].map(b=> b.value);
+      // Les centres d'intérêt (limités à 3) ne concernent pas une structure.
+      data.interests = [];
       data.orgname = document.getElementById('ob-orgname').value.trim();
       data.orgsite = document.getElementById('ob-orgsite').value.trim();
       // La ville déjà demandée sert aussi de ville de la structure : autant ne

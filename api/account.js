@@ -33,6 +33,12 @@ function stripIdentity(profile) {
   }
   for (const k of ["orgsite", "orglinkedin"]) if (p[k] && !/^https?:\/\//i.test(p[k])) p[k] = "";
   if ("espace" in p && !["joueur", "organisateur", "autre"].includes(p.espace)) delete p.espace;
+  // Types d'événements organisés : une courte liste de libellés.
+  if ("orgtypes" in p) {
+    p.orgtypes = Array.isArray(p.orgtypes)
+      ? [...new Set(p.orgtypes.map(t => String(t == null ? "" : t).trim().slice(0, 40)).filter(Boolean))].slice(0, 20)
+      : [];
+  }
   return p;
 }
 
