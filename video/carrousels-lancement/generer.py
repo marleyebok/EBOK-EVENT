@@ -97,6 +97,19 @@ def couverture(serie, i, titre, sous, visuel):
 {visuel}''', bx=True)
 
 
+def couverture_carte(public, phrase):
+    """Couverture V2 : la carte de l'intro du site (10 villes qui vibrent) et son carton
+    « EBOK · L'agenda du basket / Partout où ça game ! », puis le public du carrousel."""
+    carte = 'file://' + os.path.join(D, 'captures', 'carte-villes-reel.png')
+    carton = 'file://' + os.path.join(D, 'captures', 'carton-partout.png')
+    return page(f'''<img src="{carte}" style="position:absolute;left:119px;top:26px;width:842px">
+<img src="{carton}" style="position:absolute;left:54px;top:800px;width:972px">
+<div style="position:absolute;left:0;right:0;top:1140px;text-align:center">
+<span style="display:inline-block;background:{BX};color:{PAPIER};font:700 30px JBM,monospace;letter-spacing:.14em;padding:12px 26px 13px;border-radius:14px">{public}</span>
+<div style="margin-top:22px;font:700 38px/1.25 Archivo;color:{ENCRE}">{phrase}</div></div>
+<div style="position:absolute;right:64px;bottom:44px;font:700 24px JBM,monospace;color:{GRIS}">GLISSE →</div>''')
+
+
 def fin(serie, i, n, titre, lignes, visuel):
     li = ''.join(f'<div style="display:flex;gap:18px;align-items:center;margin-top:18px"><span class="pin"></span>{t}</div>' for t in lignes)
     return page(barre(serie, i, n) + f'''<div class="haut"><div class="tag" style="font-size:112px">Partout où<br>ça game !</div>
@@ -168,6 +181,8 @@ S['b-01'] = couverture('Joueurs', 2,
     'Près de chez toi, à ton niveau, avec toutes les infos.',
     affiche(COURCUTS, 90, 700, 460, -3, pointe=False) + tel('l-fiche', 560, 620, 440, dy=0))
 
+S['b-01-V2'] = couverture_carte('JOUEURS', 'Trouve ton prochain tournoi, camp ou détection')
+
 S['b-02'] = contenu('Joueurs', 2, N,
     'Tape ce que<br><em>tu cherches</em>',
     '«&nbsp;détection&nbsp;», «&nbsp;camp à Lyon en juillet&nbsp;», une ville, une date.',
@@ -215,6 +230,8 @@ S['c-01'] = couverture('Organisateurs', 3,
     'Ton affiche suffit pour publier ton event',
     'Puis tu gères tes inscriptions au même endroit. Gratuitement.',
     tel('p-publier-rempli', 250, 620, 580, dy=236))
+
+S['c-01-V2'] = couverture_carte('ORGANISATEURS', 'Ton affiche suffit pour publier ton event')
 
 S['c-02'] = contenu('Organisateurs', 2, N,
     'Envoie ton affiche<br><em>ou ton lien</em>',

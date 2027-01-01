@@ -9,7 +9,10 @@
 Les slides `a-*` (ancien carrousel « Présentation ») sont remplacées par la vidéo.
 
 Couvertures : 5 pistes pour distinguer Joueurs et Organisateurs dans `maquettes/`
-(aperçu : `maquettes/planche-maquettes.png`). La couverture retenue remplacera `b-01` et `c-01`.
+(aperçu : `maquettes/planche-maquettes.png`).
+
+**Couverture retenue : `png/b-01-V2.png` et `png/c-01-V2.png`** (à publier à la place de `b-01` et `c-01`, gardées) :
+la carte de l’intro du site avec les 10 villes qui vibrent, « Partout où ça game ! » et le public du carrousel.
 
 Aperçus : `planche-b.png`, `planche-c.png`.
 
