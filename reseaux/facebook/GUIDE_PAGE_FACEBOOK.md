@@ -5,7 +5,8 @@ Les visuels sont dans ce dossier (`reseaux/facebook/`). Pour les régénérer ap
 
 | Fichier | Usage | Taille |
 |---|---|---|
-| `photo-profil.png` | Photo de profil | 1080 × 1080 |
+| `photo-profil.png` | Photo de profil (bloc EBOK du logo) | 1080 × 1080 |
+| `photo-profil-variante-e.png` | Variante : la forme seule avec le E | 1080 × 1080 |
 | `couverture.png` | Photo de couverture | 1640 × 924 |
 | `post-lancement.png` | 1re publication (à épingler) | 1080 × 1350 |
 | `post-organisateurs.png` | Publication / visuel pour les groupes | 1080 × 1080 |
@@ -58,7 +59,7 @@ Autres versions :
 
 ## 4. Visuels
 
-**Photo de profil** : `photo-profil.png`. Facebook l'affiche en rond, tout le contenu tient dans le cercle.
+**Photo de profil** : `photo-profil.png`, le bloc EBOK du logo avec sa forme (arrondi en haut à gauche et en bas à droite, angles droits ailleurs) sur fond blanc. Variante plus lisible en tout petit : `photo-profil-variante-e.png`. Facebook affiche la photo en rond : la forme tient entière dans le cercle. Garde la même que sur Instagram pour qu'on reconnaisse EBOK d'un réseau à l'autre.
 
 **Couverture** : `couverture.png`. Sur ordinateur, Facebook coupe un peu le haut et le bas : le texte est placé dans la bande centrale pour rester entier. Sur téléphone, l'image s'affiche en entier.
 Quand tu mets la couverture, ajoute une description : « Tous les events du basket francophone sur une seule carte 👉 ebok.fr » (la description est visible quand on clique sur l'image).

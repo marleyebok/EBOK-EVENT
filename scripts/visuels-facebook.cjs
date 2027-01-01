@@ -32,17 +32,19 @@ const BASE = `*{margin:0;box-sizing:border-box}body{width:var(--w);height:var(--
 .mono{font-family:'Space Mono',monospace;letter-spacing:.28em;text-transform:uppercase}`;
 
 const VISUELS = {
-  // Photo de profil : Facebook la rogne en cercle, tout tient dans le disque central.
+  // Photo de profil : le bloc EBOK du logo (arrondi en haut à gauche et en bas à droite,
+  // angles droits ailleurs), centré sur fond blanc. Facebook rogne en cercle : le bloc y tient.
   'photo-profil': [1080, 1080, `
-    body{background:${BORDEAUX};display:flex;align-items:center;justify-content:center}
-    .ballon{position:absolute;inset:60px}
-    .c{position:relative;text-align:center;color:#fff}
-    .t{font-family:Anton;font-size:330px;line-height:.9;letter-spacing:4px}
-    .s{font-size:44px;margin-top:34px;color:${CREME};letter-spacing:.22em}`,
-    `<svg class="ballon" viewBox="0 0 960 960" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="7">
-       <circle cx="480" cy="480" r="474"/><path d="M480 6v948M6 480h948"/>
-       <path d="M150 140c150 110 220 230 220 340s-70 230-220 340"/><path d="M810 140c-150 110-220 230-220 340s70 230 220 340"/></svg>
-     <div class="c"><div class="t">EBOK</div><div class="s mono">Agenda basket</div></div>`],
+    body{background:#fff;display:flex;align-items:center;justify-content:center}
+    img{width:820px;display:block}`,
+    `<img src="data:image/png;base64,${fs.readFileSync(path.join(__dirname, '../public/assets/logo-ebok-source.png')).toString('base64')}">`],
+
+  // Variante : la forme seule, pleine, avec le E (comme l'icône du site), aux couleurs du logo.
+  'photo-profil-variante-e': [1080, 1080, `
+    body{background:#fff;display:flex;align-items:center;justify-content:center}
+    .forme{width:700px;height:640px;background:${BORDEAUX};border-radius:300px 14px 300px 14px;
+      display:flex;align-items:center;justify-content:center;color:#fff;font-family:Anton;font-size:520px;line-height:1;padding-bottom:10px}`,
+    `<div class="forme">E</div>`],
 
   // Couverture 1640 x 924 : le bureau rogne haut et bas (bande utile de 624 px au centre),
   // le mobile montre tout. Rien d'important en bas à gauche (photo de profil).
