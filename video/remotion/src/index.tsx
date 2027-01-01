@@ -11,6 +11,8 @@ import { V4Presentation, V4_DURATION } from './insta/V4Presentation';
 import { V5Lancement, V5_DURATION } from './insta/V5Lancement';
 import { ReelPresentationV2, REEL2_DURATION } from './insta/ReelPresentationV2';
 import { ReelPresentationV3, REEL3_DURATION } from './insta/ReelPresentationV3';
+import { ReelPresentationV4, REEL4_DURATION } from './insta/ReelPresentationV4';
+import { ReelStory, STORY_DURATION } from './insta/ReelStory';
 
 const Root: React.FC = () => (
   <>
@@ -25,6 +27,8 @@ const Root: React.FC = () => (
     <Composition id="V3Organisateurs" component={V3Organisateurs} durationInFrames={V3_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: false }} />
     <Composition id="ReelPresentationV2" component={ReelPresentationV2} durationInFrames={REEL2_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: true }} />
     <Composition id="ReelPresentationV3" component={ReelPresentationV3} durationInFrames={REEL3_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: true }} />
+    <Composition id="ReelPresentationV4" component={ReelPresentationV4} durationInFrames={REEL4_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: true }} />
+    <Composition id="ReelStory" component={ReelStory} durationInFrames={STORY_DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ bgm: true, voix: true }} />
   </>
 );
 
