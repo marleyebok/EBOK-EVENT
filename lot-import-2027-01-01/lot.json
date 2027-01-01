@@ -1,0 +1,321 @@
+{
+ "evenements": [
+  {
+   "title": "QuanCombine 2027 – Bordeaux",
+   "type": "Détections",
+   "dateStart": "2027-02-22",
+   "dateEnd": "2027-02-23",
+   "city": "Bordeaux",
+   "region": "Nouvelle-Aquitaine",
+   "pays": "France",
+   "sexe": "Mixte",
+   "age": [
+    "U15",
+    "U17",
+    "U18",
+    "U21"
+   ],
+   "tarif": "199 € / journée",
+   "reservation": "Pré-inscription sur dossier via le formulaire Tally (validation du dossier avant participation)",
+   "description": "Journée(s) de détection QuanCombine : entraînements, oppositions et matchs devant les coachs de centres de formation LNB et LFB. Lundi 22 février : garçons. Mardi 23 février : filles. Joueurs et joueuses nés de 2008 à 2013. La participation se fait sur validation de dossier, pour constituer des groupes cohérents selon les profils, les postes et les années de naissance.",
+   "orgName": "Team Quan",
+   "insta": "@quan.camp",
+   "lienInscription": "https://tally.so/r/gDEPaO",
+   "siteOfficiel": "https://www.teamquan.fr/quan-combine",
+   "source": "https://www.instagram.com/p/DhgGdEEMsQS/",
+   "doutes": [
+    {
+     "champ": "address",
+     "note": "Salle non précisée (ni sur la publication ni sur teamquan.fr)"
+    }
+   ],
+   "affiche": "01-quancombine-bordeaux.jpg"
+  },
+  {
+   "title": "QuanCombine 2027 – Paris",
+   "type": "Détections",
+   "dateStart": "2027-02-28",
+   "dateEnd": "2027-02-28",
+   "city": "Paris",
+   "region": "Île-de-France",
+   "pays": "France",
+   "sexe": "Masculin",
+   "age": [
+    "U15",
+    "U17",
+    "U18"
+   ],
+   "tarif": "199 € / journée",
+   "reservation": "Pré-inscription sur dossier via le formulaire Tally (validation du dossier avant participation)",
+   "description": "Journée(s) de détection QuanCombine : entraînements, oppositions et matchs devant les coachs de centres de formation LNB et LFB. Dimanche 28 février : garçons nés de 2009 à 2013. La participation se fait sur validation de dossier, pour constituer des groupes cohérents selon les profils, les postes et les années de naissance.",
+   "orgName": "Team Quan",
+   "insta": "@quan.camp",
+   "lienInscription": "https://tally.so/r/gDEPaO",
+   "siteOfficiel": "https://www.teamquan.fr/quan-combine",
+   "source": "https://www.instagram.com/p/DhgGdEEMsQS/",
+   "doutes": [
+    {
+     "champ": "address",
+     "note": "Salle non précisée (ni sur la publication ni sur teamquan.fr)"
+    }
+   ],
+   "affiche": "02-quancombine-paris.jpg"
+  },
+  {
+   "title": "Détections U18F Élite & NF3 – Feytiat Basket 87 (1/3)",
+   "type": "Détections",
+   "dateStart": "2027-02-18",
+   "dateEnd": "2027-02-18",
+   "city": "Feytiat",
+   "region": "Nouvelle-Aquitaine",
+   "pays": "France",
+   "address": "Gymnase Roger Couderc, 13 rue du Manège, 87220 Feytiat",
+   "sexe": "Féminin",
+   "age": [
+    "U18",
+    "U21",
+    "Adulte"
+   ],
+   "horaires": "8h30 à 17h",
+   "reservation": "Candidature par e-mail : CV sportif + bulletins scolaires à centrefb87@outlook.fr",
+   "description": "Journée de détection du centre d’entraînement du Feytiat Basket 87 pour ses équipes U18F Élite et NF3. Ouvert aux joueuses nées entre 2008 et 2012. Trois journées au choix : jeudi 18, lundi 22 et jeudi 25 février.",
+   "orgName": "Feytiat Basket 87",
+   "insta": "@feytiat_basket_87",
+   "email": "centrefb87@outlook.fr",
+   "siteOfficiel": "https://www.instagram.com/p/DhkgCDwsmTQ/",
+   "source": "https://www.instagram.com/p/DhkgCDwsmTQ/",
+   "affiche": "03-feytiat-1.jpg"
+  },
+  {
+   "title": "Détections U18F Élite & NF3 – Feytiat Basket 87 (2/3)",
+   "type": "Détections",
+   "dateStart": "2027-02-22",
+   "dateEnd": "2027-02-22",
+   "city": "Feytiat",
+   "region": "Nouvelle-Aquitaine",
+   "pays": "France",
+   "address": "Gymnase Roger Couderc, 13 rue du Manège, 87220 Feytiat",
+   "sexe": "Féminin",
+   "age": [
+    "U18",
+    "U21",
+    "Adulte"
+   ],
+   "horaires": "8h30 à 17h",
+   "reservation": "Candidature par e-mail : CV sportif + bulletins scolaires à centrefb87@outlook.fr",
+   "description": "Journée de détection du centre d’entraînement du Feytiat Basket 87 pour ses équipes U18F Élite et NF3. Ouvert aux joueuses nées entre 2008 et 2012. Trois journées au choix : jeudi 18, lundi 22 et jeudi 25 février.",
+   "orgName": "Feytiat Basket 87",
+   "insta": "@feytiat_basket_87",
+   "email": "centrefb87@outlook.fr",
+   "siteOfficiel": "https://www.instagram.com/p/DhkgCDwsmTQ/",
+   "source": "https://www.instagram.com/p/DhkgCDwsmTQ/",
+   "affiche": "04-feytiat-2.jpg"
+  },
+  {
+   "title": "Détections U18F Élite & NF3 – Feytiat Basket 87 (3/3)",
+   "type": "Détections",
+   "dateStart": "2027-02-25",
+   "dateEnd": "2027-02-25",
+   "city": "Feytiat",
+   "region": "Nouvelle-Aquitaine",
+   "pays": "France",
+   "address": "Gymnase Roger Couderc, 13 rue du Manège, 87220 Feytiat",
+   "sexe": "Féminin",
+   "age": [
+    "U18",
+    "U21",
+    "Adulte"
+   ],
+   "horaires": "8h30 à 17h",
+   "reservation": "Candidature par e-mail : CV sportif + bulletins scolaires à centrefb87@outlook.fr",
+   "description": "Journée de détection du centre d’entraînement du Feytiat Basket 87 pour ses équipes U18F Élite et NF3. Ouvert aux joueuses nées entre 2008 et 2012. Trois journées au choix : jeudi 18, lundi 22 et jeudi 25 février.",
+   "orgName": "Feytiat Basket 87",
+   "insta": "@feytiat_basket_87",
+   "email": "centrefb87@outlook.fr",
+   "siteOfficiel": "https://www.instagram.com/p/DhkgCDwsmTQ/",
+   "source": "https://www.instagram.com/p/DhkgCDwsmTQ/",
+   "affiche": "05-feytiat-3.jpg"
+  },
+  {
+   "title": "Détection U15M Élite – Élan Béarnais Pau Nord-Est",
+   "type": "Détections",
+   "dateStart": "2027-02-17",
+   "dateEnd": "2027-02-17",
+   "city": "Pau",
+   "region": "Nouvelle-Aquitaine",
+   "pays": "France",
+   "address": "Salle Bruno Tarricq, 22 avenue Pierre Massé, Pau",
+   "sexe": "Masculin",
+   "age": [
+    "U15"
+   ],
+   "horaires": "14h à 17h",
+   "reservation": "Formulaire d’inscription en lien dans la bio Instagram du club",
+   "description": "Rassemblement de détection pour le recrutement de l’équipe U15 masculine Élite, saison 2027-2028. Ouvert aux joueurs nés en 2013 et 2014.",
+   "orgName": "Élan Béarnais Pau Nord-Est",
+   "insta": "@eb_pau_nordest",
+   "siteOfficiel": "https://www.instagram.com/p/DhkqSLHnrK7/",
+   "source": "https://www.instagram.com/p/DhkqSLHnrK7/",
+   "doutes": [
+    {
+     "champ": "lienInscription",
+     "note": "Formulaire « dans la bio » Instagram : lien non récupérable automatiquement, à copier depuis le profil"
+    }
+   ],
+   "affiche": "06-pau-nordest-u15.jpg"
+  },
+  {
+   "title": "Détections Centre d’entraînement LF2 – Champagne Basket Féminin (1/3)",
+   "type": "Détections",
+   "dateStart": "2027-02-17",
+   "dateEnd": "2027-02-17",
+   "city": "Reims",
+   "region": "Grand Est",
+   "pays": "France",
+   "sexe": "Féminin",
+   "age": [
+    "U18",
+    "U21"
+   ],
+   "reservation": "Candidature via le lien en bio Instagram : CV sportif, lettre de motivation, 2 derniers bulletins scolaires, vidéos de match",
+   "description": "Détections 2027-2028 du centre d’entraînement du Champagne Basket Féminin (LF2) pour ses équipes U18 Élite et Espoirs. Ouvert aux joueuses nées entre 2009 et 2012. Trois dates : mercredi 17 février, mardi 23 février et jeudi 4 mars.",
+   "orgName": "Champagne Basket Féminin",
+   "insta": "@champagnebasketfeminin",
+   "siteOfficiel": "https://www.instagram.com/p/Dhm_iObJ0oZ/",
+   "source": "https://www.instagram.com/p/Dhm_iObJ0oZ/",
+   "doutes": [
+    {
+     "champ": "city",
+     "note": "Lieu non indiqué sur l’affiche : Reims supposé (ville du club, salle René-Tys), à confirmer"
+    },
+    {
+     "champ": "lienInscription",
+     "note": "Lien « en bio » Instagram non récupérable automatiquement, à copier depuis le profil"
+    }
+   ],
+   "affiche": "07-champagne-1.jpg"
+  },
+  {
+   "title": "Détections Centre d’entraînement LF2 – Champagne Basket Féminin (2/3)",
+   "type": "Détections",
+   "dateStart": "2027-02-23",
+   "dateEnd": "2027-02-23",
+   "city": "Reims",
+   "region": "Grand Est",
+   "pays": "France",
+   "sexe": "Féminin",
+   "age": [
+    "U18",
+    "U21"
+   ],
+   "reservation": "Candidature via le lien en bio Instagram : CV sportif, lettre de motivation, 2 derniers bulletins scolaires, vidéos de match",
+   "description": "Détections 2027-2028 du centre d’entraînement du Champagne Basket Féminin (LF2) pour ses équipes U18 Élite et Espoirs. Ouvert aux joueuses nées entre 2009 et 2012. Trois dates : mercredi 17 février, mardi 23 février et jeudi 4 mars.",
+   "orgName": "Champagne Basket Féminin",
+   "insta": "@champagnebasketfeminin",
+   "siteOfficiel": "https://www.instagram.com/p/Dhm_iObJ0oZ/",
+   "source": "https://www.instagram.com/p/Dhm_iObJ0oZ/",
+   "doutes": [
+    {
+     "champ": "city",
+     "note": "Lieu non indiqué sur l’affiche : Reims supposé (ville du club, salle René-Tys), à confirmer"
+    },
+    {
+     "champ": "lienInscription",
+     "note": "Lien « en bio » Instagram non récupérable automatiquement, à copier depuis le profil"
+    }
+   ],
+   "affiche": "08-champagne-2.jpg"
+  },
+  {
+   "title": "Détections Centre d’entraînement LF2 – Champagne Basket Féminin (3/3)",
+   "type": "Détections",
+   "dateStart": "2027-03-04",
+   "dateEnd": "2027-03-04",
+   "city": "Reims",
+   "region": "Grand Est",
+   "pays": "France",
+   "sexe": "Féminin",
+   "age": [
+    "U18",
+    "U21"
+   ],
+   "reservation": "Candidature via le lien en bio Instagram : CV sportif, lettre de motivation, 2 derniers bulletins scolaires, vidéos de match",
+   "description": "Détections 2027-2028 du centre d’entraînement du Champagne Basket Féminin (LF2) pour ses équipes U18 Élite et Espoirs. Ouvert aux joueuses nées entre 2009 et 2012. Trois dates : mercredi 17 février, mardi 23 février et jeudi 4 mars.",
+   "orgName": "Champagne Basket Féminin",
+   "insta": "@champagnebasketfeminin",
+   "siteOfficiel": "https://www.instagram.com/p/Dhm_iObJ0oZ/",
+   "source": "https://www.instagram.com/p/Dhm_iObJ0oZ/",
+   "doutes": [
+    {
+     "champ": "city",
+     "note": "Lieu non indiqué sur l’affiche : Reims supposé (ville du club, salle René-Tys), à confirmer"
+    },
+    {
+     "champ": "lienInscription",
+     "note": "Lien « en bio » Instagram non récupérable automatiquement, à copier depuis le profil"
+    }
+   ],
+   "affiche": "09-champagne-3.jpg"
+  },
+  {
+   "title": "Détection U18 Élite – C’Chartres Basket Féminin (Bluelights Academy, 24 février)",
+   "type": "Détections",
+   "dateStart": "2027-02-24",
+   "dateEnd": "2027-02-24",
+   "city": "Chartres",
+   "region": "Centre-Val de Loire",
+   "pays": "France",
+   "address": "Halle Jean-Cochet, Chartres",
+   "sexe": "Féminin",
+   "age": [
+    "U18",
+    "U21"
+   ],
+   "horaires": "10h à 16h30 (repas du midi à prévoir)",
+   "reservation": "Inscription via le formulaire en ligne (QR code de l’affiche)",
+   "description": "Journée de détection de la Bluelights Academy, centre de formation de C’Chartres Métropole Basket Féminin, pour la saison prochaine. Ouverte aux joueuses nées de 2009 à 2012. Seconde date : mercredi 3 mars. Repas du midi à prévoir.",
+   "orgName": "C’Chartres Métropole Basket Féminin – Bluelights Academy",
+   "insta": "@bluelights_academy",
+   "email": "centredeformation@ccmbf.fr",
+   "lienInscription": "https://docs.google.com/forms/d/e/1FAIpQLSdwkCR4VBKEMDwhnLJ0dBu3El4RUbVwCIfQLhtibKne3c0Rxw/viewform",
+   "siteOfficiel": "https://www.instagram.com/p/Dg-Z69bR2es/",
+   "source": "https://www.instagram.com/p/Dg-Z69bR2es/",
+   "doutes": [
+    {
+     "champ": "title",
+     "note": "La date du 3 mars existe déjà sur ebok.fr (« Détection U18 Élite – C’Chartres Basket Féminin ») : seule celle du 24 février est ajoutée. La fiche du 3 mars peut être complétée (horaires, salle, e-mail, affiche)."
+    }
+   ],
+   "affiche": "10-chartres-bluelights.jpg"
+  },
+  {
+   "title": "Ambert Basket Camp 2027",
+   "type": "Camp",
+   "dateStart": "2027-08-15",
+   "dateEnd": "2027-08-21",
+   "city": "Ambert",
+   "region": "Auvergne-Rhône-Alpes",
+   "pays": "France",
+   "sexe": "Mixte",
+   "age": [
+    "U13",
+    "U15",
+    "U17"
+   ],
+   "tarif": "Externat 395 € · Internat 495 €",
+   "reservation": "Inscriptions et renseignements sur www.basket63.com",
+   "description": "Camp d’été du comité du Puy-de-Dôme, édition 2027 : 120 places, de U12 à U16 (joueurs et joueuses nés de 2012 à 2016). Direction et encadrement par des coachs spécialistes de la formation et diplômés d’État. Hébergement au CORAL ou au lycée (chambres collectives, self réservé au camp). Assistant sanitaire sur place, évaluation en fin de stage. Offerts : t-shirt, maillot réversible, ballon et gourde.",
+   "orgName": "Comité départemental de basket du Puy-de-Dôme",
+   "insta": "@comitepuydedome",
+   "siteOfficiel": "https://www.basket63.com",
+   "source": "https://www.instagram.com/p/DhftVu2h5XW/",
+   "doutes": [
+    {
+     "champ": "lienInscription",
+     "note": "L’affiche renvoie vers www.basket63.com, page d’inscription exacte non vérifiée"
+    }
+   ],
+   "affiche": "11-ambert-basket-camp.jpg"
+  }
+ ]
+}
