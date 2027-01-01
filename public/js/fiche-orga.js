@@ -1,10 +1,16 @@
 /* =========================================================
    EBOK — FICHE ORGANISATEUR + « JE SUIS… » (profil membre)
    ---------------------------------------------------------
-   - « Je suis » en tête de « Mon profil » : Joueur, Organisateur ou Autre.
-     Joueur → fiche joueur ; Organisateur → fiche organisateur ; Autre → les
-     deux. Rangé dans profile.espace ; déduit du rôle choisi à l'inscription
-     tant qu'il n'a pas été choisi ici.
+   - « Je suis » en tête de « Mon profil » : Joueur (ou parent), Organisateur
+     ou Autre. UNE SEULE fiche à la fois : Joueur → fiche joueur ;
+     Organisateur → fiche organisateur ; Autre (supporter, média…) → aucune.
+     Remplir les deux prêtait à confusion (quelle fiche pré-remplit quoi ?).
+     Changer de choix n'efface rien : l'autre fiche est conservée, masquée et
+     inutilisée, et revient si l'on revient à ce choix. Rangé dans
+     profile.espace ; déduit du rôle choisi à l'inscription tant qu'il n'a pas
+     été choisi ici.
+   - Types d'événements organisés (orgtypes) : plusieurs choix parmi les
+     types du site (TYPE_COLORS).
    - Fiche organisateur : structure, téléphone, e-mail, site, réseaux, salle
      habituelle (nom, adresse, ville). Clés du profil : orgname, orgtel,
      orgemail, orgsite, orginsta, orglinkedin (déjà utilisées par la
@@ -29,17 +35,27 @@ const FO_CHAMPS = [
   ]],
 ];
 const FO_TOUS = FO_CHAMPS.flatMap(([, l])=> l);
-const FO_ESPACES = [['joueur', 'Joueur'], ['organisateur', 'Organisateur'], ['autre', 'Autre']];
+const FO_ESPACES = [['joueur', 'Joueur ou parent'], ['organisateur', 'Organisateur'], ['autre', 'Autre']];
+/* Types d'événements proposés : exactement ceux du site, pour pouvoir un jour
+   relier un organisateur à ses événements par type. */
+const FO_TYPES = Object.keys(TYPE_COLORS);
+const FO_AIDES = {
+  joueur: "Ta fiche joueur pré-remplit tes inscriptions aux camps, stages, détections et tournois. Si tu inscris ton enfant, remplis-la avec ses infos.",
+  organisateur: "Ta fiche organisateur pré-remplit les événements que tu publies : coordonnées, salle, réseaux.",
+  autre: "Supporter, média, curieux… : pas de fiche à remplir. Choisis « Joueur ou parent » pour t'inscrire plus vite aux événements, ou « Organisateur » pour publier les tiens.",
+};
 
 function foProfil(){ return (typeof currentProfile !== 'undefined' && currentProfile) || {}; }
 function foEspace(){
   const p = foProfil();
   if(['joueur', 'organisateur', 'autre'].includes(p.espace)) return p.espace;
   if(p.role === 'Joueur') return 'joueur';
-  if(['Organisateur', 'Club', 'Ligue', 'Entreprise', 'Coach'].includes(p.role)) return 'organisateur';
+  if(['Organisateur', 'Club', 'Ligue', 'Entreprise', 'Média', 'Coach'].includes(p.role)) return 'organisateur';
   return 'autre';
 }
+function foTypes(){ const t = foProfil().orgtypes; return Array.isArray(t) ? t.filter(x=> FO_TYPES.includes(x)) : []; }
 function foARempli(){ const p = foProfil(); return FO_TOUS.some(([k])=> p[k]); }
+function fjARempli(){ const j = foProfil().joueur; return !!(j && Object.keys(j).some(k=> j[k] != null && j[k] !== '')); }
 
 /* ---------- Affichage dans « Mon profil » ---------- */
 function renderFicheOrga(){
@@ -50,10 +66,20 @@ function renderFicheOrga(){
   const esp = foEspace();
   document.querySelectorAll('#jeSuis input').forEach(i=> i.checked = i.value === esp);
   const fj = document.getElementById('ficheJoueur'), fo = document.getElementById('ficheOrga');
-  if(fj) fj.classList.toggle('hidden', esp === 'organisateur');
-  if(fo) fo.classList.toggle('hidden', esp === 'joueur');
+  if(fj) fj.classList.toggle('hidden', esp !== 'joueur');
+  if(fo) fo.classList.toggle('hidden', esp !== 'organisateur');
+  // Aide sous « Je suis », et rappel que l'autre fiche n'est pas perdue.
+  const aide = document.getElementById('jeSuisAide');
+  if(aide){
+    let txt = FO_AIDES[esp];
+    if(esp !== 'joueur' && fjARempli()) txt += " Ta fiche joueur est conservée : elle revient si tu choisis « Joueur ou parent ».";
+    if(esp !== 'organisateur' && (foARempli() || foTypes().length)) txt += " Ta fiche organisateur est conservée : elle revient si tu choisis « Organisateur ».";
+    aide.textContent = txt;
+  }
   // Résumé
   const rows = FO_TOUS.filter(([k])=> p[k]).map(([k, label])=> [label, String(p[k]), k]);
+  const types = foTypes();
+  if(types.length) rows.unshift(["Types d'événements organisés", types.join(', '), 'orgtypes']);
   document.getElementById('btnFicheOrga').textContent = rows.length ? 'Modifier ma fiche' : 'Remplir ma fiche';
   if(!rows.length){
     box.innerHTML = `<p class="about-empty">Remplis-la une fois : à chaque nouvel événement, coche « Pré-remplir avec ma fiche organisateur » et tes coordonnées et ta salle sont déjà là.</p>`;
@@ -74,7 +100,7 @@ function renderFicheOrga(){
       <fieldset id="jeSuis"><legend>Je suis</legend>
         <div class="je-suis-choix">${FO_ESPACES.map(([v, l])=> `<label class="chip-check je-suis-opt"><input type="radio" name="jeSuis" value="${v}"><span>${l}</span></label>`).join('')}</div>
       </fieldset>
-      <p class="section-hint" id="jeSuisAide">Ça décide de la fiche qu'on te propose : joueur (pré-remplit tes inscriptions), organisateur (pré-remplit tes événements), ou les deux.</p>
+      <p class="section-hint" id="jeSuisAide"></p>
     </div>`);
   // Fiche organisateur : après la fiche joueur.
   const apres = document.getElementById('ficheJoueur') || about.closest('.profile-section');
@@ -94,6 +120,10 @@ function renderFicheOrga(){
         <h3 id="foTitre">Ma fiche organisateur</h3>
         <p class="edit-sub">Tout est facultatif. Tu pourras toujours modifier un champ au moment de publier.</p>
         <form id="ficheOrgaForm" novalidate>
+          <fieldset class="fj-groupe"><legend>Quels types d'événements organises-tu ?</legend>
+            <p class="field-hint fo-types-aide">Plusieurs choix possibles.</p>
+            <div class="chip-checks" id="fo-types">${FO_TYPES.map(t=> `<label class="chip-check"><input type="checkbox" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('')}</div>
+          </fieldset>
           ${FO_CHAMPS.map(([titre, champs])=> `<fieldset class="fj-groupe"><legend>${esc(titre)}</legend><div class="form-grid fj-grille">${champs.map(([k, label, type, ph, large])=>
             `<div class="field${large ? ' fj-large' : ''}"><label for="fo-${k}">${esc(label)}</label><input type="${type === 'texte' ? 'text' : type}" id="fo-${k}" data-fo="${k}" maxlength="200" placeholder="${esc(ph || '')}"></div>`).join('')}</div></fieldset>`).join('')}
           <p class="form-error hidden" id="foErreur"></p>
@@ -112,6 +142,8 @@ function renderFicheOrga(){
     if(!currentUser){ openAuth('login'); return; }
     const p = foProfil();
     form.querySelectorAll('[data-fo]').forEach(i=> i.value = p[i.dataset.fo] || '');
+    const types = foTypes();
+    form.querySelectorAll('#fo-types input').forEach(i=> i.checked = types.includes(i.value));
     if(!form.querySelector('#fo-orgemail').value && currentUser.email) form.querySelector('#fo-orgemail').placeholder = currentUser.email;
     document.getElementById('foErreur').classList.add('hidden');
     ouvrirModale('ficheOrgaModal');
@@ -122,6 +154,7 @@ function renderFicheOrga(){
     const btn = document.getElementById('foValider'), err = document.getElementById('foErreur');
     const data = {};
     form.querySelectorAll('[data-fo]').forEach(i=> data[i.dataset.fo] = i.value.trim());
+    data.orgtypes = [...form.querySelectorAll('#fo-types input:checked')].map(i=> i.value);
     data.orginsta = data.orginsta.replace(/^@/, '');
     for(const k of ['orgsite', 'orglinkedin']){
       if(data[k] && !/^https?:\/\//i.test(data[k])) data[k] = 'https://' + data[k];
@@ -137,7 +170,7 @@ function renderFicheOrga(){
   document.querySelectorAll('#jeSuis input').forEach(i=> i.addEventListener('change', async ()=>{
     if(!currentUser) return;
     currentProfile = Object.assign({}, currentProfile || {}, { espace: i.value });
-    renderFicheOrga();
+    renderFicheOrga(); foMajCasePublication();
     try{ await window.EBOK_DATA.updateUserProfile(currentUser.uid, { espace: i.value }); }catch(e){ /* le choix reste affiché */ }
   }));
 
@@ -191,7 +224,9 @@ function foAppliquer(oui){
 function foMajCasePublication(){
   const bloc = document.getElementById('foPrefill');
   if(!bloc) return;
-  const connecte = typeof currentUser !== 'undefined' && !!currentUser;
+  // La fiche organisateur ne sert qu'à qui s'est déclaré organisateur : un
+  // joueur qui publie un événement n'a pas à voir une ancienne fiche ressurgir.
+  const connecte = typeof currentUser !== 'undefined' && !!currentUser && foEspace() === 'organisateur';
   const rempli = connecte && foARempli();
   bloc.classList.toggle('hidden', !rempli);
   document.getElementById('foPrefillVide').classList.toggle('hidden', !connecte || rempli);
